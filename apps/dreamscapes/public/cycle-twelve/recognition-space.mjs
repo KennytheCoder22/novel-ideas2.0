@@ -1,5 +1,5 @@
 // One physical room, metres. All three apertures view the same perspective camera.
-export const INTRO_SECONDS=34;
+export const INTRO_SECONDS=50;
 export const clamp=v=>Math.max(0,Math.min(1,v));
 export const ease=v=>{v=clamp(v);return v*v*(3-2*v);};
 const mix=(a,b,p)=>a+(b-a)*p;
@@ -19,41 +19,61 @@ export const ROOM=Object.freeze({
   {name:'middle-vertical-beam',center:[.70,1.55,-1.5],size:[.30,3.1,.30]}
  ]
 });
+// Root paths and travelled distance are the same signal used by the retargeted gait.
+// Each corner includes a stopped, balanced turn; no instantaneous root yaw changes.
+const START=[-4.0,0,-3.8723];
+export function routePose(start,end,from,to,t,phase,turn){
+ const u=clamp((t-from)/(to-from)),ramp=Math.min(.25,.8/(to-from)),length=Math.hypot(end[0]-start[0],end[2]-start[2]);
+ // Smooth acceleration into a steady walking speed, then a smooth stop. A
+ // whole-path smoothstep would make her rush at the middle of each traverse.
+ const integral=x=>x*x*x-.5*x*x*x*x;
+ const v=u<ramp?ramp*integral(u/ramp)/(1-ramp):u>1-ramp?1-ramp*integral((1-u)/ramp)/(1-ramp):(u-ramp/2)/(1-ramp);
+ const velocity=u<ramp?ease(u/ramp):u>1-ramp?ease((1-u)/ramp):1;
+ return {position:start.map((x,i)=>mix(x,end[i],v)),turn,phase,walk:1,
+  motion:{start,end,length,distance:length*v,speed:length*velocity/((to-from)*(1-ramp))}};
+}
+function turnPose(position,from,to,start,end,t,phase,incoming){const progress=clamp((t-start)/(end-start));return {position,phase,turn:mix(from,to,ease(progress)),turnStep:{from,to,progress,incoming}};}
 export function choreography(seconds){
  const t=Math.max(0,Math.min(INTRO_SECONDS,seconds));
- const p={position:[-3.9,0,ROOM.rearZ],turn:0,sit:1,notice:0,walk:0,reach:0,wallSupport:0,peek:0,duck:0,headYaw:0,phase:'seated',gaze:'down',emotion:'resignation'};
- if(t<3)return p;
- p.phase='recognition';p.gaze='toward-player';p.emotion='suspicion';
- // There is deliberately a held look before the head moves. The supplied mesh
- // has no eye joints or facial morphs; this is gaze staging, not an eye animation.
- p.notice=ease((t-3.35)/.65);
- if(t<4)return p;
- p.phase='wall-supported-rise';p.emotion='disbelief';p.wallSupport=ease((t-4)/.5)*(1-ease((t-8.6)/.8));
- p.sit=1-ease((t-4.55)/3.65);p.headYaw=.09*Math.sin((t-4)*1.1);
- if(t<10)return p;
- p.sit=0;p.wallSupport=0;p.phase='rear-crossing';p.emotion='wary';p.turn=Math.PI/2;
- // A five-second cautious rear traverse. Kit's depth does not move toward glass.
- if(t<15){const u=(t-10)/5;p.position[0]=mix(-3.9,2.5,ease(u));p.walk=Math.sin(Math.PI*clamp(u))*.55+.35;p.headYaw=-.45;return p;}
- p.phase='behind-right-wall';p.walk=.45;p.turn=Math.PI/2;p.position[0]=mix(2.5,4.07,ease((t-15)/.8));
- if(t<15.8)return p;
- p.position[0]=4.07;p.walk=0;p.turn=Math.PI/2;p.phase='right-door-peek';p.emotion='disbelief';
- p.peek=ease((t-15.8)/.65)*(1-ease((t-18.05)/.30));p.headYaw=-.12;p.gaze='toward-player';
- if(t<18.35)return p;
- p.phase='startled-retreat';p.peek=0;p.duck=ease((t-18.35)/.35);p.position[2]=mix(ROOM.rearZ,-4.25,ease((t-18.35)/.65));
- if(t<19)return p;
- p.phase='concealed-return';p.duck=0;p.walk=.4;p.turn=Math.PI;
- if(t<20){p.position=[4.07,0,mix(-4.25,-5.45,ease(t-19))];return p;}
- if(t<21.4){p.turn=-Math.PI/2;p.position=[mix(4.07,.98,ease((t-20)/1.4)),0,-5.45];return p;}
- if(t<22){p.turn=0;p.position=[.98,0,mix(-5.45,ROOM.rearZ,ease((t-21.4)/.6))];return p;}
- p.position=[.98,0,ROOM.rearZ];p.turn=0;p.walk=0;p.phase='middle-beam-peek';p.emotion='curiosity';p.peek=ease((t-22)/.65);p.headYaw=-.08;
- if(t<23)return p;
- p.phase='stepping-into-view';p.emotion='fragile-hope';p.position[0]=mix(.98,0,ease(t-23));p.peek=1-ease(t-23);p.walk=.35*Math.sin(Math.PI*clamp(t-23));
- if(t<24)return p;
- p.position=[0,0,mix(ROOM.rearZ,2.0,ease((t-24)/6.1))];p.phase='slow-approach';p.walk=.42*(1-ease((t-29.4)/.7));p.turn=0;p.peek=0;
- if(t<30.1)return p;
- p.position=[0,0,2];p.walk=0;p.phase='studying-player';p.headYaw=.045*Math.sin((t-30.1)*1.5);
- if(t<31.1)return p;
- p.phase='palm-to-glass';p.reach=ease((t-31.1)/1.8);p.headYaw=0;
- if(t>=33){p.phase='silent-appeal';p.reach=1;p.emotion='fragile-hope';}
+ const p={position:[...START],turn:0,walk:0,reach:0,peek:0,headYaw:0,phase:'seated',standTime:Math.min(t,12.8),standBlend:1,gaze:'down',emotion:'resignation'};
+ if(t<5)return p;
+ p.headYaw=.36*ease((t-5)/.8)*(1-ease((t-6)/.7));
+ p.phase=t<6?'recognition':t<6.7?'hand-plant':t<8.9?'weight-transfer':t<10?'half-kneel':t<11.2?'supported-push':'standing-balance';
+ p.gaze='toward-player';p.emotion='disbelief';
+ if(t<12.8)return p;
+ p.standBlend=1-ease((t-12.8)/1.2);p.phase='turn-to-walk';p.position[2]=mix(START[2],-3.62,ease((t-12.8)/1.2));p.turn=Math.PI/2*ease((t-12.8)/1.2);
+ if(t<14)return p;
+ p.standBlend=0;p.emotion='wary';
+ if(t<22.5)return {...p,...routePose([-4,0,-3.62],[4.15,0,-3.62],14,22.5,t,'rear-crossing',Math.PI/2),headYaw:-.35};
+ p.position=[4.15,0,-3.62];p.turn=Math.PI/2*(1-ease((t-22.5)/.8));p.phase='behind-right-wall';
+ if(t<23.3)return {...p,...turnPose(p.position,Math.PI/2,0,22.5,23.3,t,p.phase,routePose([-4,0,-3.62],[4.15,0,-3.62],14,22.5,22.5,'',0).motion)};
+ p.turn=0;p.phase='right-door-peek';p.headYaw=0;
+ // Ease out, confirm the sight for 1.8 seconds, then reverse the same modest lean.
+ p.peek=1.25*ease((t-23.3)/.75)*(1-ease((t-25.85)/.85));p.headYaw=-.36*p.peek/1.25;
+ if(t<26.7)return p;
+ p.peek=0;p.phase='concealed-turn';p.turn=Math.PI*ease((t-26.7)/.8);
+ if(t<27.5)return {...p,...turnPose(p.position,0,Math.PI,26.7,27.5,t,p.phase)};
+ if(t<29.5)return {...p,...routePose([4.15,0,-3.62],[4.15,0,-5.45],27.5,29.5,t,'concealed-return',Math.PI)};
+ p.position=[4.15,0,-5.45];p.turn=mix(Math.PI,Math.PI*1.5,ease((t-29.5)/.6));
+ if(t<30.1)return {...p,...turnPose(p.position,Math.PI,Math.PI*1.5,29.5,30.1,t,p.phase,routePose([4.15,0,-3.62],[4.15,0,-5.45],27.5,29.5,29.5,'',0).motion)};
+ if(t<33)return {...p,...routePose([4.15,0,-5.45],[.98,0,-5.45],30.1,33,t,'concealed-return',-Math.PI/2)};
+ p.position=[.98,0,-5.45];p.turn=-Math.PI/2*(1-ease((t-33)/.65));
+ if(t<33.65)return {...p,...turnPose(p.position,-Math.PI/2,0,33,33.65,t,p.phase,routePose([4.15,0,-5.45],[.98,0,-5.45],30.1,33,33,'',0).motion)};
+ if(t<35.3)return {...p,...routePose([.98,0,-5.45],[.98,0,ROOM.rearZ],33.65,35.3,t,'concealed-return',0)};
+ p.position=[.98,0,ROOM.rearZ];p.turn=0;p.phase='middle-beam-peek';p.emotion='curiosity';p.peek=ease((t-35.3)/.65);p.headYaw=-.08;
+ if(t<35.95){const end=routePose([.98,0,-5.45],[.98,0,ROOM.rearZ],33.65,35.3,35.3,p.phase,0);end.motion.settleTime=t-35.3;return {...p,...end};}
+ if(t<36.5)return p;
+ p.phase='leaving-middle-beam';p.peek=1-ease((t-36.5)/.5);p.turn=-Math.PI/2*ease((t-36.5)/.5);
+ if(t<37)return {...p,...turnPose(p.position,0,-Math.PI/2,36.5,37,t,p.phase)};
+ if(t<38.3)return {...p,...routePose([.98,0,ROOM.rearZ],[0,0,ROOM.rearZ],37,38.3,t,'stepping-into-view',-Math.PI/2),peek:0};
+ p.position=[0,0,ROOM.rearZ];p.peek=0;p.turn=-Math.PI/2*(1-ease((t-38.3)/.6));p.phase='turning-toward-player';
+ if(t<38.9)return {...p,...turnPose(p.position,-Math.PI/2,0,38.3,38.9,t,p.phase,routePose([.98,0,ROOM.rearZ],[0,0,ROOM.rearZ],37,38.3,38.3,'',0).motion)};
+ if(t<46)return {...p,...routePose([0,0,ROOM.rearZ],[0,0,2],38.9,46,t,'slow-approach',0),peek:0,headYaw:0};
+ p.position=[0,0,2];p.walk=0;p.peek=0;p.turn=0;p.headYaw=0;
+ if(t<46.65){const end=routePose([0,0,ROOM.rearZ],[0,0,2],38.9,46,46,'approach-settle',0);end.motion.settleTime=t-46;return {...p,...end};}
+ p.phase='studying-player';p.headYaw=.035*Math.sin((t-46.65)*1.5);
+ if(t<47.2)return p;
+ p.phase='palm-to-glass';p.reach=ease((t-47.2)/1.8);p.headYaw=0;
+ if(t>=49){p.phase='silent-appeal';p.reach=1;p.emotion='fragile-hope';}
  return p;
 }

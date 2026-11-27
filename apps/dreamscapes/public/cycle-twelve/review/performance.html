@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kit — performance review</title>
+<style>body{margin:0;background:#19191d;color:#eee;font:16px/1.5 system-ui}main{max-width:1200px;margin:auto;padding:16px}.stage{position:relative;width:100%;aspect-ratio:1671/941;overflow:hidden;background:#35383e}.stage>img,.kit-hall{position:absolute;inset:0;width:100%;height:100%}.side canvas{width:100%;height:100%;display:block}.controls{display:flex;gap:14px;align-items:center;margin:14px 0}button,a{color:inherit}button{padding:8px 16px;background:#40434b;border:1px solid #888;border-radius:5px}input{flex:1}output{min-width:220px}h1{font-size:22px;margin:0 0 12px}.note{color:#ccc}.side{aspect-ratio:16/9}</style></head>
+<body><main><h1>Kit’s movement — development review</h1><div class="stage"></div><div class="controls"><button id="play">Play</button><input id="time" type="range" min="0" max="50" step=".01" value="0" aria-label="Animation time"><output></output></div><p class="note"><a href="?view=hall">Full encounter</a> · <a href="?view=side">Unobstructed side inspection</a>. Playback is normal speed. The inspection view removes occlusion and uses a separate side camera; the encounter retains its original camera, room and mirrors.</p></main>
+<script type="module">
+import * as T from '../../experiments/carnival/vendor/three.module.js';
+import {createKit,choreography,INTRO_SECONDS} from '../kit-renderer.mjs';
+import {createHall} from '../hall-renderer.mjs';
+const stage=document.querySelector('.stage'),slider=document.querySelector('input'),output=document.querySelector('output'),play=document.querySelector('#play');
+const view=new URLSearchParams(location.search).get('view'),side=view==='side'||view==='walk';
+const kit=await createKit();let hall,camera,grid;
+if(side){
+ stage.classList.add('side');stage.append(kit.canvas);
+ camera=new T.PerspectiveCamera(38,1671/941,.05,40);camera.position.set(-7.25,1.12,-3.55);camera.lookAt(-4,.77,-3.55);camera.updateMatrixWorld();
+ kit.occluders.forEach(o=>o.visible=false);
+ grid=new T.GridHelper(3,30,0x969aa0,0x50545c);grid.position.set(-4,-.02,-3.55);kit.scene.add(grid);kit.scene.background=new T.Color('#35383e');
+}else{
+ const art=new Image();art.src='/experiments/carnival/locations/fun-house.png';art.className='location-background';await art.decode();stage.append(art);hall=createHall(stage,kit);
+}
+let time=0,playing=false,last=0;
+function draw(t){time=Math.max(0,Math.min(INTRO_SECONDS,t));const spec=choreography(time);if(side){kit.pose(time,spec);if(view==='walk'){const root=new T.Vector3(...spec.position),eye=new T.Vector3(-3.25,1.12,.3).applyAxisAngle(new T.Vector3(0,1,0),spec.turn);camera.position.copy(root).add(eye);camera.lookAt(root.clone().add(new T.Vector3(0,.77,.2)));grid.position.x=root.x;grid.position.z=root.z;}kit.renderer.render(kit.scene,camera);}else hall.draw(time,spec);slider.value=time;output.textContent=time.toFixed(2)+' s · '+spec.phase;}
+play.onclick=()=>{if(time>=(side?14:INTRO_SECONDS))time=0;playing=!playing;last=0;play.textContent=playing?'Pause':'Play';};slider.oninput=()=>{playing=false;play.textContent='Play';draw(Number(slider.value));};
+function frame(now){if(playing){if(last)draw(time+Math.min(.1,(now-last)/1000));last=now;if(time>=(side?14:INTRO_SECONDS)){playing=false;play.textContent='Play';}}requestAnimationFrame(frame);}requestAnimationFrame(frame);draw(0);
+window.kitReview={kit,draw,get time(){return time;},get playing(){return playing;},play(){time=0;last=0;playing=true;play.textContent='Pause';},pause(){playing=false;last=0;},snapshot(){const joints={};for(const name of ['Hips','Head','RightHand','LeftHand','RightLeg','LeftLeg','RightFoot','LeftFoot','Spine2'])joints[name]=kit.bones[name].getWorldPosition(new T.Vector3()).toArray();return {time,pose:choreography(time),joints,performance:kit.performance.report,space:kit.snapshot()};}};
+</script></body></html>

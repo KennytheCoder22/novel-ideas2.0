@@ -1,6 +1,7 @@
 import * as T from '../experiments/carnival/vendor/three.module.js';
 import {GLTFLoader} from '../experiments/carnival/vendor/GLTFLoader.js';
-import {ROOM,clamp,ease,choreography,INTRO_SECONDS} from './recognition-space.mjs';
+import {createPerformance} from './kit-performance.mjs';
+import {ROOM,ease,choreography,INTRO_SECONDS} from './recognition-space.mjs';
 export {ease,choreography,INTRO_SECONDS};
 export async function createKit(){
  const gltf=await new GLTFLoader().loadAsync('/cycle-twelve/kit-recognition.glb');
@@ -15,7 +16,7 @@ export async function createKit(){
  model.updateMatrixWorld(true);
  const base=Object.values(bones).map(b=>({b,p:b.position.clone(),q:b.quaternion.clone(),s:b.scale.clone()}));
  const worldPosition=b=>b.getWorldPosition(new T.Vector3());
- const hipRest=worldPosition(bones.Hips),point=new T.Vector3(),origin=new T.Vector3(),direction=new T.Vector3(),target=new T.Vector3(),q=new T.Quaternion(),parentQ=new T.Quaternion(),worldQ=new T.Quaternion();
+ const point=new T.Vector3(),origin=new T.Vector3(),direction=new T.Vector3(),target=new T.Vector3(),q=new T.Quaternion(),parentQ=new T.Quaternion(),worldQ=new T.Quaternion();
  function aim(name,childName,xyz,weight=1){const b=bones[name],child=bones[childName];if(!b||!child||weight<=0)return;model.updateMatrixWorld(true);b.getWorldPosition(origin);child.getWorldPosition(point);direction.copy(point).sub(origin).normalize();target.set(...xyz).sub(origin).normalize();q.setFromUnitVectors(direction,target);b.getWorldQuaternion(worldQ);q.multiply(worldQ);b.parent.getWorldQuaternion(parentQ).invert();q.premultiply(parentQ);b.quaternion.slerp(q,weight);}
  function shiftWorld(b,delta){model.updateMatrixWorld(true);const p=worldPosition(b).add(new T.Vector3(...delta));b.position.copy(b.parent.worldToLocal(p));}
  function rotateWorld(b,axis,angle){model.updateMatrixWorld(true);q.setFromAxisAngle(new T.Vector3(...axis),angle);b.getWorldQuaternion(worldQ);q.multiply(worldQ);b.parent.getWorldQuaternion(parentQ).invert();b.quaternion.copy(q.premultiply(parentQ));}
@@ -29,34 +30,38 @@ export async function createKit(){
   const bend=shoulder.clone().addScaledVector(axis,along).addScaledVector(pole,height);
   aim(side+'Arm',side+'ForeArm',bend.toArray(),weight);aim(side+'ForeArm',side+'Hand',goal.toArray(),weight);
  }
+ const performance=await createPerformance({model,bones,pivot,aim,shiftWorld,rotateWorld});
  let lastPose;
  function pose(t,spec){
   pivot.position.set(0,0,0);pivot.rotation.set(0,0,0);pivot.updateMatrixWorld(true);for(const v of base){v.b.position.copy(v.p);v.b.quaternion.copy(v.q);v.b.scale.copy(v.s);}
-  const sitting=clamp(spec.sit||0),walking=clamp(spec.walk||0),step=Math.sin(t*5.4),other=-step,lift=Math.max(0,Math.cos(t*5.4));
-  shiftWorld(bones.Hips,[0,-.56*sitting-(spec.duck||0)*.15+walking*.015*Math.cos(t*10.8),0]);
-  // Low, short steps replace the supplied energetic run for this wary encounter.
-  // The source Running clip remains in the asset; no new gait is mislabelled as it.
-  for(const [side,sign,wave,footLift] of [['Left',1,step,lift],['Right',-1,other,1-lift]]){
-   const knee=[sign*.13,.44+.15*sitting,.02+.34*sitting+wave*.11*walking];
-   const ankle=[sign*.15,.095+Math.max(0,footLift-.25)*.07*walking,.03+.48*sitting+wave*.25*walking];
-   aim(side+'UpLeg',side+'Leg',knee);aim(side+'Leg',side+'Foot',ankle);aim(side+'Foot',side+'ToeBase',[ankle[0]+sign*.015,.045+Math.max(0,footLift-.25)*.07*walking,ankle[2]+.13],.85);
-   aim(side+'Arm',side+'ForeArm',[sign*(.25-.025*sitting),1.07-.48*sitting,.015+.28*sitting-wave*.035*walking]);
-   aim(side+'ForeArm',side+'Hand',[sign*(.24-.15*sitting),.85-.23*sitting,.055+.42*sitting-wave*.055*walking]);
-  }
-  // Knees remain close; the head rises only after the held recognition beat.
-  rotateWorld(bones.Spine,[1,0,0],.07*sitting);rotateWorld(bones.Spine2,[1,0,0],.08*sitting);
-  rotateWorld(bones.Head,[1,0,0],sitting*(.18-.24*(spec.notice||0))-.035*(spec.reach||0));
+  performance.apply(t,spec);
   rotateWorld(bones.Head,[0,1,0],spec.headYaw||0);
-  if(spec.wallSupport){const a=spec.wallSupport;aim('LeftArm','LeftForeArm',[.30,1.0-.38*sitting,-.08],a);aim('LeftForeArm','LeftHand',[.24,1.09-.45*sitting,-.26],a);}
-  if(spec.peek){const a=spec.peek;if(spec.phase==='right-door-peek'){shiftWorld(bones.Hips,[0,0,.03*a]);rotateWorld(bones.Spine,[1,0,0],-.85*a);rotateWorld(bones.Spine2,[1,0,0],-.45*a);rotateWorld(bones.Neck,[1,0,0],-1.05*a);rotateWorld(bones.Head,[1,0,0],2.05*a);rotateWorld(bones.Head,[0,1,0],-Math.PI/2*a);reachArm('Right',[-.10,1.40,-.16],a);aim('RightHand','RightHandMiddle1',[-.10,1.40,-.39],a);rotateWorld(bones.RightHand,[0,0,1],Math.PI/2*a);for(const finger of ['Index','Middle','Ring','Pinky'])for(let joint=1;joint<4;joint++){const name='RightHand'+finger+joint,b=bones[name];if(b){model.updateMatrixWorld(true);const wp=worldPosition(b);aim(name,'RightHand'+finger+(joint+1),[wp.x+(joint===3?.06:0),wp.y,wp.z-.10],a);}}}else{shiftWorld(bones.Hips,[.05*a,0,0]);rotateWorld(bones.Spine,[0,0,1],.90*a);rotateWorld(bones.Spine2,[0,0,1],.25*a);rotateWorld(bones.Neck,[0,0,1],.75*a);rotateWorld(bones.Head,[0,0,1],-1.45*a);aim('RightArm','RightForeArm',[-.22,1.13,.03],a);aim('RightForeArm','RightHand',[-.26,1.45,.09],a);aim('RightHand','RightHandMiddle1',[-.28,1.53,.09],a);}}
+  if(spec.peek){
+   const a=spec.peek;
+   if(spec.phase==='right-door-peek'){
+    // A small lateral lean around the FIXED jamb. Torso stays behind its wall;
+    // the same lean eases back before any concealed walking begins.
+    rotateWorld(bones.Spine,[0,0,1],.42*a);
+    rotateWorld(bones.Spine2,[0,0,1],.18*a);
+    rotateWorld(bones.Neck,[0,0,1],.08*a);
+    rotateWorld(bones.Head,[0,0,1],-.22*a);
+    reachArm('Right',[-.25,1.22,.08],a);
+    aim('RightHand','RightHandMiddle1',[-.27,1.30,.08],a);
+   }else{
+    rotateWorld(bones.Spine,[0,0,1],.24*a);
+    rotateWorld(bones.Spine2,[0,0,1],.16*a);
+    rotateWorld(bones.Neck,[0,0,1],.10*a);
+    rotateWorld(bones.Head,[0,0,1],-.16*a);
+   }
+  }
   if(spec.reach){const a=spec.reach;aim('RightArm','RightForeArm',[-.28,1.12,.20],a);aim('RightForeArm','RightHand',[-.26,1.37,.43],a);aim('RightHand','RightHandMiddle1',[-.25,1.48,.45],a);}
   if(spec.reach>.5){for(const finger of ['Index','Middle','Ring','Pinky'])for(let joint=1;joint<4;joint++){const name='RightHand'+finger+joint,b=bones[name];if(b){model.updateMatrixWorld(true);const wp=worldPosition(b);aim(name,'RightHand'+finger+(joint+1),[wp.x,wp.y+.1,wp.z],ease((spec.reach-.5)*2));}}}
   if(spec.point){const a=spec.point;aim('RightArm','RightForeArm',[-.31,1.16,.15],a);aim('RightForeArm','RightHand',[-.46,1.24,.22],a);}
-  pivot.position.fromArray(spec.position||[0,0,2]);pivot.rotation.y=spec.turn||0;model.updateMatrixWorld(true);lastPose=spec;
+  pivot.position.fromArray(spec.position||[0,0,2]);pivot.rotation.y=spec.turn||0;pivot.updateMatrixWorld(true);lastPose=spec;
  }
  function draw(t,spec){pose(t,spec);renderer.render(scene,camera);}
  const project=(xyz)=>{const p=new T.Vector3(...xyz).project(camera);return {x:(p.x+1)*1671/2,y:(1-p.y)*941/2,z:p.z};};
  const debug=new URLSearchParams(location.search).has('kit-debug-space');if(debug){depthMaterial.colorWrite=true;depthMaterial.wireframe=true;depthMaterial.color.set('#62bbd1');}
  draw(0,choreography(0));
- return {canvas:renderer.domElement,draw,pose,bones,model,pivot,renderer,scene,camera,meshes,occluders,project,sourceAnimations:gltf.animations.map(c=>({name:c.name,duration:c.duration})),get currentPose(){return lastPose;},resize(w,h){renderer.setSize(w,h,false);},snapshot(){return {camera:{type:camera.type,position:camera.position.toArray(),fov:camera.fov},worldPosition:pivot.position.toArray(),worldScale:pivot.scale.toArray(),occluders:occluders.map(m=>({name:m.name,position:m.position.toArray(),dimensions:[m.geometry.parameters.width,m.geometry.parameters.height,m.geometry.parameters.depth]})),phase:lastPose?.phase};},dispose(){for(const m of meshes){m.geometry.dispose();for(const v of Object.values(m.material))if(v?.isTexture)v.dispose();m.material.dispose();}for(const o of occluders)o.geometry.dispose();depthMaterial.dispose();renderer.dispose();}};
+ return {canvas:renderer.domElement,draw,pose,bones,model,pivot,renderer,scene,camera,meshes,occluders,project,performance,sourceAnimations:gltf.animations.map(c=>({name:c.name,duration:c.duration})),get currentPose(){return lastPose;},resize(w,h){renderer.setSize(w,h,false);},snapshot(){return {camera:{type:camera.type,position:camera.position.toArray(),fov:camera.fov},worldPosition:pivot.position.toArray(),worldScale:pivot.scale.toArray(),occluders:occluders.map(m=>({name:m.name,position:m.position.toArray(),dimensions:[m.geometry.parameters.width,m.geometry.parameters.height,m.geometry.parameters.depth]})),phase:lastPose?.phase};},dispose(){performance.dispose();for(const m of meshes){m.geometry.dispose();for(const v of Object.values(m.material))if(v?.isTexture)v.dispose();m.material.dispose();}for(const o of occluders)o.geometry.dispose();depthMaterial.dispose();renderer.dispose();}};
 }

@@ -588,16 +588,16 @@
     "sha256": "4afd189babc7996a22bbd4bfda6f188f503d3cfc27bd619b174149fc0f1ac6fb"
   },
   "cycle-twelve/encounter.js": {
-    "bytes": 11169,
-    "sha256": "45c93766a3dc9dacd683a35699883ef2c75641e6803ec37aace215ff59fb01ea"
+    "bytes": 11500,
+    "sha256": "a1de0463110eb2955d12a9daeaf52d547209cf32f129a32bf127d0e897ed832c"
   },
   "cycle-twelve/hall-renderer.mjs": {
     "bytes": 5779,
     "sha256": "da006c35704699c507708a7397fc968edb90f0b315641d9ba0e25a7e0b62a09e"
   },
   "cycle-twelve/kit-renderer.mjs": {
-    "bytes": 8881,
-    "sha256": "d1d72dd9e23c73c05a583361affd0d29c7f8a13f96a828db96e357d2d1440d0a"
+    "bytes": 7162,
+    "sha256": "d9b9bb96245e007068e4efca39a138e0c8c090864628efe2a6f524a839216b4d"
   },
   "cycle-twelve/kit.glb": {
     "bytes": 8542764,
@@ -656,8 +656,8 @@
     "sha256": "36dbe1457bc2dad178ccf323732dbf2179696b6737791aafd4047d9569ea8ee3"
   },
   "cycle-twelve/recognition-space.mjs": {
-    "bytes": 3704,
-    "sha256": "ed3367835a48487526e34af67ea9a1d52800b1431a41a614d6ee275e1fb6c7d3"
+    "bytes": 5895,
+    "sha256": "0f2da144b0e99fe72b0cf201803c93306a4ddaca27a9d85c961a3862d0e734f6"
   },
   "cycle-twelve/review/mobile.png": {
     "bytes": 554559,
@@ -670,5 +670,21 @@
   "cycle-twelve/review/rise.png": {
     "bytes": 2304787,
     "sha256": "e3265273c06b85fddc59205559f3e2c9fbbd067d9c095ae31d950266ff24e8ae"
+  },
+  "cycle-twelve/kit-performance.mjs": {
+    "bytes": 20201,
+    "sha256": "e639c2cb71d0d86719fdd23f7573df9c1c78733f0427dc9280ecc61ffc9dac97"
+  },
+  "cycle-twelve/review/performance.html": {
+    "bytes": 4009,
+    "sha256": "5f11f60e74ac4fcddfb0cff944a028c6295ea0681013bd61e21b589d94d2a945"
+  },
+  "cycle-twelve/standing-motion.mjs": {
+    "bytes": 3706,
+    "sha256": "0fb32d99a6169759cdef54fc9c642828feae6bf405bff494440263b17d0c4157"
+  },
+  "cycle-twelve/walking-motion.json": {
+    "bytes": 226979,
+    "sha256": "3272372d6f4773667cbd1dea2fc8690ae1060ec1bff147e8fc27417c5ce52d1a"
   }
 }
