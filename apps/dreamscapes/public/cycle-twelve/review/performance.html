@@ -6,21 +6,23 @@ import * as T from '../../experiments/carnival/vendor/three.module.js';
 import {createKit,choreography,INTRO_SECONDS} from '../kit-renderer.mjs';
 import {createHall} from '../hall-renderer.mjs';
 import {SEAT,BEATS} from '../recognition-space.mjs';
+import {interactionApprehension} from '../apprehension.mjs';
 const stage=document.querySelector('.stage'),slider=document.querySelector('input'),output=document.querySelector('output'),play=document.querySelector('#play');
-const view=new URLSearchParams(location.search).get('view'),side=view==='side'||view==='walk';
+const view=new URLSearchParams(location.search).get('view'),side=view==='side'||view==='walk'||view==='acting',interaction=view==='interaction'||view==='acting',duration=interaction?45:INTRO_SECONDS;
 const kit=await createKit();let hall,camera,grid;
 if(side){
  stage.classList.add('side');stage.append(kit.canvas);
  camera=new T.PerspectiveCamera(38,1671/941,.05,40);camera.position.copy(new T.Vector3(-3.25,1.12,.30).applyAxisAngle(new T.Vector3(0,1,0),SEAT.yaw).add(new T.Vector3(...SEAT.position)));camera.lookAt(new T.Vector3(...SEAT.position).add(new T.Vector3(0,.77,0)));camera.updateMatrixWorld();
+ if(view==='acting'){camera.position.set(-2.5,1.35,4.7);camera.lookAt(0,1.0,2);camera.updateMatrixWorld();}
  kit.occluders.forEach(o=>o.visible=false);
- grid=new T.GridHelper(3,30,0x969aa0,0x50545c);grid.position.set(SEAT.position[0],-.02,SEAT.position[2]);kit.scene.add(grid);kit.scene.background=new T.Color('#35383e');
+ grid=new T.GridHelper(3,30,0x969aa0,0x50545c);grid.position.set(SEAT.position[0],-.02,SEAT.position[2]);if(view==='acting')grid.position.set(0,-.02,2);kit.scene.add(grid);kit.scene.background=new T.Color('#35383e');
 }else{
  const art=new Image();art.src='/experiments/carnival/locations/fun-house.png';art.className='location-background';await art.decode();stage.append(art);hall=createHall(stage,kit);
 }
-slider.max=INTRO_SECONDS;
+slider.max=duration;
 let time=0,playing=false,last=0;
-function draw(t){time=Math.max(0,Math.min(INTRO_SECONDS,t));const spec=choreography(time);if(side){kit.pose(time,spec);if(view==='walk'){const root=new T.Vector3(...spec.position),eye=new T.Vector3(-3.25,1.12,.3).applyAxisAngle(new T.Vector3(0,1,0),spec.turn);camera.position.copy(root).add(eye);camera.lookAt(root.clone().add(new T.Vector3(0,.77,.2)));grid.position.x=root.x;grid.position.z=root.z;}kit.renderer.render(kit.scene,camera);}else hall.draw(time,spec);slider.value=time;output.textContent=time.toFixed(2)+' s · '+spec.phase;}
-play.onclick=()=>{if(time>=(side?14:INTRO_SECONDS))time=0;playing=!playing;last=0;play.textContent=playing?'Pause':'Play';};slider.oninput=()=>{playing=false;play.textContent='Play';draw(Number(slider.value));};
-function frame(now){if(playing){if(last)draw(time+Math.min(.1,(now-last)/1000));last=now;if(time>=(side?14:INTRO_SECONDS)){playing=false;play.textContent='Play';}}requestAnimationFrame(frame);}requestAnimationFrame(frame);draw(0);
-window.kitReview={kit,draw,beats:BEATS,duration:INTRO_SECONDS,get time(){return time;},get playing(){return playing;},play(){time=0;last=0;playing=true;play.textContent='Pause';},pause(){playing=false;last=0;},snapshot(){const joints={};for(const name of ['Hips','Head','RightHand','LeftHand','RightLeg','LeftLeg','RightFoot','LeftFoot','Spine2'])joints[name]=kit.bones[name].getWorldPosition(new T.Vector3()).toArray();return {time,pose:choreography(time),joints,performance:kit.performance.report,space:kit.snapshot()};}};
+function draw(t){time=Math.max(0,Math.min(duration,t));const spec=interaction?{...choreography(INTRO_SECONDS),phase:'story',reach:1,headYaw:0,fear:interactionApprehension(time)}:choreography(time);if(side){kit.pose(time,spec);if(view==='walk'){const root=new T.Vector3(...spec.position),eye=new T.Vector3(-3.25,1.12,.3).applyAxisAngle(new T.Vector3(0,1,0),spec.turn);camera.position.copy(root).add(eye);camera.lookAt(root.clone().add(new T.Vector3(0,.77,.2)));grid.position.x=root.x;grid.position.z=root.z;}kit.renderer.render(kit.scene,camera);}else hall.draw(time,spec);slider.value=time;output.textContent=time.toFixed(2)+' s · '+spec.phase;}
+play.onclick=()=>{if(time>=(side&&!interaction?14:duration))time=0;playing=!playing;last=0;play.textContent=playing?'Pause':'Play';};slider.oninput=()=>{playing=false;play.textContent='Play';draw(Number(slider.value));};
+function frame(now){if(playing){if(last)draw(time+Math.min(.1,(now-last)/1000));last=now;if(time>=(side&&!interaction?14:duration)){playing=false;play.textContent='Play';}}requestAnimationFrame(frame);}requestAnimationFrame(frame);draw(0);
+window.kitReview={kit,draw,beats:BEATS,duration,get time(){return time;},get playing(){return playing;},play(){time=0;last=0;playing=true;play.textContent='Pause';},pause(){playing=false;last=0;},snapshot(){const joints={};for(const name of ['Hips','Head','RightHand','LeftHand','RightLeg','LeftLeg','RightFoot','LeftFoot','Spine2'])joints[name]=kit.bones[name].getWorldPosition(new T.Vector3()).toArray();return {time,pose:kit.currentPose,joints,performance:kit.performance.report,space:kit.snapshot()};}};
 </script></body></html>

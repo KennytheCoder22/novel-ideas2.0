@@ -1,3 +1,4 @@
+import {approachApprehension} from './apprehension.mjs';
 // One physical room, metres. Artwork, camera and mirror optics are unchanged.
 export const clamp=v=>Math.max(0,Math.min(1,v));
 export const ease=v=>{v=clamp(v);return v*v*(3-2*v);};
@@ -55,17 +56,30 @@ export function sampleRoute(id,d){
  return {position:blend(a.position,b.position,u),turn:mix(a.turn,b.turn,u)};
 }
 const duration=id=>Math.ceil((paths[id].clock/.68+1.2)*10)/10;
-const b={walkStart:14};b.arrivalEnd=b.walkStart+duration('arrival');b.turnStart=b.arrivalEnd+.9;b.turnEnd=b.turnStart+1.6;b.peekStart=b.turnEnd+.45;b.peekEnd=b.peekStart+3.9;b.returnTurn=b.peekEnd+.5;b.returnStart=b.returnTurn+1.6;b.returnEnd=b.returnStart+duration('return');b.centerStart=b.returnEnd+.9;b.approachStart=b.centerStart+1.6;b.approachEnd=b.approachStart+duration('approach');b.studyStart=b.approachEnd+.9;b.reachStart=b.studyStart+1.2;b.appealStart=b.reachStart+1.8;b.end=b.appealStart+1;
+// Listen in double support: left foot on its ball, right sole planted.
+const listenDistance=3.6876;
+function clockAtDistance(id,d){const a=paths[id].samples;let i=1;while(i<a.length-1&&a[i].distance<d)i++;return mix(a[i-1].clock,a[i].clock,(d-a[i-1].distance)/(a[i].distance-a[i-1].distance));}
+const listenClock=clockAtDistance('approach',listenDistance);
+const approachFirst=Math.ceil((listenClock/.68+1.2)*10)/10,approachLast=Math.ceil(((paths.approach.clock-listenClock)/.68+1.2)*10)/10;
+
+const b={walkStart:14};b.arrivalEnd=b.walkStart+duration('arrival');b.turnStart=b.arrivalEnd+.9;b.turnEnd=b.turnStart+1.6;b.peekStart=b.turnEnd+.45;b.peekEnd=b.peekStart+3.9;b.returnTurn=b.peekEnd+.5;b.returnStart=b.returnTurn+1.6;b.returnEnd=b.returnStart+duration('return');b.centerStart=b.returnEnd+.9;b.approachStart=b.centerStart+1.6;b.listenStart=b.approachStart+approachFirst;b.listenEnd=b.listenStart+.42;b.approachEnd=b.listenEnd+approachLast;b.studyStart=b.approachEnd+.9;b.reachStart=b.studyStart+1.2;b.appealStart=b.reachStart+1.8;b.end=b.appealStart+1;
 export const BEATS=Object.freeze(b);
 export const INTRO_SECONDS=BEATS.end;
-export function travelPose(id,from,to,t,phase){
+export function travelPose(id,from,to,t,phase,range=[0,paths[id].clock]){
  const path=paths[id],u=clamp((t-from)/(to-from)),ramp=1.2/(to-from),integral=x=>x*x*x-.5*x*x*x*x;
  const fraction=u<ramp?ramp*integral(u/ramp)/(1-ramp):u>1-ramp?1-ramp*integral((1-u)/ramp)/(1-ramp):(u-ramp/2)/(1-ramp);
  const velocity=u<ramp?ease(u/ramp):u>1-ramp?ease((1-u)/ramp):1;
- const targetClock=path.clock*fraction;let lo=0,hi=path.samples.length-1;
+ const targetClock=range[0]+(range[1]-range[0])*fraction;let lo=0,hi=path.samples.length-1;
  while(hi-lo>1){const m=(lo+hi)>>1;if(path.samples[m].clock<targetClock)lo=m;else hi=m;}
  const a=path.samples[lo],z=path.samples[hi],clockU=(targetClock-a.clock)/(z.clock-a.clock),travelled=mix(a.distance,z.distance,clockU),speedFactor=mix(a.speedFactor,z.speedFactor,clockU);
- return {...sampleRoute(id,travelled),phase,walk:1,motion:{pathId:id,length:path.length,distance:travelled,speed:path.clock*velocity*speedFactor/((to-from)*(1-ramp))}};
+ return {...sampleRoute(id,travelled),phase,walk:1,motion:{pathId:id,length:path.length,distance:travelled,speed:(range[1]-range[0])*velocity*speedFactor/((to-from)*(1-ramp))}};
+}
+function approachPose(t){
+ let p;
+ if(t<b.listenStart)p=travelPose('approach',b.approachStart,b.listenStart,t,'slow-approach',[0,listenClock]);
+ else if(t<b.listenEnd)p={...sampleRoute('approach',listenDistance),phase:'slow-approach',walk:1,motion:{pathId:'approach',length:paths.approach.length,distance:listenDistance,speed:0}};
+ else p=travelPose('approach',b.listenEnd,b.approachEnd,t,'slow-approach',[listenClock,paths.approach.clock]);
+ p.fear=approachApprehension(t,b);return p;
 }
 function turnPose(position,from,to,start,end,t,phase){const progress=clamp((t-start)/(end-start));return {position,phase,turn:mix(from,to,soften(progress)),turnStep:{from,to,progress}};}
 function settle(id,from,to,t,phase){const p=travelPose(id,from,to,to,phase);p.motion.settleTime=t-to;return p;}
@@ -90,9 +104,9 @@ export function choreography(seconds){
  if(t<b.centerStart)return {...p,...settle('return',b.returnStart,b.returnEnd,t,'middle-beam-peek')};
  p.position=V(.98,ROOM.rearZ);p.turn=0;p.phase='middle-beam-peek';p.emotion='curiosity';p.peek=.8*soften((t-b.centerStart)/.7);p.headYaw=-.08;
  if(t<b.approachStart)return p;
- if(t<b.approachEnd)return {...p,...travelPose('approach',b.approachStart,b.approachEnd,t,'slow-approach'),peek:p.peek*(1-soften((t-b.approachStart)/.8)),headYaw:0};
+ if(t<b.approachEnd)return {...p,...approachPose(t),peek:p.peek*(1-soften((t-b.approachStart)/.8)),headYaw:0};
  p.peek=0;p.headYaw=0;
- if(t<b.studyStart)return {...p,...settle('approach',b.approachStart,b.approachEnd,t,'approach-settle')};
+ if(t<b.studyStart){const end=approachPose(b.approachEnd);end.motion.settleTime=t-b.approachEnd;return {...p,...end,phase:'approach-settle'};}
  p.position=V(0,2);p.turn=0;p.phase='studying-player';
  if(t<b.reachStart)return p;
  p.phase='palm-to-glass';p.reach=ease((t-b.reachStart)/1.8);

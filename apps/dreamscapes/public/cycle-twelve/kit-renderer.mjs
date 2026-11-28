@@ -21,12 +21,12 @@ export async function createKit(){
  function shiftWorld(b,delta){model.updateMatrixWorld(true);const p=worldPosition(b).add(new T.Vector3(...delta));b.position.copy(b.parent.worldToLocal(p));}
  function rotateWorld(b,axis,angle){model.updateMatrixWorld(true);q.setFromAxisAngle(new T.Vector3(...axis),angle);b.getWorldQuaternion(worldQ);q.multiply(worldQ);b.parent.getWorldQuaternion(parentQ).invert();b.quaternion.copy(q.premultiply(parentQ));}
  // Analytic two-bone reach: preserve the imported elbow/wrist lengths.
- function reachArm(side,xyz,weight=1){
+ function reachArm(side,xyz,weight=1,bendReference){
   model.updateMatrixWorld(true);const upper=bones[side+'Arm'],lower=bones[side+'ForeArm'],hand=bones[side+'Hand'];
   const shoulder=worldPosition(upper),elbow=worldPosition(lower),wrist=worldPosition(hand),goal=new T.Vector3(...xyz);
   const a=shoulder.distanceTo(elbow),b=elbow.distanceTo(wrist),axis=goal.clone().sub(shoulder),d=Math.max(Math.abs(a-b)+.0001,Math.min(a+b-.0001,axis.length()));axis.normalize();
   const along=(a*a-b*b+d*d)/(2*d),height=Math.sqrt(Math.max(0,a*a-along*along));
-  const pole=new T.Vector3(0,-1,0).addScaledVector(axis,axis.y).normalize();
+  const pole=bendReference?new T.Vector3(...bendReference).sub(shoulder):new T.Vector3(0,-1,0);pole.addScaledVector(axis,-pole.dot(axis)).normalize();
   const bend=shoulder.clone().addScaledVector(axis,along).addScaledVector(pole,height);
   aim(side+'Arm',side+'ForeArm',bend.toArray(),weight);aim(side+'ForeArm',side+'Hand',goal.toArray(),weight);
  }
@@ -57,11 +57,27 @@ export async function createKit(){
   if(spec.reach){const a=spec.reach;aim('RightArm','RightForeArm',[-.28,1.12,.20],a);aim('RightForeArm','RightHand',[-.26,1.37,.43],a);aim('RightHand','RightHandMiddle1',[-.25,1.48,.45],a);}
   if(spec.reach>.5){for(const finger of ['Index','Middle','Ring','Pinky'])for(let joint=1;joint<4;joint++){const name='RightHand'+finger+joint,b=bones[name];if(b){model.updateMatrixWorld(true);const wp=worldPosition(b);aim(name,'RightHand'+finger+(joint+1),[wp.x,wp.y+.1,wp.z],ease((spec.reach-.5)*2));}}}
   if(spec.point){const a=spec.point;aim('RightArm','RightForeArm',[-.31,1.16,.15],a);aim('RightForeArm','RightHand',[-.46,1.24,.22],a);}
+  if(spec.fear){
+   const f=spec.fear,head=f.side*(.80+.20*f.strength)*f.head,torso=f.side*f.strength*f.torso*(1-.45*Math.min(1,spec.reach||0));
+   const pin=(spec.reach||0)>.5,wrist=pin?worldPosition(bones.RightHand):null,elbow=pin?worldPosition(bones.RightForeArm):null,palm=pin?bones.RightHand.getWorldQuaternion(new T.Quaternion()):null;
+   const spine=[bones.Spine,bones.Spine1,bones.Spine2],rest=spine.map(b=>b.quaternion.clone());
+   const body=amount=>{spine.forEach((b,i)=>b.quaternion.copy(rest[i]));[.18,.16,.14].forEach((v,i)=>rotateWorld(spine[i],[0,1,0],v*torso*amount));};
+   // The head leads the shoulders. A communicating hand stays on the glass;
+   // reduce torso twist if that contact would otherwise stretch her arm.
+   let bodyAmount=1;body(1);
+   if(pin){const limit=worldPosition(bones.RightArm).distanceTo(worldPosition(bones.RightForeArm))+worldPosition(bones.RightForeArm).distanceTo(worldPosition(bones.RightHand))-.0001;
+    const reachable=()=>worldPosition(bones.RightArm).distanceTo(wrist)<=limit;
+    if(!reachable()){let lo=0,hi=1;for(let i=0;i<9;i++){const mid=(lo+hi)/2;body(mid);if(reachable())lo=mid;else hi=mid;}bodyAmount=lo;body(lo);}
+   }
+   rotateWorld(bones.Neck,[0,1,0],.38*head);rotateWorld(bones.Head,[0,1,0],1.10*head-.48*torso*bodyAmount*(1-f.head));
+   rotateWorld(bones.Head,[0,0,1],f.side*.022*f.listen*f.strength);rotateWorld(bones.Head,[1,0,0],.018*f.listen*f.strength);
+   if(pin){reachArm('Right',wrist.toArray(),1,elbow.toArray());model.updateMatrixWorld(true);bones.RightHand.quaternion.copy(bones.RightHand.parent.getWorldQuaternion(new T.Quaternion()).invert().multiply(palm));}
+  }
   pivot.position.fromArray(spec.position||[0,0,2]);pivot.rotation.y=spec.turn||0;pivot.updateMatrixWorld(true);lastPose=spec;
  }
  function draw(t,spec){pose(t,spec);renderer.render(scene,camera);}
  const project=(xyz)=>{const p=new T.Vector3(...xyz).project(camera);return {x:(p.x+1)*1671/2,y:(1-p.y)*941/2,z:p.z};};
  const debug=new URLSearchParams(location.search).has('kit-debug-space');if(debug){depthMaterial.colorWrite=true;depthMaterial.wireframe=true;depthMaterial.color.set('#62bbd1');}
  draw(0,choreography(0));
- return {canvas:renderer.domElement,draw,pose,bones,model,pivot,renderer,scene,camera,meshes,occluders,project,performance,sourceAnimations:gltf.animations.map(c=>({name:c.name,duration:c.duration})),get currentPose(){return lastPose;},resize(w,h){renderer.setSize(w,h,false);},snapshot(){return {camera:{type:camera.type,position:camera.position.toArray(),fov:camera.fov},worldPosition:pivot.position.toArray(),worldScale:pivot.scale.toArray(),occluders:occluders.map(m=>({name:m.name,position:m.position.toArray(),dimensions:[m.geometry.parameters.width,m.geometry.parameters.height,m.geometry.parameters.depth]})),phase:lastPose?.phase};},dispose(){performance.dispose();for(const m of meshes){m.geometry.dispose();for(const v of Object.values(m.material))if(v?.isTexture)v.dispose();m.material.dispose();}for(const o of occluders)o.geometry.dispose();depthMaterial.dispose();renderer.dispose();}};
+ return {canvas:renderer.domElement,draw,pose,bones,model,pivot,renderer,scene,camera,meshes,occluders,project,performance,sourceAnimations:gltf.animations.map(c=>({name:c.name,duration:c.duration})),get currentPose(){return lastPose;},resize(w,h){renderer.setSize(w,h,false);},snapshot(){return {camera:{type:camera.type,position:camera.position.toArray(),fov:camera.fov},worldPosition:pivot.position.toArray(),worldScale:pivot.scale.toArray(),occluders:occluders.map(m=>({name:m.name,position:m.position.toArray(),dimensions:[m.geometry.parameters.width,m.geometry.parameters.height,m.geometry.parameters.depth]})),phase:lastPose?.phase,apprehension:lastPose?.fear||null};},dispose(){performance.dispose();for(const m of meshes){m.geometry.dispose();for(const v of Object.values(m.material))if(v?.isTexture)v.dispose();m.material.dispose();}for(const o of occluders)o.geometry.dispose();depthMaterial.dispose();renderer.dispose();}};
 }

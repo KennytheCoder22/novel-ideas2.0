@@ -588,16 +588,16 @@
     "sha256": "4afd189babc7996a22bbd4bfda6f188f503d3cfc27bd619b174149fc0f1ac6fb"
   },
   "cycle-twelve/encounter.js": {
-    "bytes": 11500,
-    "sha256": "a1de0463110eb2955d12a9daeaf52d547209cf32f129a32bf127d0e897ed832c"
+    "bytes": 11892,
+    "sha256": "5857ed16b3022f68108fd1c3f5ce49b11b96ce5c6d21f1845df9b23ef8be14aa"
   },
   "cycle-twelve/hall-renderer.mjs": {
     "bytes": 5779,
     "sha256": "da006c35704699c507708a7397fc968edb90f0b315641d9ba0e25a7e0b62a09e"
   },
   "cycle-twelve/kit-renderer.mjs": {
-    "bytes": 7186,
-    "sha256": "02aef7ff840e3a79d62f6335ec33cd5ca15862bb476e6adc2d7fbec678dde1c4"
+    "bytes": 8952,
+    "sha256": "7a6273237bc09a99288bf4e36ac9595d3f5374651afbf1ed757ec68cbd208e0e"
   },
   "cycle-twelve/kit.glb": {
     "bytes": 8542764,
@@ -656,8 +656,8 @@
     "sha256": "36dbe1457bc2dad178ccf323732dbf2179696b6737791aafd4047d9569ea8ee3"
   },
   "cycle-twelve/recognition-space.mjs": {
-    "bytes": 8473,
-    "sha256": "691bffa591ba6a6e0de66a8727261f90302a07194be498bd8cf12ff6758bbacd"
+    "bytes": 9609,
+    "sha256": "bbd4647e0e95baf5afc7c12bb612acfd27b374954a3b5c3c098ba035d43e79f0"
   },
   "cycle-twelve/review/mobile.png": {
     "bytes": 554559,
@@ -676,8 +676,8 @@
     "sha256": "91125054a4e7def43b04325abdc81e1bdeb9840cc9d6cccb11e284673a9870b6"
   },
   "cycle-twelve/review/performance.html": {
-    "bytes": 4268,
-    "sha256": "93d7576e0255f9aa4cf2e5f88e7b3f3c7bce8ddc21fe0e6c751ac0683e197045"
+    "bytes": 4692,
+    "sha256": "a94153c13129e2179f26780df3a4ba2cbb889e26657ab9b44a07e7d7c037df81"
   },
   "cycle-twelve/standing-motion.mjs": {
     "bytes": 3706,
@@ -690,5 +690,9 @@
   "cycle-twelve/walking-performance.mjs": {
     "bytes": 9805,
     "sha256": "df8e63e9f69c99cf430e30a76d3e6a483a3b7d83a4949d161f6a65f5670931f5"
+  },
+  "cycle-twelve/apprehension.mjs": {
+    "bytes": 2066,
+    "sha256": "c2cc50a28043e621473cda992ef8ae98b01643e733d2762f7d49ae706a4111ff"
   }
 }

@@ -8,7 +8,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'C:/Users/KenBR/.cache/c
  const browser=await chromium.launch({executablePath:process.env.BROWSER_EXE||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',args:process.env.KIT_SOFTWARE==='1'?['--use-angle=swiftshader','--enable-unsafe-swiftshader']:[]});
  try{
   const record=process.argv.includes('--record');
-  for(const view of process.argv.includes('--gait-only')?['walk']:process.argv.includes('--hall-only')?['hall']:process.argv.includes('--metrics')||process.argv.includes('--side-only')?['side']:['side','hall']){
+  for(const view of process.argv.includes('--interaction-only')?['interaction']:process.argv.includes('--gait-only')?['walk']:process.argv.includes('--hall-only')?['hall']:process.argv.includes('--metrics')||process.argv.includes('--side-only')?['side']:['side','hall']){
    const context=await browser.newContext({viewport:{width:1200,height:820}});
    const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(120000);
    await page.goto('http://127.0.0.1:4217/cycle-twelve/review/performance.html?view='+view);await page.waitForFunction(()=>window.kitReview);
@@ -29,7 +29,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'C:/Users/KenBR/.cache/c
      if(i%(fps*5)===0)console.log(view,'rendered',t,'of',duration,'seconds');
     }
     encoder.stdin.end();await finished;
-    const sourceHashes=Object.fromEntries(['kit-renderer.mjs','kit-performance.mjs','standing-motion.mjs','walking-performance.mjs','recognition-space.mjs','walking-motion.json'].map(name=>[name,createHash('sha256').update(fs.readFileSync(path.resolve(__dirname,'../public/cycle-twelve',name))).digest('hex')]));
+    const sourceHashes=Object.fromEntries(['kit-renderer.mjs','kit-performance.mjs','standing-motion.mjs','walking-performance.mjs','apprehension.mjs','recognition-space.mjs','walking-motion.json'].map(name=>[name,createHash('sha256').update(fs.readFileSync(path.resolve(__dirname,'../public/cycle-twelve',name))).digest('hex')]));
     fs.writeFileSync(path.join(out,stem+'.json'),JSON.stringify({fps,duration:seconds,authoredStart:from,frames:Math.round(seconds*fps),sourceHashes,method:'Frame-accurate render at authored time; normal-speed 24 fps playback. Rendering wall time is not a performance benchmark.'},null,2));await context.close();console.log('Saved normal-speed',view,'recording');continue;
    }
    if(record){
