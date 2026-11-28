@@ -44,9 +44,9 @@ export async function createKit(){
     rotateWorld(bones.Spine,[0,0,1],.42*a);
     rotateWorld(bones.Spine2,[0,0,1],.18*a);
     rotateWorld(bones.Neck,[0,0,1],.08*a);
-    rotateWorld(bones.Head,[0,0,1],-.22*a);
-    reachArm('Right',[-.25,1.22,.08],a);
-    aim('RightHand','RightHandMiddle1',[-.27,1.30,.08],a);
+    rotateWorld(bones.Head,[0,0,1],-.60*a);
+    reachArm('Right',[-.25,1.22,.08],Math.min(1,a));
+    aim('RightHand','RightHandMiddle1',[-.27,1.30,.08],Math.min(1,a));
    }else{
     rotateWorld(bones.Spine,[0,0,1],.24*a);
     rotateWorld(bones.Spine2,[0,0,1],.16*a);
