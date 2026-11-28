@@ -130,15 +130,16 @@ export async function createPerformance({model,bones,aim,shiftWorld,rotateWorld}
  function local(world,spec){return world.clone().sub(V(spec.position)).applyAxisAngle(V([0,1,0]),-spec.turn);}
  function turnToWalk(t,spec){
   const u=clamp((t-STAND_END)/1.2),s=standingPose(STAND_END);
+  walking.prepare(ease(u));
   const desiredHip=V(s.hip).lerp(V(walking.neutralHip),ease(u));shiftWorld(bones.Hips,desiredHip.sub(hipRest).toArray());
   const goals=[];
   for(const side of ['Right','Left']){
    const begin=V(SEAT.position).add(V(s.feet[side]).applyAxisAngle(V([0,1,0]),SEAT.yaw));
    const end=V(SEAT.exit).add(V([side==='Left'?WALK.halfWidth:-WALK.halfWidth,WALK.ankleY,.03]).applyAxisAngle(V([0,1,0]),Math.PI/2));
    const step=clamp((u-(side==='Left'?0:.45))/.55),world=blend(begin,end,ease(step));world.y+=.065*Math.sin(Math.PI*step)**2;
-   const forward=V([side==='Left'?.015:-.015,-.059,.069]).applyAxisAngle(V([0,1,0]),SEAT.yaw-spec.turn);
+   const forward=V([(side==='Left'?1:-1)*(.015-.009*ease(u)),-.059,.069]).applyAxisAngle(V([0,1,0]),SEAT.yaw-spec.turn);
    goals.push({side,goal:local(world,spec),pole:V(s.poles[side]).lerp(V([side==='Left'?.22:-.22,.5,.6]),ease(u)),forward});
-   hand(side,V(s.hands[side]).lerp(V(walking.neutralHands[side]),ease(u)),V(side==='Left'?[.48,.30,.35]:[-.55,.38,.24]).lerp(V([side==='Left'?.5:-.5,.65,0]),ease(u)));
+   hand(side,V(s.hands[side]).lerp(V(walking.neutralHands[side]),ease(u)),V(side==='Left'?[.48,.30,.35]:[-.55,.38,.24]).lerp(V(walking.neutralElbows[side]),ease(u)));
   }
   model.updateMatrixWorld(true);let lower=0;
   for(const {side,goal} of goals){const upper=pos(bones[side+'UpLeg']),horizontal=(upper.x-goal.x)**2+(upper.z-goal.z)**2,reach=lengths[side+'Leg'].reduce((a,b)=>a+b)*.985;lower=Math.max(lower,upper.y-goal.y-Math.sqrt(Math.max(.01,reach*reach-horizontal)));}
@@ -160,7 +161,7 @@ export async function createPerformance({model,bones,aim,shiftWorld,rotateWorld}
  const floor=ROOM.solids.find(s=>s.name==='hall-floor');
  if(Number.isFinite(palmBottom))floorHandOffset=floor.center[1]+floor.size[1]/2-palmBottom;
  for(const v of bindPose){v.b.position.copy(v.p);v.b.quaternion.copy(v.q);v.b.scale.copy(v.s);}model.updateMatrixWorld(true);
- const walking=createWalkingPerformance({data,model,bones,aim,shiftWorld,rotateWorld,feet,lengths,hipRest});
+ const walking=createWalkingPerformance({data,model,bones,aim,shiftWorld,rotateWorld,feet,solve,lengths,hipRest});
  contacts=[];
  return {apply,stand,solve,get contacts(){return contacts;},get supports(){return walking.supports;},report:{clip:data.clip,sourceJoints:data.joints.length,targetJoints:Object.keys(bones).length,walking:walking.report,floorHandOffset,method:'approved supported rise plus complete-joint-frame Walking retarget and heel/toe contact IK'},dispose(){walking.dispose();}};
 }

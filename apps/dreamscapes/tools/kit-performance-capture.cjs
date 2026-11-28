@@ -4,7 +4,7 @@ const {createHash}=require('node:crypto');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'C:/Users/KenBR/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
 (async()=>{
  if(process.argv.includes('--metrics')){await new Promise((resolve,reject)=>{const child=spawn(process.execPath,[path.join(__dirname,'kit-focused-review.cjs'),'--walk-metrics','--visibility'],{stdio:'inherit',windowsHide:true});child.on('error',reject);child.on('close',code=>code===0?resolve():reject(Error('Focused Kit verification failed: '+code)));});return;}
- const out=path.resolve(__dirname,process.argv.includes('--revision-two')?'../verification/kit-performance-v2':'../verification/kit-performance');fs.mkdirSync(out,{recursive:true});
+ const out=path.resolve(__dirname,process.argv.includes('--revision-three')?'../verification/kit-performance-v3':process.argv.includes('--revision-two')?'../verification/kit-performance-v2':'../verification/kit-performance');fs.mkdirSync(out,{recursive:true});
  const browser=await chromium.launch({executablePath:process.env.BROWSER_EXE||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',args:process.env.KIT_SOFTWARE==='1'?['--use-angle=swiftshader','--enable-unsafe-swiftshader']:[]});
  try{
   const record=process.argv.includes('--record');

@@ -37,7 +37,7 @@ export async function createKit(){
   performance.apply(t,spec);
   rotateWorld(bones.Head,[0,1,0],spec.headYaw||0);
   if(spec.peek){
-   const a=spec.peek;
+   const a=spec.peek*(spec.phase==='right-door-peek'?(spec.peekSide||1):1);
    if(spec.phase==='right-door-peek'){
     // A small lateral lean around the FIXED jamb. Torso stays behind its wall;
     // the same lean eases back before any concealed walking begins.
@@ -45,8 +45,9 @@ export async function createKit(){
     rotateWorld(bones.Spine2,[0,0,1],.18*a);
     rotateWorld(bones.Neck,[0,0,1],.08*a);
     rotateWorld(bones.Head,[0,0,1],-.60*a);
-    reachArm('Right',[-.25,1.22,.08],Math.min(1,a));
-    aim('RightHand','RightHandMiddle1',[-.27,1.30,.08],Math.min(1,a));
+    const support=a<0?'Left':'Right',sign=a<0?1:-1,weight=Math.min(1,Math.abs(a));
+    reachArm(support,[sign*.25,1.22,.08],weight);
+    aim(support+'Hand',support+'HandMiddle1',[sign*.27,1.30,.08],weight);
    }else{
     rotateWorld(bones.Spine,[0,0,1],.24*a);
     rotateWorld(bones.Spine2,[0,0,1],.16*a);

@@ -588,16 +588,16 @@
     "sha256": "4afd189babc7996a22bbd4bfda6f188f503d3cfc27bd619b174149fc0f1ac6fb"
   },
   "cycle-twelve/encounter.js": {
-    "bytes": 11892,
-    "sha256": "5857ed16b3022f68108fd1c3f5ce49b11b96ce5c6d21f1845df9b23ef8be14aa"
+    "bytes": 11903,
+    "sha256": "56eea49613885364520c5b96cc2e4d11ac1739f061a65fe0ed7cac7b024db9c9"
   },
   "cycle-twelve/hall-renderer.mjs": {
     "bytes": 5779,
     "sha256": "da006c35704699c507708a7397fc968edb90f0b315641d9ba0e25a7e0b62a09e"
   },
   "cycle-twelve/kit-renderer.mjs": {
-    "bytes": 8952,
-    "sha256": "7a6273237bc09a99288bf4e36ac9595d3f5374651afbf1ed757ec68cbd208e0e"
+    "bytes": 9089,
+    "sha256": "eb06c6c60d792318e8526678271137f6dcf7bf7e77ac090f8b0b1c3f29874962"
   },
   "cycle-twelve/kit.glb": {
     "bytes": 8542764,
@@ -656,8 +656,8 @@
     "sha256": "36dbe1457bc2dad178ccf323732dbf2179696b6737791aafd4047d9569ea8ee3"
   },
   "cycle-twelve/recognition-space.mjs": {
-    "bytes": 9609,
-    "sha256": "bbd4647e0e95baf5afc7c12bb612acfd27b374954a3b5c3c098ba035d43e79f0"
+    "bytes": 10302,
+    "sha256": "dd0d39404451ab0013e4ea2bb4f6e968028594ecb31577fb8ca01c7a0d29b043"
   },
   "cycle-twelve/review/mobile.png": {
     "bytes": 554559,
@@ -672,8 +672,8 @@
     "sha256": "e3265273c06b85fddc59205559f3e2c9fbbd067d9c095ae31d950266ff24e8ae"
   },
   "cycle-twelve/kit-performance.mjs": {
-    "bytes": 11996,
-    "sha256": "91125054a4e7def43b04325abdc81e1bdeb9840cc9d6cccb11e284673a9870b6"
+    "bytes": 12045,
+    "sha256": "8be322ad322e9115f75a491dd9e33e9cc304fd9899b563341f82cea93758523c"
   },
   "cycle-twelve/review/performance.html": {
     "bytes": 4692,
@@ -688,11 +688,11 @@
     "sha256": "3272372d6f4773667cbd1dea2fc8690ae1060ec1bff147e8fc27417c5ce52d1a"
   },
   "cycle-twelve/walking-performance.mjs": {
-    "bytes": 9805,
-    "sha256": "df8e63e9f69c99cf430e30a76d3e6a483a3b7d83a4949d161f6a65f5670931f5"
+    "bytes": 11190,
+    "sha256": "57a45b796c1a83f4f5ec973263b5b9e4cd5ff49dca79d142dcac32bda11bb251"
   },
   "cycle-twelve/apprehension.mjs": {
     "bytes": 2066,
-    "sha256": "c2cc50a28043e621473cda992ef8ae98b01643e733d2762f7d49ae706a4111ff"
+    "sha256": "7f3fa5f226cff2bb0833bbb63f78f519032fd94b8ea0a3fcdd7f2cd5bdc8ba9e"
   }
 }

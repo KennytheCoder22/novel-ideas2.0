@@ -7,8 +7,8 @@ const mix=(a,b,p)=>a+(b-a)*p;
 export const ROOM=Object.freeze({
  camera:{position:[0,.65,6],target:[0,.8,0],fov:50,aspect:1671/941},
  glassZ:2.45,rearZ:-3.65,
- // These depth-writing solids remain fixed for the entire scene. In particular
- // the return passage runs BEHIND the doorway's rear wall, not through its opening.
+ // These depth-writing solids stay fixed. The shorter doorway route uses the
+ // existing left partition; the character never relies on a phase mask.
  solids:[
   {name:'hall-floor',center:[0,-.08,-1],size:[15,.12,12]},
   {name:'left-corridor-wall',center:[-6.09,1.65,-5.5],size:[.18,3.3,5.4]},
@@ -37,7 +37,8 @@ function makeRoute(points,radius=.48){
   for(let j=1;j<=64;j++){let q=controls.map(p=>p.slice());for(let n=5;n>0;n--)for(let k=0;k<n;k++)q[k]=blend(q[k],q[k+1],j/64);append(q[0]);}
  }
  line(points.at(-1));let previous;
- samples.forEach((s,i)=>{const a=samples[Math.max(0,i-1)].position,b=samples[Math.min(samples.length-1,i+1)].position;let yaw=Math.atan2(b[0]-a[0],b[2]-a[2]);if(previous!==undefined){while(yaw-previous>Math.PI)yaw-=Math.PI*2;while(yaw-previous< -Math.PI)yaw+=Math.PI*2;}s.turn=yaw;previous=yaw;});
+ const atDistance=d=>{let lo=0,hi=samples.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(samples[m].distance<d)lo=m;else hi=m;}const a=samples[lo],b=samples[hi];return blend(a.position,b.position,clamp((d-a.distance)/(b.distance-a.distance)));};
+ samples.forEach((s,i)=>{const window=Math.min(.28,s.distance,samples.at(-1).distance-s.distance);const a=window>.001?atDistance(s.distance-window):samples[Math.max(0,i-1)].position,b=window>.001?atDistance(s.distance+window):samples[Math.min(samples.length-1,i+1)].position;let yaw=Math.atan2(b[0]-a[0],b[2]-a[2]);if(previous!==undefined){while(yaw-previous>Math.PI)yaw-=Math.PI*2;while(yaw-previous< -Math.PI)yaw+=Math.PI*2;}s.turn=yaw;previous=yaw;});
  // Limit walking speed through tight corners, then ease that limit over the
  // neighbouring arc. Cadence follows actual distance, including these slowdowns.
  const raw=samples.map((s,i)=>{const a=samples[Math.max(0,i-1)],b=samples[Math.min(samples.length-1,i+1)],curvature=Math.abs(b.turn-a.turn)/Math.max(.001,b.distance-a.distance);return Math.max(.38,1/Math.pow(1+Math.pow(curvature*.68/.85,4),.25));});
@@ -45,9 +46,9 @@ function makeRoute(points,radius=.48){
  return {samples,length:samples.at(-1).distance,clock:samples.at(-1).clock};
 }
 const paths={
- arrival:makeRoute([SEAT.exit,V(-3,-6.5723),V(4.95,-6.5723),V(5.35,-6.0),V(5.35,-4.2),V(5.0,-3.62),V(4.25,-3.62)]),
- return:makeRoute([V(4.25,-3.62),V(5.0,-3.62),V(5.35,-4.2),V(5.35,-6.0),V(4.95,-6.5723),V(1.25,-6.5723),V(.98,-5.7),V(.98,ROOM.rearZ)]),
- approach:makeRoute([V(.98,ROOM.rearZ),V(.98,-3.1),V(0,-2.8),V(0,2)],.42)
+ arrival:makeRoute([SEAT.exit,V(-4.8,-6.5723),V(-3,-3.55),V(.4,-3.55),V(2.8,-3.72),V(2.8,-3.45)],.55),
+ return:makeRoute([V(2.8,-3.45),V(2.8,-3.15),V(.5,-3.75),V(0,-3.75),V(0,-3.45)],.48),
+ approach:makeRoute([V(0,-3.45),V(0,2)])
 };
 export function sampleRoute(id,d){
  const {samples,length}=paths[id];d=Math.max(0,Math.min(length,d));let lo=0,hi=samples.length-1;
@@ -55,18 +56,19 @@ export function sampleRoute(id,d){
  const a=samples[lo],b=samples[hi],u=(d-a.distance)/(b.distance-a.distance);
  return {position:blend(a.position,b.position,u),turn:mix(a.turn,b.turn,u)};
 }
-const duration=id=>Math.ceil((paths[id].clock/.68+1.2)*10)/10;
+const speeds={arrival:.90,return:.95,approach:.86};
+const duration=id=>Math.ceil((paths[id].clock/speeds[id]+1.0)*10)/10;
 // Listen in double support: left foot on its ball, right sole planted.
-const listenDistance=3.6876;
+const listenDistance=3.1608;
 function clockAtDistance(id,d){const a=paths[id].samples;let i=1;while(i<a.length-1&&a[i].distance<d)i++;return mix(a[i-1].clock,a[i].clock,(d-a[i-1].distance)/(a[i].distance-a[i-1].distance));}
 const listenClock=clockAtDistance('approach',listenDistance);
-const approachFirst=Math.ceil((listenClock/.68+1.2)*10)/10,approachLast=Math.ceil(((paths.approach.clock-listenClock)/.68+1.2)*10)/10;
+const approachFirst=Math.ceil((listenClock/.86+1.2+.24)*10)/10,approachLast=Math.ceil(((paths.approach.clock-listenClock)/.94+1.2)*10)/10;
 
-const b={walkStart:14};b.arrivalEnd=b.walkStart+duration('arrival');b.turnStart=b.arrivalEnd+.9;b.turnEnd=b.turnStart+1.6;b.peekStart=b.turnEnd+.45;b.peekEnd=b.peekStart+3.9;b.returnTurn=b.peekEnd+.5;b.returnStart=b.returnTurn+1.6;b.returnEnd=b.returnStart+duration('return');b.centerStart=b.returnEnd+.9;b.approachStart=b.centerStart+1.6;b.listenStart=b.approachStart+approachFirst;b.listenEnd=b.listenStart+.42;b.approachEnd=b.listenEnd+approachLast;b.studyStart=b.approachEnd+.9;b.reachStart=b.studyStart+1.2;b.appealStart=b.reachStart+1.8;b.end=b.appealStart+1;
+const b={walkStart:14};b.arrivalEnd=b.walkStart+duration('arrival');b.turnStart=b.arrivalEnd+.60;b.turnEnd=b.turnStart;b.peekStart=b.arrivalEnd-.40;b.peekEnd=b.peekStart+3.9;b.returnTurn=b.peekStart+2.8;b.returnStart=b.returnTurn;b.returnEnd=b.returnStart+duration('return');b.centerStart=b.returnEnd+.60;b.approachStart=b.centerStart+.35;b.listenStart=b.approachStart+approachFirst;b.listenEnd=b.listenStart+.42;b.approachEnd=b.listenEnd+approachLast;b.studyStart=b.approachEnd+.60;b.reachStart=b.studyStart+.50;b.appealStart=b.reachStart+1.8;b.end=b.appealStart+1;
 export const BEATS=Object.freeze(b);
 export const INTRO_SECONDS=BEATS.end;
 export function travelPose(id,from,to,t,phase,range=[0,paths[id].clock]){
- const path=paths[id],u=clamp((t-from)/(to-from)),ramp=1.2/(to-from),integral=x=>x*x*x-.5*x*x*x*x;
+ const path=paths[id],u=clamp((t-from)/(to-from)),ramp=(id==='approach'?1.2:1.0)/(to-from),integral=x=>x*x*x-.5*x*x*x*x;
  const fraction=u<ramp?ramp*integral(u/ramp)/(1-ramp):u>1-ramp?1-ramp*integral((1-u)/ramp)/(1-ramp):(u-ramp/2)/(1-ramp);
  const velocity=u<ramp?ease(u/ramp):u>1-ramp?ease((1-u)/ramp):1;
  const targetClock=range[0]+(range[1]-range[0])*fraction;let lo=0,hi=path.samples.length-1;
@@ -76,13 +78,14 @@ export function travelPose(id,from,to,t,phase,range=[0,paths[id].clock]){
 }
 function approachPose(t){
  let p;
- if(t<b.listenStart)p=travelPose('approach',b.approachStart,b.listenStart,t,'slow-approach',[0,listenClock]);
+ if(t<b.listenStart){const u=clamp((t-b.approachStart-1.0)/.9),delay=.24*soften(u),rate=1-(u>0&&u<1?.24/.9*30*u*u*(1-u)*(1-u):0);p=travelPose('approach',b.approachStart,b.listenStart-.24,t-delay,'slow-approach',[0,listenClock]);p.motion.speed*=rate;}
  else if(t<b.listenEnd)p={...sampleRoute('approach',listenDistance),phase:'slow-approach',walk:1,motion:{pathId:'approach',length:paths.approach.length,distance:listenDistance,speed:0}};
  else p=travelPose('approach',b.listenEnd,b.approachEnd,t,'slow-approach',[listenClock,paths.approach.clock]);
  p.fear=approachApprehension(t,b);return p;
 }
 function turnPose(position,from,to,start,end,t,phase){const progress=clamp((t-start)/(end-start));return {position,phase,turn:mix(from,to,soften(progress)),turnStep:{from,to,progress}};}
 function settle(id,from,to,t,phase){const p=travelPose(id,from,to,to,phase);p.motion.settleTime=t-to;return p;}
+function rightPeek(p,t){p.phase='right-door-peek';p.peekSide=-1;p.peek=1.25*soften((t-b.peekStart)/1)*(1-soften((t-(b.peekStart+2.8))/1.1));p.headYaw=-.36*p.peek/1.25;return p;}
 export function choreography(seconds){
  const t=Math.max(0,Math.min(INTRO_SECONDS,seconds)),s=SEAT.position;
  const p={position:[...s],turn:SEAT.yaw,walk:0,reach:0,peek:0,headYaw:0,phase:'seated',standTime:Math.min(t,12.8),standBlend:1,gaze:'down',emotion:'resignation'};
@@ -93,16 +96,16 @@ export function choreography(seconds){
  p.standBlend=1-ease((t-12.8)/1.2);p.phase='turn-to-walk';p.position=blend(s,SEAT.exit,ease((t-12.8)/1.2));p.turn=SEAT.yaw;
  if(t<14)return p;
  p.standBlend=0;p.emotion='wary';
- if(t<b.arrivalEnd)return {...p,...travelPose('arrival',14,b.arrivalEnd,t,'rear-crossing')};
- if(t<b.turnStart)return {...p,...settle('arrival',14,b.arrivalEnd,t,'behind-right-wall')};
- const door=V(4.25,-3.62),arrivalYaw=sampleRoute('arrival',paths.arrival.length).turn;
+ if(t<b.arrivalEnd){const move={...p,...travelPose('arrival',14,b.arrivalEnd,t,'rear-crossing')};return t<b.peekStart?move:rightPeek(move,t);}
+ if(t<b.turnStart)return rightPeek({...p,...settle('arrival',14,b.arrivalEnd,t,'behind-right-wall')},t);
+ const door=V(2.8,-3.45),arrivalYaw=sampleRoute('arrival',paths.arrival.length).turn;
  if(t<b.turnEnd)return {...p,...turnPose(door,arrivalYaw,0,b.turnStart,b.turnEnd,t,'behind-right-wall')};
- p.position=door;p.turn=0;p.phase='right-door-peek';
- if(t<b.returnTurn){p.peek=1.25*soften((t-b.peekStart)/1)*(1-soften((t-(b.peekStart+2.8))/1.1));p.headYaw=-.36*p.peek/1.25;return p;}
+ p.position=door;p.turn=0;p.phase='right-door-peek';p.peekSide=-1;
+ if(t<b.returnTurn)return rightPeek(p,t);
  if(t<b.returnStart)return {...p,...turnPose(door,0,Math.PI/2,b.returnTurn,b.returnStart,t,'concealed-turn')};
- if(t<b.returnEnd)return {...p,...travelPose('return',b.returnStart,b.returnEnd,t,'concealed-return')};
- if(t<b.centerStart)return {...p,...settle('return',b.returnStart,b.returnEnd,t,'middle-beam-peek')};
- p.position=V(.98,ROOM.rearZ);p.turn=0;p.phase='middle-beam-peek';p.emotion='curiosity';p.peek=.8*soften((t-b.centerStart)/.7);p.headYaw=-.08;
+ if(t<b.returnEnd){const move={...p,...travelPose('return',b.returnStart,b.returnEnd,t,'concealed-return')};return t<b.peekEnd?rightPeek(move,t):move;}
+ if(t<b.centerStart)return {...p,...settle('return',b.returnStart,b.returnEnd,t,'center-appearance')};
+ p.position=V(0,-3.45);p.turn=0;p.phase='center-appearance';p.emotion='apprehension';p.peek=0;p.headYaw=0;
  if(t<b.approachStart)return p;
  if(t<b.approachEnd)return {...p,...approachPose(t),peek:p.peek*(1-soften((t-b.approachStart)/.8)),headYaw:0};
  p.peek=0;p.headYaw=0;

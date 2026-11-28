@@ -1,13 +1,13 @@
 import * as T from '../experiments/carnival/vendor/three.module.js';
 import {ease,soften,clamp,sampleRoute,ROOM} from './recognition-space.mjs';
-export const WALK=Object.freeze({stride:.84,stance:.60,halfWidth:.10,ankleY:.109,clearance:.032});
+export const WALK=Object.freeze({stride:.72,stance:.62,halfWidth:.06,ankleY:.109,clearance:.024});
 const V=a=>new T.Vector3(...a),UP=V([0,1,0]),X=V([1,0,0]);
 const clean=n=>n.replace(/^mixamorig:?/,'');
 const pos=b=>b.getWorldPosition(new T.Vector3());
 const interpolate=(a,b,u)=>a.clone().lerp(b,u);
 // Retarget the original Walking clip's complete joint frames (including twist),
 // then constrain ground contacts. The approved standing solver is independent.
-export function createWalkingPerformance({data,model,bones,aim,shiftWorld,rotateWorld,feet,lengths,hipRest}){
+export function createWalkingPerformance({data,model,bones,aim,shiftWorld,rotateWorld,feet,solve,lengths,hipRest}){
  const nodes=data.nodes.map(n=>{const o=new T.Object3D();o.name=n.name||'';if(n.translation)o.position.fromArray(n.translation);if(n.rotation)o.quaternion.fromArray(n.rotation);if(n.scale)o.scale.fromArray(n.scale);if(n.matrix)new T.Matrix4().fromArray(n.matrix).decompose(o.position,o.quaternion,o.scale);return o;});
  data.nodes.forEach((n,i)=>n.children?.forEach(j=>nodes[i].add(nodes[j])));
  const root=new T.Group();data.roots.forEach(i=>root.add(nodes[i]));root.updateMatrixWorld(true);model.updateMatrixWorld(true);
@@ -39,7 +39,7 @@ export function createWalkingPerformance({data,model,bones,aim,shiftWorld,rotate
  const filtered=frames.map((f,i)=>({hip:f.hip,yaw:f.yaw,q:Object.fromEntries(names.map(n=>{
   const q=frames[(i+count-2)%count].q[n].clone();let total=1;
   for(const [j,w] of [[-1,4],[0,6],[1,4],[2,1]]){q.slerp(frames[(i+count+j)%count].q[n],w/(total+w));total+=w;}
-  const amplitude=n.includes('Shoulder')?.45:n.includes('Arm')||n.includes('Hand')?.72:1;
+  const amplitude=n==='Hips'?.38:n.startsWith('Spine')?.32:n.includes('Shoulder')?.12:n.includes('Arm')?.25:n.includes('Hand')?.32:1;
   return [n,mean[n].clone().slerp(q,amplitude)];
  }))}));
  reset();
@@ -47,8 +47,17 @@ export function createWalkingPerformance({data,model,bones,aim,shiftWorld,rotate
   const f=((phase%1)+1)%1*count,i=Math.floor(f),u=f-i,a=filtered[i],b=filtered[(i+1)%count];
   for(const n of names)bones[n].quaternion.copy(mean[n]).slerp(a.q[n].clone().slerp(b.q[n],u),weight);
   const hip=interpolate(a.hip,b.hip,u).sub(hipMean);
-  shiftWorld(bones.Hips,[hip.x*legScale*.55*weight,-.028+hip.y*legScale*.20*weight,0]);
-  rotateWorld(bones.Spine,[0,1,0],-(a.yaw+(b.yaw-a.yaw)*u)*.25*weight);
+  shiftWorld(bones.Hips,[hip.x*legScale*.22*weight,-.028+hip.y*legScale*.12*weight,0]);
+  rotateWorld(bones.Spine,[0,1,0],-(a.yaw+(b.yaw-a.yaw)*u)*.08*weight);
+  // Compact, watchful posture: a little tension, without a crouch or arm pumping.
+  rotateWorld(bones.Spine,[1,0,0],.024);rotateWorld(bones.Head,[1,0,0],.045);
+  for(const side of ['Left','Right']){
+   const sign=side==='Left'?1:-1;rotateWorld(bones[side+'Shoulder'],[0,0,1],sign*.035);
+   const wrist=pos(bones[side+'Hand']),palm=bones[side+'Hand'].getWorldQuaternion(new T.Quaternion());
+   wrist.x*=.67;wrist.y+=.035;wrist.z=wrist.z*.65+.045;
+   solve(side,'Arm',wrist,V([sign*.18,.94,.20]));model.updateMatrixWorld(true);
+   bones[side+'Hand'].quaternion.copy(bones[side+'Hand'].parent.getWorldQuaternion(new T.Quaternion()).invert().multiply(palm));
+  }
  }
  upper(0,0);model.updateMatrixWorld(true);
  const neutralHands=Object.fromEntries(['Left','Right'].map(s=>[s,pos(bones[s+'Hand']).toArray()]));reset();
@@ -79,25 +88,25 @@ export function createWalkingPerformance({data,model,bones,aim,shiftWorld,rotate
   for(const g of goals){g.goal=local(g.point,spec);const hip=pos(bones[g.side+'UpLeg']),horizontal=(hip.x-g.goal.x)**2+(hip.z-g.goal.z)**2,reach=lengths[g.side+'Leg'].reduce((a,b)=>a+b)*.985;lower=Math.max(lower,hip.y-g.goal.y-Math.sqrt(Math.max(.01,reach*reach-horizontal)));}
   if(lower>0)shiftWorld(bones.Hips,[0,-lower,0]);
   for(const g of goals){
-   const sign=g.side==='Left'?1:-1,forward=V([sign*.015,-.059,.069]).applyAxisAngle(X,g.pitch).applyAxisAngle(UP,g.yaw-spec.turn);
+   const sign=g.side==='Left'?1:-1,forward=V([sign*.006,-.059,.069]).applyAxisAngle(X,g.pitch).applyAxisAngle(UP,g.yaw-spec.turn);
    // A stable anatomical bend plane avoids the near-extension pole flip that
    // caused the previous abrupt knee kicks. Flexion follows the contact goal.
-   feet(g.side,g.goal,V([sign*.12,.43,.65]),1,forward);
+   const pole=pos(bones[g.side+'UpLeg']).lerp(g.goal,.5);pole.x+=sign*.008;pole.z+=.60;feet(g.side,g.goal,pole,1,forward);
    const toe=g.side+'ToeBase',end=g.side+'Toe_End';if(bones[end])aim(toe,end,pos(bones[toe]).add(V([0,0,.1]).applyAxisAngle(UP,g.yaw-spec.turn)).toArray(),g.stance?1:.4);
   }
  }
  let supports=[];
  function gait(spec){
-  const m=spec.motion,phase=m.distance/WALK.stride+.4,weight=ease(m.speed/.25);upper(phase,weight);
+  const m=spec.motion,phase=m.distance/WALK.stride+.4,weight=ease(m.speed/.25);upper(phase,weight);if(spec.phase==='right-door-peek')shiftWorld(bones.Hips,[-.075*spec.peek/1.25*(spec.peekSide||1),0,0]);
   const goals=['Left','Right'].map(side=>strideFoot(m,side));
   if(m.settleTime!==undefined){
    const first=goals.find(g=>!g.stance)?.side||'Left';
-   for(const g of goals){const u=clamp((m.settleTime-(g.side===first?0:.38))/(g.side===first?.43:.47)),target=V([g.side==='Left'?WALK.halfWidth:-WALK.halfWidth,WALK.ankleY,.03]).applyAxisAngle(UP,spec.turn).add(V(spec.position));g.point.lerp(target,soften(u));g.point.y+=.022*Math.sin(Math.PI*u)**2;g.pitch*=1-soften(u);g.yaw+=(spec.turn-g.yaw)*soften(u);g.stance=false;}
+   for(const g of goals){const u=clamp((m.settleTime-(g.side===first?0:.25))/(g.side===first?.30:.32)),target=V([g.side==='Left'?WALK.halfWidth:-WALK.halfWidth,WALK.ankleY,.03]).applyAxisAngle(UP,spec.turn).add(V(spec.position));g.point.lerp(target,soften(u));g.point.y+=.022*Math.sin(Math.PI*u)**2;g.pitch*=1-soften(u);g.yaw+=(spec.turn-g.yaw)*soften(u);g.stance=false;}
   }
   constrain(goals,spec);
   supports=goals.filter(g=>g.stance).map(g=>{const actual=pos(bones[g.side+'Foot']).applyAxisAngle(UP,spec.turn).add(V(spec.position));return {side:g.side,cycle:g.cycle,anchor:g.anchor.toArray(),pitch:g.pitch,error:actual.distanceTo(g.point)};});
  }
- function idle(spec){upper(0,0);if(spec.phase==='right-door-peek')shiftWorld(bones.Hips,[-.075*spec.peek/1.25,0,0]);constrain(['Left','Right'].map(side=>({side,point:V([side==='Left'?WALK.halfWidth:-WALK.halfWidth,WALK.ankleY,.03]).applyAxisAngle(UP,spec.turn).add(V(spec.position)),yaw:spec.turn,pitch:0,stance:true})),spec);supports=[];}
+ function idle(spec){upper(0,0);if(spec.phase==='right-door-peek')shiftWorld(bones.Hips,[-.075*spec.peek/1.25*(spec.peekSide||1),0,0]);constrain(['Left','Right'].map(side=>({side,point:V([side==='Left'?WALK.halfWidth:-WALK.halfWidth,WALK.ankleY,.03]).applyAxisAngle(UP,spec.turn).add(V(spec.position)),yaw:spec.turn,pitch:0,stance:true})),spec);supports=[];}
  function turn(spec){
   upper(0,0);const {from,to,progress:p}=spec.turnStep,goals=[];
   const first=to>from?'Left':'Right';
@@ -107,6 +116,6 @@ export function createWalkingPerformance({data,model,bones,aim,shiftWorld,rotate
   }
   shiftWorld(bones.Hips,[(first==='Left'?-.015:.015)*Math.sin(Math.PI*p*2),0,0]);constrain(goals,spec);supports=[];
  }
- idle({position:[0,0,0],turn:0,phase:'idle',peek:0});const neutralHip=pos(bones.Hips).toArray();for(const side of ['Left','Right'])neutralHands[side]=pos(bones[side+'Hand']).toArray();reset();
- return {apply(spec){if(spec.turnStep)turn(spec);else if(spec.motion)gait(spec);else idle(spec);},neutralHands,neutralHip,get supports(){return supports;},report:{clip:'Walking',samples:count,...WALK,method:'complete-joint-frame retarget, relaxed upper body, distance-driven phase, heel/toe contact IK'},dispose(){mixer.stopAllAction();mixer.uncacheRoot(root);}};
+ idle({position:[0,0,0],turn:0,phase:'idle',peek:0});const neutralHip=pos(bones.Hips).toArray(),neutralElbows=Object.fromEntries(['Left','Right'].map(s=>[s,pos(bones[s+'ForeArm']).toArray()]));for(const side of ['Left','Right'])neutralHands[side]=pos(bones[side+'Hand']).toArray();reset();
+ return {apply(spec){if(spec.turnStep)turn(spec);else if(spec.motion)gait(spec);else idle(spec);},prepare(u){for(const n of names.filter(n=>n==='Hips'||n.startsWith('Spine')||n==='Neck'||n==='Head'||n.includes('Shoulder')))bones[n].quaternion.copy(bind[n].q).slerp(mean[n],u);rotateWorld(bones.Spine,[1,0,0],.024*u);rotateWorld(bones.Head,[1,0,0],.045*u);for(const side of ['Left','Right'])rotateWorld(bones[side+'Shoulder'],[0,0,1],(side==='Left'?1:-1)*.035*u);},neutralHands,neutralHip,neutralElbows,get supports(){return supports;},report:{clip:'Walking',samples:count,...WALK,method:'complete-joint-frame retarget, compact watchful upper body, distance-driven phase, heel/toe contact IK'},dispose(){mixer.stopAllAction();mixer.uncacheRoot(root);}};
 }

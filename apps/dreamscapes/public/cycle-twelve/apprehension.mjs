@@ -11,7 +11,7 @@ function envelope(t,e){
 }
 export function approachApprehension(t,beats){
  const events=[
-  {id:'approach-check',start:beats.approachStart+3.15,in:.56,hold:.52,out:.34,lag:.21,bodyIn:.45,bodyOut:.56,side:1,strength:.91,listen:false},
+  {id:'approach-check',start:beats.approachStart+1.25,in:.56,hold:.52,out:.34,lag:.21,bodyIn:.45,bodyOut:.56,side:1,strength:.91,listen:false},
   {id:'approach-listen',start:beats.listenStart-.78,in:.60,hold:beats.listenEnd-beats.listenStart+.40,out:.38,lag:.18,bodyIn:.48,bodyOut:.62,side:-1,strength:.98,listen:true}
  ];
  for(const event of events){const pose=envelope(t,event);if(pose)return pose;}
