@@ -1,6 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kit — performance review</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kit - performance review</title>
 <style>body{margin:0;background:#19191d;color:#eee;font:16px/1.5 system-ui}main{max-width:1200px;margin:auto;padding:16px}.stage{position:relative;width:100%;aspect-ratio:1671/941;overflow:hidden;background:#35383e}.stage>img,.kit-hall{position:absolute;inset:0;width:100%;height:100%}.side canvas{width:100%;height:100%;display:block}.controls{display:flex;gap:14px;align-items:center;margin:14px 0}button,a{color:inherit}button{padding:8px 16px;background:#40434b;border:1px solid #888;border-radius:5px}input{flex:1}output{min-width:220px}h1{font-size:22px;margin:0 0 12px}.note{color:#ccc}.side{aspect-ratio:16/9}</style></head>
-<body><main><h1>Kit’s movement — development review</h1><div class="stage"></div><div class="controls"><button id="play">Play</button><input id="time" type="range" min="0" max="50" step=".01" value="0" aria-label="Animation time"><output></output></div><p class="note"><a href="?view=hall">Full encounter</a> · <a href="?view=side">Unobstructed side inspection</a>. Playback is normal speed. The inspection view removes occlusion and uses a separate side camera; the encounter retains its original camera, room and mirrors.</p></main>
+<body><main><h1>Kit's movement - development review</h1><div class="stage"></div><div class="controls"><button id="play">Play</button><input id="time" type="range" min="0" max="50" step=".01" value="0" aria-label="Animation time"><output></output></div><p class="note"><a href="?view=hall">Full encounter</a> - <a href="?view=side">Unobstructed side inspection</a>. Playback is normal speed. The inspection view removes occlusion and uses a separate side camera; the encounter retains its original camera, room and mirrors.</p></main>
 <script type="module">
 import * as T from '../../experiments/carnival/vendor/three.module.js';
 import {createKit,choreography,INTRO_SECONDS} from '../kit-renderer.mjs';
@@ -8,7 +8,7 @@ import {createHall} from '../hall-renderer.mjs';
 import {SEAT,BEATS} from '../recognition-space.mjs';
 import {interactionApprehension} from '../apprehension.mjs';
 const stage=document.querySelector('.stage'),slider=document.querySelector('input'),output=document.querySelector('output'),play=document.querySelector('#play');
-const view=new URLSearchParams(location.search).get('view'),side=view==='side'||view==='walk'||view==='acting',interaction=view==='interaction'||view==='acting',duration=interaction?45:INTRO_SECONDS;
+const view=new URLSearchParams(location.search).get('view'),side=view==='side'||view==='walk'||view==='acting'||['overhead','front','rear'].includes(view),interaction=view==='interaction'||view==='acting',duration=interaction?45:INTRO_SECONDS;
 const kit=await createKit();let hall,camera,grid;
 if(side){
  stage.classList.add('side');stage.append(kit.canvas);
@@ -20,9 +20,28 @@ if(side){
  const art=new Image();art.src='/experiments/carnival/locations/fun-house.png';art.className='location-background';await art.decode();stage.append(art);hall=createHall(stage,kit);
 }
 slider.max=duration;
+const diagnostic=['overhead','front','rear'].includes(view);let routeLine,heading,travel,poseLine,poseEdges=[],headMarker,markers=[];
+if(view==='overhead'){
+ // The overhead diagnostic draws the actual posed joints. The full skinned
+ // character remains in the side/front/rear and player-perspective recordings.
+ kit.meshes.forEach(m=>m.visible=false);
+ poseEdges=Object.values(kit.bones).filter(b=>b.parent?.isBone&&!/Thumb|Index|Middle|Ring|Pinky/.test(b.name));
+ const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.BufferAttribute(new Float32Array(poseEdges.length*6),3));
+ poseLine=new T.LineSegments(geometry,new T.LineBasicMaterial({color:0xffd29a,depthTest:false}));poseLine.renderOrder=20;kit.scene.add(poseLine);
+ headMarker=new T.Mesh(new T.SphereGeometry(.09,8,6),new T.MeshBasicMaterial({color:0xffd29a,depthTest:false}));headMarker.renderOrder=20;kit.scene.add(headMarker);
+ camera=new T.OrthographicCamera(-9,9,5.065,-5.065,.05,40);camera.position.set(-.4,18,-2.5);camera.up.set(0,0,-1);camera.lookAt(-.4,0,-2.5);camera.updateMatrixWorld();
+ kit.occluders.forEach(o=>{o.visible=o.name!=='hall-floor';o.material=new T.MeshBasicMaterial({color:0x83a6c4,transparent:true,opacity:.16,depthWrite:false});const e=new T.LineSegments(new T.EdgesGeometry(o.geometry),new T.LineBasicMaterial({color:0x7598b8}));o.add(e);});
+ grid.geometry.dispose();grid.geometry=new T.GridHelper(20,40).geometry;grid.position.set(0,-.03,-2);
+ const points=[];for(let t=14;t<INTRO_SECONDS;t+=.05)points.push(new T.Vector3(...choreography(t).position).add(new T.Vector3(0,.03,0)));
+ routeLine=new T.Line(new T.BufferGeometry().setFromPoints(points),new T.LineBasicMaterial({color:0x59d9d0}));kit.scene.add(routeLine);
+ heading=new T.ArrowHelper(new T.Vector3(0,0,1),new T.Vector3(),.95,0xffb54a,.2,.12);travel=new T.ArrowHelper(new T.Vector3(0,0,1),new T.Vector3(),.65,0x55e6dc,.2,.12);kit.scene.add(heading,travel);
+ for(let i=0;i<2;i++){const m=new T.Mesh(new T.SphereGeometry(.055),new T.MeshBasicMaterial({color:0xff6688}));kit.scene.add(m);markers.push(m);}
+}
 let time=0,playing=false,last=0;
-function draw(t){time=Math.max(0,Math.min(duration,t));const spec=interaction?{...choreography(INTRO_SECONDS),phase:'story',reach:1,headYaw:0,fear:interactionApprehension(time)}:choreography(time);if(side){kit.pose(time,spec);if(view==='walk'){const root=new T.Vector3(...spec.position),eye=new T.Vector3(-3.25,1.12,.3).applyAxisAngle(new T.Vector3(0,1,0),spec.turn);camera.position.copy(root).add(eye);camera.lookAt(root.clone().add(new T.Vector3(0,.77,.2)));grid.position.x=root.x;grid.position.z=root.z;}kit.renderer.render(kit.scene,camera);}else hall.draw(time,spec);slider.value=time;output.textContent=time.toFixed(2)+' s · '+spec.phase;}
-play.onclick=()=>{if(time>=(side&&!interaction?14:duration))time=0;playing=!playing;last=0;play.textContent=playing?'Pause':'Play';};slider.oninput=()=>{playing=false;play.textContent='Play';draw(Number(slider.value));};
-function frame(now){if(playing){if(last)draw(time+Math.min(.1,(now-last)/1000));last=now;if(time>=(side&&!interaction?14:duration)){playing=false;play.textContent='Play';}}requestAnimationFrame(frame);}requestAnimationFrame(frame);draw(0);
-window.kitReview={kit,draw,beats:BEATS,duration,get time(){return time;},get playing(){return playing;},play(){time=0;last=0;playing=true;play.textContent='Pause';},pause(){playing=false;last=0;},snapshot(){const joints={};for(const name of ['Hips','Head','RightHand','LeftHand','RightLeg','LeftLeg','RightFoot','LeftFoot','Spine2'])joints[name]=kit.bones[name].getWorldPosition(new T.Vector3()).toArray();return {time,pose:kit.currentPose,joints,performance:kit.performance.report,space:kit.snapshot()};}};
+function draw(t){time=Math.max(0,Math.min(duration,t));const spec=interaction?{...choreography(INTRO_SECONDS),phase:'story',reach:1,headYaw:0,fear:interactionApprehension(time)}:choreography(time);if(side){kit.pose(time,spec);if(view==='walk'){const root=new T.Vector3(...spec.position),eye=new T.Vector3(-3.25,1.12,.3).applyAxisAngle(new T.Vector3(0,1,0),spec.turn);camera.position.copy(root).add(eye);camera.lookAt(root.clone().add(new T.Vector3(0,.77,.2)));grid.position.x=root.x;grid.position.z=root.z;}if(view==='front'||view==='rear'){const root=new T.Vector3(...spec.position);camera.position.copy(new T.Vector3(0,1.1,view==='front'?3.1:-3.1).applyAxisAngle(new T.Vector3(0,1,0),spec.turn).add(root));camera.lookAt(root.clone().add(new T.Vector3(0,.85,0)));grid.position.copy(root);grid.position.y=-.02;}
+ if(view==='overhead'){const a=poseLine.geometry.attributes.position;poseEdges.forEach((b,i)=>{const p=b.parent.getWorldPosition(new T.Vector3()),q=b.getWorldPosition(new T.Vector3());a.setXYZ(i*2,p.x,p.y,p.z);a.setXYZ(i*2+1,q.x,q.y,q.z);});a.needsUpdate=true;headMarker.position.copy(kit.bones.Head.getWorldPosition(new T.Vector3()));const root=new T.Vector3(...spec.position);heading.position.copy(root).setY(1.9);heading.setDirection(new T.Vector3(Math.sin(spec.turn),0,Math.cos(spec.turn)));const next=choreography(Math.min(INTRO_SECONDS,t+.04)),prev=choreography(Math.max(0,t-.04)),v=new T.Vector3(...next.position).sub(new T.Vector3(...prev.position));travel.visible=v.length()>.0001;travel.position.copy(root).setY(2.05);if(travel.visible)travel.setDirection(v.normalize());markers.forEach((m,i)=>m.position.copy(kit.bones[(i?'Right':'Left')+'Foot'].getWorldPosition(new T.Vector3())).setY(1.95));}
+ kit.renderer.render(kit.scene,camera);}else hall.draw(time,spec);slider.value=time;output.textContent=time.toFixed(2)+' s - '+spec.phase;}
+play.onclick=()=>{if(time>=(view==='side'?14:duration))time=0;playing=!playing;last=0;play.textContent=playing?'Pause':'Play';};slider.oninput=()=>{playing=false;play.textContent='Play';draw(Number(slider.value));};
+function frame(now){if(playing){if(last)draw(time+Math.min(.1,(now-last)/1000));last=now;if(time>=(view==='side'?14:duration)){playing=false;play.textContent='Play';}}requestAnimationFrame(frame);}requestAnimationFrame(frame);draw(0);
+window.kitReview={kit,draw,inspectionCamera:camera,beats:BEATS,duration,get time(){return time;},get playing(){return playing;},play(){time=0;last=0;playing=true;play.textContent='Pause';},pause(){playing=false;last=0;},snapshot(){const joints={};for(const name of ['Hips','Head','RightHand','LeftHand','RightLeg','LeftLeg','RightFoot','LeftFoot','Spine2'])joints[name]=kit.bones[name].getWorldPosition(new T.Vector3()).toArray();return {time,pose:kit.currentPose,joints,performance:kit.performance.report,space:kit.snapshot()};}};
 </script></body></html>

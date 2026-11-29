@@ -30,30 +30,44 @@ export async function createKit(){
   const bend=shoulder.clone().addScaledVector(axis,along).addScaledVector(pole,height);
   aim(side+'Arm',side+'ForeArm',bend.toArray(),weight);aim(side+'ForeArm',side+'Hand',goal.toArray(),weight);
  }
+ const headBindWorld=bones.Head.getWorldQuaternion(new T.Quaternion());
  const performance=await createPerformance({model,bones,pivot,aim,shiftWorld,rotateWorld});
  let lastPose;
  function pose(t,spec){
   pivot.position.set(0,0,0);pivot.rotation.set(0,0,0);pivot.updateMatrixWorld(true);for(const v of base){v.b.position.copy(v.p);v.b.quaternion.copy(v.q);v.b.scale.copy(v.s);}
   performance.apply(t,spec);
-  rotateWorld(bones.Head,[0,1,0],spec.headYaw||0);
   if(spec.peek){
    const a=spec.peek*(spec.phase==='right-door-peek'?(spec.peekSide||1):1);
    if(spec.phase==='right-door-peek'){
     // A small lateral lean around the FIXED jamb. Torso stays behind its wall;
     // the same lean eases back before any concealed walking begins.
-    rotateWorld(bones.Spine,[0,0,1],.42*a);
-    rotateWorld(bones.Spine2,[0,0,1],.18*a);
-    rotateWorld(bones.Neck,[0,0,1],.08*a);
-    rotateWorld(bones.Head,[0,0,1],-.60*a);
-    const support=a<0?'Left':'Right',sign=a<0?1:-1,weight=Math.min(1,Math.abs(a));
-    reachArm(support,[sign*.25,1.22,.08],weight);
-    aim(support+'Hand',support+'HandMiddle1',[sign*.27,1.30,.08],weight);
+    // Face the direction of travel into the corner, then lean forward around
+    // its edge. Turning her whole body toward the player first forced an
+    // unnecessary concealed corner and hid almost all of the original peek.
+    const lean=spec.peek;
+    rotateWorld(bones.Spine,[1,0,0],.64*lean);
+    rotateWorld(bones.Spine2,[1,0,0],.20*lean);
+    rotateWorld(bones.Neck,[1,0,0],.18*lean);
+    rotateWorld(bones.Head,[1,0,0],-1.02*lean);
+    rotateWorld(bones.Spine1,[0,1,0],-.30*lean/1.25);rotateWorld(bones.Spine2,[0,1,0],-.70*lean/1.25);
+    rotateWorld(bones.LeftShoulder,[0,1,0],-.4*lean/1.25);
+    reachArm('Right',[-.24,1.20,.08],Math.min(1,lean));
+    aim('RightHand','RightHandMiddle1',[-.24,1.30,.08],Math.min(1,lean));
    }else{
     rotateWorld(bones.Spine,[0,0,1],.24*a);
     rotateWorld(bones.Spine2,[0,0,1],.16*a);
     rotateWorld(bones.Neck,[0,0,1],.10*a);
     rotateWorld(bones.Head,[0,0,1],-.16*a);
    }
+  }
+  rotateWorld(bones.Head,[0,1,0],spec.headYaw||0);
+  if(spec.phase==='right-door-peek'&&spec.peek){
+   // Aim the face at the actual player camera, in the head's bind frame. Adding
+   // Euler yaw to an already bent/twisted chain left her looking into the jamb.
+   model.updateMatrixWorld(true);const h=worldPosition(bones.Head).applyAxisAngle(new T.Vector3(0,1,0),spec.turn).add(new T.Vector3(...spec.position));
+   const yaw=Math.atan2(ROOM.camera.position[0]-h.x,ROOM.camera.position[2]-h.z)-spec.turn;
+   const desired=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),yaw).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),.05)).multiply(headBindWorld);
+   const local=bones.Head.parent.getWorldQuaternion(new T.Quaternion()).invert().multiply(desired);bones.Head.quaternion.slerp(local,ease(spec.peek/1.25));
   }
   if(spec.reach){const a=spec.reach;aim('RightArm','RightForeArm',[-.28,1.12,.20],a);aim('RightForeArm','RightHand',[-.26,1.37,.43],a);aim('RightHand','RightHandMiddle1',[-.25,1.48,.45],a);}
   if(spec.reach>.5){for(const finger of ['Index','Middle','Ring','Pinky'])for(let joint=1;joint<4;joint++){const name='RightHand'+finger+joint,b=bones[name];if(b){model.updateMatrixWorld(true);const wp=worldPosition(b);aim(name,'RightHand'+finger+(joint+1),[wp.x,wp.y+.1,wp.z],ease((spec.reach-.5)*2));}}}
