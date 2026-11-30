@@ -588,16 +588,16 @@
     "sha256": "4afd189babc7996a22bbd4bfda6f188f503d3cfc27bd619b174149fc0f1ac6fb"
   },
   "cycle-twelve/encounter.js": {
-    "bytes": 11169,
-    "sha256": "45c93766a3dc9dacd683a35699883ef2c75641e6803ec37aace215ff59fb01ea"
+    "bytes": 11903,
+    "sha256": "56eea49613885364520c5b96cc2e4d11ac1739f061a65fe0ed7cac7b024db9c9"
   },
   "cycle-twelve/hall-renderer.mjs": {
     "bytes": 5779,
     "sha256": "da006c35704699c507708a7397fc968edb90f0b315641d9ba0e25a7e0b62a09e"
   },
   "cycle-twelve/kit-renderer.mjs": {
-    "bytes": 8881,
-    "sha256": "d1d72dd9e23c73c05a583361affd0d29c7f8a13f96a828db96e357d2d1440d0a"
+    "bytes": 10305,
+    "sha256": "989c78da131dde81654045583153045ae53dc02da729f724521002f968e6124e"
   },
   "cycle-twelve/kit.glb": {
     "bytes": 8542764,
@@ -656,8 +656,8 @@
     "sha256": "36dbe1457bc2dad178ccf323732dbf2179696b6737791aafd4047d9569ea8ee3"
   },
   "cycle-twelve/recognition-space.mjs": {
-    "bytes": 3704,
-    "sha256": "ed3367835a48487526e34af67ea9a1d52800b1431a41a614d6ee275e1fb6c7d3"
+    "bytes": 10600,
+    "sha256": "09e678b29a673807503dbb6b0279f28eaeedf88d7fd08e1642df31a262a63026"
   },
   "cycle-twelve/review/mobile.png": {
     "bytes": 554559,
@@ -670,5 +670,29 @@
   "cycle-twelve/review/rise.png": {
     "bytes": 2304787,
     "sha256": "e3265273c06b85fddc59205559f3e2c9fbbd067d9c095ae31d950266ff24e8ae"
+  },
+  "cycle-twelve/kit-performance.mjs": {
+    "bytes": 12045,
+    "sha256": "8be322ad322e9115f75a491dd9e33e9cc304fd9899b563341f82cea93758523c"
+  },
+  "cycle-twelve/review/performance.html": {
+    "bytes": 8031,
+    "sha256": "20ba70878faa04dd9c0b441a343a25b51657d3ed80d96701239d7553664ae250"
+  },
+  "cycle-twelve/standing-motion.mjs": {
+    "bytes": 3706,
+    "sha256": "0fb32d99a6169759cdef54fc9c642828feae6bf405bff494440263b17d0c4157"
+  },
+  "cycle-twelve/walking-motion.json": {
+    "bytes": 226979,
+    "sha256": "3272372d6f4773667cbd1dea2fc8690ae1060ec1bff147e8fc27417c5ce52d1a"
+  },
+  "cycle-twelve/walking-performance.mjs": {
+    "bytes": 16118,
+    "sha256": "bf2119d328e71c0edf8f6c1cd148560c2afb1aa01707c8f5647ad837567f2001"
+  },
+  "cycle-twelve/apprehension.mjs": {
+    "bytes": 2066,
+    "sha256": "7f3fa5f226cff2bb0833bbb63f78f519032fd94b8ea0a3fcdd7f2cd5bdc8ba9e"
   }
 }

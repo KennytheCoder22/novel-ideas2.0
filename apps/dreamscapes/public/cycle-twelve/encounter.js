@@ -4,9 +4,11 @@ import '/cycle-nine/encounter.js';
 import {fresh,normalize,nodes,choose,contextLine,replay} from './story.mjs';
 import {createKit,choreography,INTRO_SECONDS,ease} from './kit-renderer.mjs';
 import {createHall} from './hall-renderer.mjs';
+import {interactionApprehension} from './apprehension.mjs';
+import {ROOM} from './recognition-space.mjs';
 const root=document.documentElement,cache=new Map(),clocks=new Map(),motion=matchMedia('(prefers-reduced-motion: reduce)');
 const key=b=>'dreamscapes.kit-living.v1.'+b,clockKey=b=>'dreamscapes.kit-recognition-arrival.v1.'+b;
-let band=getAgeBand().id,state=load(band),elapsed=loadClock(band),host,plane,ui,line,planks,toolbar,caption,hall,kitPromise,raf,last=0,clock=0,cueStart=0,choiceUnlock=0,generation=0,failed=false,active=false,frames=0,lastFrame=0,skip,focusNext=false;
+let band=getAgeBand().id,state=load(band),elapsed=loadClock(band),host,plane,ui,line,planks,toolbar,caption,hall,kitPromise,raf,last=0,clock=0,cueStart=0,choiceUnlock=0,generation=0,failed=false,active=false,frames=0,lastFrame=0,skip,focusNext=false,interactionStart=null;
 function load(b){if(cache.has(b))return cache.get(b);try{return normalize(JSON.parse(localStorage.getItem(key(b))));}catch{return fresh();}}
 function loadClock(b){if(clocks.has(b))return clocks.get(b);try{return Math.max(0,Math.min(INTRO_SECONDS,Number(sessionStorage.getItem(clockKey(b)))||0));}catch{return 0;}}
 function save(){cache.set(band,state);try{localStorage.setItem(key(band),JSON.stringify(state));}catch{}}
@@ -17,7 +19,7 @@ const inRoom=()=>root.dataset.location==='fun-house'&&!root.dataset.travelling&&
 const canRun=()=>inRoom()&&!document.querySelector('dialog[open]');
 function small(text,fn,parent=toolbar){const b=document.createElement('button');b.type='button';b.className='kit-small';b.textContent=text;b.onclick=fn;parent.append(b);return b;}
 function announce(text){if(caption)caption.textContent=text;}
-function finishIntro(){elapsed=INTRO_SECONDS;state={...state,introSeen:true,recognitionSeen:true};save();saveClock();cueStart=clock;choiceUnlock=clock;paint();announce(reduced()?'Kit slowly recognizes you, rises against the wall, watches from two hiding places, and rests her palm on the glass.':'Kit rests her palm against the glass. Her silent look asks for help.');}
+function finishIntro(){if(interactionStart===null)interactionStart=clock;elapsed=INTRO_SECONDS;state={...state,introSeen:true,recognitionSeen:true};save();saveClock();cueStart=clock;choiceUnlock=clock;paint();announce(reduced()?'Kit slowly recognizes you, rises with support from her hand and knee, watches from two hiding places, and rests her palm on the glass.':'Kit rests her palm against the glass. Her silent look asks for help.');}
 function paint(){
  if(!ui)return;const focus=document.activeElement,hadPlank=planks.contains(focus);line.replaceChildren();planks.replaceChildren();toolbar.replaceChildren();
  if(elapsed<INTRO_SECONDS&&!failed){
@@ -32,7 +34,7 @@ function paint(){
   addPlank('A story to take with me',()=>window.DreamscapesReading?.openShelf(document.activeElement));
   ui.dataset.choiceCount='2';
  }else if(clock>=choiceUnlock||reduced()||failed){for(const choice of choices)addPlank(choice.label,()=>select(choice.id));}
- small(reduced()?'Recall Kit’s arrival':'Watch Kit’s arrival',()=>{if(reduced()){finishIntro();schedule();return;}elapsed=0;cueStart=clock;announce('Kit sits alone, far behind the left mirror.');paint();schedule();});
+ small(reduced()?'Recall Kit’s arrival':'Watch Kit’s arrival',()=>{if(reduced()){finishIntro();schedule();return;}elapsed=0;interactionStart=null;cueStart=clock;announce('Kit sits alone, far behind the left mirror.');paint();schedule();});
  if(prior().legacyKit?.node!=='opening'&&prior().legacyKit?.node)small('Our earlier promise',()=>host.querySelector('.story-nine-entry')?.click());
  small('Book shelf',()=>window.DreamscapesReading?.openShelf(document.activeElement));
  if((hadPlank||focusNext)&&planks.querySelector('button')){planks.querySelector('button').focus({preventScroll:true});focusNext=false;}
@@ -48,6 +50,8 @@ function storyPose(t){const p=choreography(INTRO_SECONDS);p.phase='story';p.walk
  if(cue==='secret-room'){p.position=[-.20*ease(dt/2),0,2-.8*ease(dt/2)];p.turn=.3;p.point=.5;}
  if(cue==='shadow-approach'||cue==='lantern-boundary'){p.position[0]=-.1;p.turn=-.15;p.point=.6;}
  if(cue==='shadow-friend'){p.position[0]=.22*Math.sin(Math.min(1,dt/2.3)*Math.PI);p.walk=dt<2?.25:0;p.turn=dt<1.2?.25:-.15;p.reach=dt>2?.6:0;}
+ p.headYaw=Math.atan2(ROOM.camera.position[0]-p.position[0],ROOM.camera.position[2]-p.position[2])-p.turn;
+ p.fear=reduced()?null:interactionApprehension(Math.max(0,t-(interactionStart??t)));
  return p;}function frame(now){raf=null;if(!active||!canRun()||!hall){last=0;return;}
  // A 30 Hz cap bounds canvas refraction and skinning on mobile. Hidden rooms
  // and background tabs run no clock, animation mixer or WebGL draw work.
@@ -56,7 +60,7 @@ function storyPose(t){const p=choreography(INTRO_SECONDS);p.phase='story';p.walk
  const before=elapsed;if(elapsed<INTRO_SECONDS)elapsed=Math.min(INTRO_SECONDS,elapsed+dt);
  if(before<INTRO_SECONDS&&elapsed>=INTRO_SECONDS)finishIntro();
  if(elapsed<INTRO_SECONDS){const p=choreography(elapsed);hall.draw(elapsed,p);follow(hall.project(p.position).x);if(Math.floor(before)!==Math.floor(elapsed))saveClock();
-  const words={recognition:'Kit holds your gaze before slowly lifting her head.','wall-supported-rise':'Kit uses the wall to stand, stiff and unsure.','rear-crossing':'Kit crosses cautiously along the rear wall.','right-door-peek':'Only her head and fingers emerge at the doorway.','startled-retreat':'Kit withdraws behind the wall.','middle-beam-peek':'She watches again from behind the middle beam.','slow-approach':'Kit approaches slowly, studying you.','palm-to-glass':'Her palm comes gently to rest on the glass.','silent-appeal':'Kit waits. Her expression asks for help.'};if(words[p.phase]&&ui.dataset.phase!==p.phase)announce(words[p.phase]);ui.dataset.phase=p.phase;
+  const words={recognition:'Kit holds your gaze before slowly lifting her head.','hand-plant':'Kit releases her knees and plants her right hand beside her.','weight-transfer':'Kit shifts her weight onto her planted hand and turns her hips.','half-kneel':'Kit settles onto one knee and braces her hand on her raised thigh.','supported-push':'Kit pushes through her planted foot and supporting hand.','standing-balance':'Kit steadies herself before taking a step.','rear-crossing':'Kit crosses cautiously along the rear wall.','right-door-peek':'Only her head and fingers emerge at the doorway.','startled-retreat':'Kit withdraws behind the wall.','center-appearance':'Kit emerges near the center mirror and moves toward you.','slow-approach':'Kit approaches slowly, studying you.','palm-to-glass':'Her palm comes gently to rest on the glass.','silent-appeal':'Kit waits. Her expression asks for help.'};if(words[p.phase]&&ui.dataset.phase!==p.phase)announce(words[p.phase]);ui.dataset.phase=p.phase;
  }else{const pose=storyPose(clock);hall.draw(clock,pose,nodes[state.node].cue,reduced()?4:clock-cueStart);if(planks.childElementCount===0&&clock>=choiceUnlock)paint();}
  if(!reduced())schedule();
 }
