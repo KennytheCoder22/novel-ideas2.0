@@ -6577,7 +6577,7 @@ function handleLeft(card?: SwipeDeckCard | null) {
                           {(currentCard as any)?.title ?? ""}
                         </Text>
                         <Text style={styles.swipeAuthor}>
-                          {(currentCard as any)?.author ?? ""}
+                          {cardCategoryFromTags(currentCard) === "games" ? "Video Game" : currentCard.author ?? ""}
                         </Text>
                         <Text style={styles.swipeGenre}>
                           {(currentCard as any)?.genre ?? ""}
