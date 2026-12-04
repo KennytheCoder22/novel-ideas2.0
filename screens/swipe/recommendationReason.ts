@@ -54,17 +54,78 @@ function actualDescription(candidate: BookDetails): string {
   return cleanRecommendationDescription(candidate.displayDescription || candidate.description);
 }
 
-function sharedStoryReason(description: string, likedTitle: string): string | undefined {
-  const reference = description.match(/\b(?:sequel|follow[- ]up) to\b([^.!?]+)/i)?.[1];
-  if (reference && normalized(likedTitle).split(" ").length >= 2 && hasPhrase(reference, likedTitle)) {
-    return "You liked “" + likedTitle + ".” The description identifies this book as its sequel.";
+const COMPARISON_OR_PROMOTION = /\b(?:for fans of|if you (?:like[ds]?|love[ds]?)|perfect for (?:readers|fans) of|reminiscent of|compared (?:to|with)|readers of|bestselling author of)\b/i;
+const CROSSOVER_ACTION = /\b(?:adventures? with|alongside|teams? up with|team(?:s|ing)? up to fight with|teaming up with|join(?:s|ing)? forces with|cross(?:es|ing)? paths with|guest[- ]stars?|guest[- ]starring)\b/gi;
+const CROSSOVER_ENTITIES = [
+  { like: /^(?:the )?avengers(?: |$)/, mention: /\b(?:new |young |mighty )?avengers\b/i },
+  { like: /^spider man(?: |$)/, mention: /\bspider[- ]man\b/i },
+  { like: /^(?:the )?batman(?: |$)/, mention: /\b(?:batman|bruce wayne)\b/i },
+  { like: /^superman(?: |$)/, mention: /\b(?:superman|clark kent)\b/i },
+];
+
+function isPromotional(sentence: string): boolean {
+  return COMPARISON_OR_PROMOTION.test(sentence);
+}
+
+function isNegated(sentence: string, index: number): boolean {
+  const beforeMatch = sentence.slice(Math.max(0, index - 32), index);
+  return /\b(?:no|not|never|without)\s+(?:\w+\s+){0,3}$/i.test(beforeMatch);
+}
+
+function descriptionSentences(description: string): string[] {
+  // Keep common name abbreviations within their sentence.
+  const sentenceText = description.replace(/\b(Mr|Mrs|Ms|Dr|Prof|St|Jr|Sr)\.(?=\s+[A-Z])/g, "$1\u0000");
+  return (sentenceText.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g) ?? [sentenceText])
+    .slice(0, 12).map((sentence) => sentence.replace(/\u0000/g, "."));
+}
+
+function storyQuote(likedTitle: string, sentence: string, match: RegExpExecArray): string {
+  return "You liked “" + likedTitle + ".” The description says, “" + quotedExcerpt(sentence, match) + "”";
+}
+
+function seriesReason(sentences: string[], likedTitle: string): string | undefined {
+  const title = normalized(likedTitle);
+  const root = normalized(likedTitle.split(":")[0]).replace(/^the /, "");
+  const series = root.split(" ").join("[^a-z0-9]+");
+  const seriesReference = root ? new RegExp(
+    "\\b(?:in|of|from|after|before|set in|returns? to)\\s+(?:the\\s+)?" + series
+      + "\\s+(?:series|trilogy|saga|universe|world)\\b", "i",
+  ) : undefined;
+  for (const sentence of sentences) {
+    if (isPromotional(sentence)) continue;
+    const direct = /\b(?:sequel|prequel|follow[- ]up|companion) to\b\s+(.+)/i.exec(sentence);
+    if (direct && !isNegated(sentence, direct.index) && title.split(" ").length >= 2) {
+      const reference = normalized(direct[1]);
+      if (reference === title || reference.startsWith(title + " ")) return storyQuote(likedTitle, sentence, direct);
+    }
+    const reference = seriesReference?.exec(sentence);
+    if (reference && !isNegated(sentence, reference.index)) return storyQuote(likedTitle, sentence, reference);
   }
 
-  // A possessive title can name a character. Require a second distinctive
-  // phrase from that same title before connecting it to another book.
-  const match = /^((?:Miss|Mrs\.?|Ms\.?|Mr\.?|Dr\.?|Professor) [\p{Lu}][\p{L}-]+)[’']s .+ ([\p{Lu}][\p{L}-]+ [\p{Lu}][\p{L}-]+)$/u.exec(likedTitle);
-  if (match && hasPhrase(description, match[1]) && hasPhrase(description, match[2])) {
-    return "You liked “" + likedTitle + ".” This book’s description features " + match[1] + " and the " + match[2] + ".";
+  // A possessive title can name a character. Require two distinctive names.
+  const characters = /^((?:Miss|Mrs\.?|Ms\.?|Mr\.?|Dr\.?|Professor) [\p{Lu}][\p{L}-]+)[’']s .+ ([\p{Lu}][\p{L}-]+ [\p{Lu}][\p{L}-]+)$/u.exec(likedTitle);
+  const synopsis = sentences.filter((sentence) => !isPromotional(sentence)).join(" ");
+  if (characters && hasPhrase(synopsis, characters[1]) && hasPhrase(synopsis, characters[2])) {
+    return "You liked “" + likedTitle + ".” This book’s description features " + characters[1] + " and the " + characters[2] + ".";
+  }
+}
+
+function crossoverReason(sentences: string[], likedTitle: string): string | undefined {
+  const title = normalized(likedTitle);
+  const entity = CROSSOVER_ENTITIES.find((entry) => entry.like.test(title));
+  if (!entity) return;
+  for (const sentence of sentences) {
+    if (isPromotional(sentence)) continue;
+    for (const action of sentence.matchAll(CROSSOVER_ACTION)) {
+      if (isNegated(sentence, action.index)) continue;
+      const start = action.index + action[0].length;
+      const participants = sentence.slice(start, start + 90).split(/[;.!?]|\b(?:but|although|while|rather than|instead of)\b/i)[0];
+      const mention = entity.mention.exec(participants);
+      if (mention && !isNegated(participants, mention.index)) {
+        mention.index += start;
+        return storyQuote(likedTitle, sentence, mention);
+      }
+    }
   }
 }
 
@@ -75,6 +136,11 @@ function evidenceExcerpt(sentence: string, match: RegExpExecArray): string {
   const slice = sentence.slice(start, end);
   const excerpt = slice.replace(start > 0 ? /^\S*\s*/ : /^$/, "").replace(end < sentence.length ? /\s+\S*$/ : /$/, "");
   return (start > 0 ? "…" : "") + excerpt.trim() + (end < sentence.length ? "…" : "");
+}
+
+function quotedExcerpt(sentence: string, match: RegExpExecArray): string {
+  const text = evidenceExcerpt(sentence, match).replace(/^"+|"+$/g, "").replace(/\*\*/g, "");
+  return text + (/[.!?…]$/.test(text) ? "" : ".");
 }
 
 export function recommendationReason(candidate: BookDetails, swipes: readonly SwipeSignalV2[]): string {
@@ -93,29 +159,26 @@ export function recommendationReason(candidate: BookDetails, swipes: readonly Sw
     text: normalized([...(swipe.tags ?? []), ...(swipe.themes ?? []),
       ...(swipe.tones ?? []), ...(swipe.characterDynamics ?? [])].join(" ")),
   }));
+  const sentences = descriptionSentences(description);
   for (const { title } of likedFeatures) {
-    const sharedStory = sharedStoryReason(description, title);
-    if (sharedStory) return sharedStory;
+    const series = seriesReason(sentences, title);
+    if (series) return series;
+  }
+  for (const { title } of likedFeatures) {
+    const crossover = crossoverReason(sentences, title);
+    if (crossover) return crossover;
   }
 
-  // Keep common name abbreviations within their sentence.
-  const sentenceText = description.replace(/\b(Mr|Mrs|Ms|Dr|Prof|St|Jr|Sr)\.(?=\s+[A-Z])/g, "$1\u0000");
-  const sentences = (sentenceText.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g) ?? [sentenceText])
-    .map((sentence) => sentence.replace(/\u0000/g, "."));
   for (const feature of FEATURES) {
     const like = likedFeatures.find(({ genre }) => feature.like.test(genre))
       ?? likedFeatures.find(({ text }) => feature.like.test(text));
     if (!like) continue;
-    for (const sentence of sentences.slice(0, 12)) {
-      if (/\b(?:for fans of|if you (?:liked?|loved?))\b/i.test(sentence)) continue;
+    for (const sentence of sentences) {
+      if (isPromotional(sentence)) continue;
       const match = feature.book.exec(sentence);
-      if (!match) continue;
-      const beforeMatch = sentence.slice(Math.max(0, match.index - 28), match.index);
-      if (/\b(?:no|not|never|without)\s+(?:\w+\s+){0,2}$/i.test(beforeMatch)) continue;
-      const excerpt = evidenceExcerpt(sentence, match).replace(/^"+|"+$/g, "").replace(/\*\*/g, "");
-      const punctuation = /[.!?…]$/.test(excerpt) ? "" : ".";
+      if (!match || isNegated(sentence, match.index)) continue;
       return "You liked “" + like.title + ".” This book features " + feature.label
-        + ". Its description says, “" + excerpt + punctuation + "”";
+        + ". Its description says, “" + quotedExcerpt(sentence, match) + "”";
     }
   }
 
