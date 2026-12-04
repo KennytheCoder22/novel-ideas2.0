@@ -16,6 +16,8 @@ export type PreteenGoogleBooksPublicationIdentity =
   | "school_publication"
   | "institutional_library_list"
   | "catalog"
+  | "literary_compilation"
+  | "academic_serial"
   | "classroom_material"
   | "study_guide"
   | "teacher_resource"
@@ -140,13 +142,35 @@ export function preteenGoogleBooksPublicationIdentityAudit(candidate: PreteenGoo
   pushIf(trustedFieldEvidence, Boolean(fields.printType), `print_type:${fields.printType}`);
 
   pushIf(narrativeEvidence, /\bmiddle grade\b/.test(fields.combined), "middle_grade_metadata");
-  pushIf(narrativeEvidence, /\bjuvenile fiction\b|\bchildren'?s fiction\b/.test(fields.categories), "juvenile_fiction_category");
+  const juvenileFictionCategory = /\bjuvenile fiction\b|\bchildren'?s fiction\b/.test(fields.categories);
+  pushIf(narrativeEvidence, juvenileFictionCategory, "juvenile_fiction_category");
   pushIf(narrativeEvidence, /\bchapter books?\b/.test(fields.combined), "chapter_book_metadata");
   pushIf(narrativeEvidence, /\bgraphic novels?\b|\bcomics?\b/.test(fields.categories), "graphic_novel_category");
   pushIf(narrativeEvidence, /\bmanga\b/.test(fields.combined), "manga_metadata");
   pushIf(narrativeEvidence, /\blight novels?\b/.test(fields.combined), "light_novel_metadata");
   pushIf(narrativeEvidence, /\bnovel\b|\bstory\b|\bstories\b|\btale\b|\btales\b|\bfollows\b|\btells the story\b|\bmust (?:save|find|solve|survive|discover|choose|face)\b/.test(fields.combined), "story_level_or_fiction_language");
   pushIf(narrativeEvidence, /\b(scholastic|random house books for young readers|little brown books for young readers|harpercollins children|simon spotlight|candlewick|bloomsbury children|clarion books|greenwillow|aladdin)\b/.test(fields.publisher), "middle_grade_publisher_context");
+
+  // Search snippets can describe an indexed story instead of the publication containing it.
+  pushIf(
+    artifactEvidence,
+    /\b(?:cumulated|compiled) from (?:the )?book bulletin of\b.*\blibrary\b/.test(publicationIdentityTitle),
+    "library_book_bulletin_cumulation_identity",
+  );
+  pushIf(
+    artifactEvidence,
+    !juvenileFictionCategory && !/\bmiddle grade fiction\b/.test(fields.categories)
+      && /^(?:collected|complete|selected) (?:novels and (?:short )?stories|(?:short )?stories and novels)(?: of\b|$)/.test(publicationIdentityTitle),
+    "collected_novels_and_stories_without_juvenile_fiction_metadata",
+  );
+  const academicSeriesInstitution = /^(university of .+?) publications in \S/.exec(publicationIdentityTitle)?.[1];
+  pushIf(
+    artifactEvidence,
+    Boolean(academicSeriesInstitution && fields.authors.split(" | ").some((author) =>
+      author === academicSeriesInstitution || author.startsWith(academicSeriesInstitution + " (")
+    )),
+    "academic_publications_series_with_institutional_author",
+  );
 
   const samplerTitle = /\bsampler(?:\s|$|:|-|\(|\))/.test(titleSubtitle);
   const samplerCorroboration = /\b(sample chapters?|excerpt|preview|sneak peek|free sampler|includes excerpts?|selection from|teaser)\b/.test(corroboration);
@@ -179,7 +203,10 @@ export function preteenGoogleBooksPublicationIdentityAudit(candidate: PreteenGoo
 
   let identity: PreteenGoogleBooksPublicationIdentity = "unknown";
   if (artifactEvidence.includes("school_publication_identity")) identity = "school_publication";
-  else if (artifactEvidence.includes("institutional_school_library_book_list_identity")) identity = "institutional_library_list";
+  else if (artifactEvidence.includes("institutional_school_library_book_list_identity")
+    || artifactEvidence.includes("library_book_bulletin_cumulation_identity")) identity = "institutional_library_list";
+  else if (artifactEvidence.includes("collected_novels_and_stories_without_juvenile_fiction_metadata")) identity = "literary_compilation";
+  else if (artifactEvidence.includes("academic_publications_series_with_institutional_author")) identity = "academic_serial";
   else if (artifactEvidence.some((item) => item.includes("sampler"))) identity = "sampler";
   else if (artifactEvidence.includes("sneak_preview_identity")) identity = "sneak_preview";
   else if (artifactEvidence.includes("excerpt_identity")) identity = "excerpt";
@@ -206,6 +233,8 @@ export function preteenGoogleBooksPublicationIdentityAudit(candidate: PreteenGoo
     "school_publication",
     "institutional_library_list",
     "catalog",
+    "literary_compilation",
+    "academic_serial",
     "classroom_material",
     "study_guide",
     "teacher_resource",
