@@ -2086,6 +2086,27 @@ function normalizedTokenText(value: unknown): string {
     .trim();
 }
 
+function ratedBookAuthorKey(author: string): string {
+  return normalizedTokenText(author)
+    .split(" ")
+    .filter((token) => !/^\d{4}$/.test(token))
+    .sort()
+    .join(" ");
+}
+
+function ratedBookAuthors(signals: SwipeSessionV2["signals"]): Map<string, Set<string>> {
+  const authorsByTitle = new Map<string, Set<string>>();
+  for (const signal of signals) {
+    if (signal.action === "skip" || signal.bookAuthor === undefined) continue;
+    const title = normalizedTokenText(signal.title);
+    if (!title) continue;
+    const authors = authorsByTitle.get(title) ?? new Set<string>();
+    authors.add(ratedBookAuthorKey(signal.bookAuthor));
+    authorsByTitle.set(title, authors);
+  }
+  return authorsByTitle;
+}
+
 function expansionEvidenceAnchors(candidate: ScoredCandidate): string[] {
   const buckets = [
     candidate.genres,
@@ -2301,7 +2322,7 @@ function buildMiddleGradesPipelineAudit(sourceResults: SourceResult[], normalize
       pipelineObservedStages: candidate.diagnostics?.pipelineObservedStages,
     })),
     candidateArrayAssignments: [
-      { assignment: "normalized = normalizeSourceResults(sourceResults)", count: normalized.length, openLibraryCount: normalizedOpenLibrary.length, reconstructedObjects: true },
+      { assignment: "normalized = normalizeForSession(sourceResults)", count: normalized.length, openLibraryCount: normalizedOpenLibrary.length, reconstructedObjects: true },
       { assignment: "scored = scoreCandidates(normalized, tasteProfile)", count: scored.length, openLibraryCount: scoredOpenLibrary.length, reconstructedObjects: true, carriesNormalizedPipelineIds: scoredOpenLibrary.every((candidate) => Boolean(candidate.diagnostics?.pipelineNormalizedObjectId)) },
       { assignment: "selected = selectRecommendations(scored, tasteProfile, limit).selected", count: selected.length, openLibraryCount: selectedOpenLibrary.length, reconstructedObjects: false, selectedObjectsAreFromScoredArray: selected.every((candidate) => scored.includes(candidate)) },
       { assignment: "returned items = buildRecommendationResultV2(selected, diagnostics)", count: selected.length, openLibraryCount: selectedOpenLibrary.length, reconstructedObjects: false, note: "returned-layer root collapse may remove items after this audit stage but uses the same selected candidate objects" },
@@ -2477,7 +2498,22 @@ export async function runRecommenderV2(session: SwipeSessionV2): Promise<Recomme
     raw: sourceResults.reduce((sum, result) => sum + result.rawItems.length, 0),
   }));
 
-  let normalized = normalizeSourceResults(sourceResults);
+  const ratedAuthorsByTitle = ratedBookAuthors(session.signals ?? []);
+  const excludedRatedBookIds = new Set<string>();
+  const normalizeForSession = (results: SourceResult[]): NormalizedCandidate[] => {
+    const candidates = normalizeSourceResults(results);
+    if (!ratedAuthorsByTitle.size) return candidates;
+    return candidates.filter((candidate) => {
+      const ratedAuthors = ratedAuthorsByTitle.get(normalizedTokenText(candidate.title));
+      if (!ratedAuthors) return true;
+      const alreadyRated = ratedAuthors.has("") || !candidate.creators.length
+        || candidate.creators.some((creator) => ratedAuthors.has(ratedBookAuthorKey(creator)));
+      if (alreadyRated) excludedRatedBookIds.add(candidate.id);
+      return !alreadyRated;
+    });
+  };
+
+  let normalized = normalizeForSession(sourceResults);
   let adultGoogleBooksNormalizationDiagnostics: AdultGoogleBooksNormalizationDiagnostics = {
     googleBooksNormalizedRejectReasonByTitle: {},
     googleBooksNormalizationEligibilityByTitle: {},
@@ -2713,7 +2749,7 @@ export async function runRecommenderV2(session: SwipeSessionV2): Promise<Recomme
           ? { ...currentOpenLibraryResult, status: mergedRawItems.length ? "succeeded" : currentOpenLibraryResult.status, rawItems: mergedRawItems, diagnostics: mergedDiagnostics }
           : result);
 
-        normalized = normalizeSourceResults(sourceResults);
+        normalized = normalizeForSession(sourceResults);
         adultGoogleBooksNormalizationGate = applyAdultGoogleBooksNormalizationGate(normalized, tasteProfile);
         normalized = adultGoogleBooksNormalizationGate.candidates;
         adultGoogleBooksNormalizationDiagnostics = adultGoogleBooksNormalizationGate.diagnostics;
@@ -2997,7 +3033,7 @@ export async function runRecommenderV2(session: SwipeSessionV2): Promise<Recomme
           ? { ...currentOpenLibraryResult, status: mergedRawItems.length ? "succeeded" : currentOpenLibraryResult.status, rawItems: mergedRawItems, diagnostics: mergedDiagnostics }
           : result);
 
-        normalized = normalizeSourceResults(sourceResults);
+        normalized = normalizeForSession(sourceResults);
         adultGoogleBooksNormalizationGate = applyAdultGoogleBooksNormalizationGate(normalized, tasteProfile);
         normalized = adultGoogleBooksNormalizationGate.candidates;
         adultGoogleBooksNormalizationDiagnostics = adultGoogleBooksNormalizationGate.diagnostics;
@@ -3190,7 +3226,7 @@ export async function runRecommenderV2(session: SwipeSessionV2): Promise<Recomme
             },
           }
           : result);
-        normalized = normalizeSourceResults(sourceResults);
+        normalized = normalizeForSession(sourceResults);
         adultGoogleBooksNormalizationGate = applyAdultGoogleBooksNormalizationGate(normalized, tasteProfile);
         normalized = adultGoogleBooksNormalizationGate.candidates;
         adultGoogleBooksNormalizationDiagnostics = adultGoogleBooksNormalizationGate.diagnostics;
@@ -3394,7 +3430,7 @@ export async function runRecommenderV2(session: SwipeSessionV2): Promise<Recomme
             },
           }
           : result);
-        normalized = normalizeSourceResults(sourceResults);
+        normalized = normalizeForSession(sourceResults);
         adultGoogleBooksNormalizationGate = applyAdultGoogleBooksNormalizationGate(normalized, tasteProfile);
         normalized = adultGoogleBooksNormalizationGate.candidates;
         adultGoogleBooksNormalizationDiagnostics = adultGoogleBooksNormalizationGate.diagnostics;
@@ -3882,6 +3918,7 @@ export async function runRecommenderV2(session: SwipeSessionV2): Promise<Recomme
   }
   rejectedReasons.local_library_final_selected_count = selected.filter((candidate) => candidate.source === "localLibrary").length;
   rejectedReasons.final_recommendation_count = selected.length;
+  if (excludedRatedBookIds.size) rejectedReasons.already_rated_book = excludedRatedBookIds.size;
   const studentContentSafety = (rejectedReasons as unknown as Record<string, unknown>).studentContentSafety as StudentContentSafetyDiagnosticsV2 | undefined;
   if (studentContentSafety) {
     for (const result of sourceResults) {
