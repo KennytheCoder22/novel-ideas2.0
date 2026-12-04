@@ -416,14 +416,28 @@ export function signalPresentInText(text: string, value: string): boolean {
   return Boolean(variants[value]?.test(text));
 }
 
-function signalMatches(text: string, signals: WeightedSignalV2[]): WeightedSignalV2[] {
+function signalMatches(
+  text: string,
+  signals: WeightedSignalV2[],
+  matches: (text: string, value: string) => boolean = signalPresentInText,
+): WeightedSignalV2[] {
   return signals.filter((signal) => {
     if (signal.evidence.length > 0 && signal.evidence.every((item) => String(item || "").startsWith("skip:"))) {
       return false;
     }
     const value = normalized(signal.value);
-    return signalPresentInText(text, value);
+    return matches(text, value);
   });
+}
+
+const PRETEEN_INTENSE_HORROR = /\b(gruesome|gory|body horror|graphic (?:gore|violence)|blood and gore)\b/;
+
+function preteenAvoidanceText(candidate: NormalizedCandidate): string {
+  const { description, firstSentence, subjects } = rawTextParts(candidate);
+  return [
+    description, candidate.displayDescription, firstSentence, subjects,
+    ...candidate.genres, ...candidate.themes, ...candidate.tones, ...candidate.characterDynamics,
+  ].filter(Boolean).join(" ").toLowerCase();
 }
 
 const BROAD_AVOID_SIGNAL = /^(book|books|novel|novels|fiction|story|stories|teen|teens|young adult|ya|series|fantasy|dystopia|dystopian|adventure|romance|drama|comedy|mystery)$/i;
@@ -433,7 +447,13 @@ function isMiddleGradesGenericTasteSignal(signal: WeightedSignalV2): boolean {
   return MIDDLE_GRADES_GENERIC_TASTE_SIGNAL.test(normalized(signal.value));
 }
 
-function addAvoidSignalBucket(matches: WeightedSignalV2[], matched: string[], breakdown: Record<string, number>): void {
+function addAvoidSignalBucket(
+  matches: WeightedSignalV2[],
+  matched: string[],
+  breakdown: Record<string, number>,
+  preteen: boolean,
+  intenseHorror: boolean,
+): void {
   let broadPenalty = 0;
   let precisePenalty = 0;
   for (const signal of matches) {
@@ -443,7 +463,11 @@ function addAvoidSignalBucket(matches: WeightedSignalV2[], matched: string[], br
       broadPenalty -= Math.min(0.8, Math.max(0.2, Math.abs(signal.weight) * 0.35));
       matched.push(`avoidSignalPenalty:broad:${signal.value}`);
     } else {
-      precisePenalty -= Math.min(4, Math.max(1, Math.abs(signal.weight) * 2.25));
+      const weight = Math.abs(signal.weight);
+      const penalty = preteen
+        ? Math.min(5, Math.max(1.5, weight * 3.5))
+        : Math.min(4, Math.max(1, weight * 2.25));
+      precisePenalty -= intenseHorror && value === "horror" ? 9 : penalty;
       matched.push(`avoidSignalPenalty:precise:${signal.value}`);
     }
   }
@@ -682,7 +706,13 @@ export function scoreCandidates(candidates: NormalizedCandidate[], profile: Tast
     const toneMatches = filterGenericMatches(rawToneMatches);
     const characterMatches = filterGenericMatches(rawCharacterMatches);
     const formatMatches = filterGenericMatches(rawFormatMatches);
-    const avoidMatches = matchSignals(profile.avoidSignals, "avoidSignals");
+    const preteen = profile.ageBand === "preteens";
+    const avoidanceText = preteen ? preteenAvoidanceText(candidate) : "";
+    const intenseHorror = preteen && PRETEEN_INTENSE_HORROR.test(avoidanceText);
+    const avoidMatches = preteen
+      ? signalMatches(avoidanceText, profile.avoidSignals, (text, value) =>
+        value === "horror" ? intenseHorror || /\bhorror\b/.test(text) : signalPresentInText(text, value))
+      : matchSignals(profile.avoidSignals, "avoidSignals");
     const positiveMatches = [...themeMatches, ...toneMatches, ...characterMatches, ...formatMatches];
     const fullPositiveMatches = [...signalMatches(fullText, profile.themes), ...signalMatches(fullText, profile.tone), ...signalMatches(fullText, profile.characterDynamics), ...signalMatches(fullText, profile.formatPreference)];
     const rawTasteMatchCount = rawGenreMatches.length + rawThemeMatches.length + rawToneMatches.length + rawCharacterMatches.length + rawFormatMatches.length;
@@ -709,7 +739,7 @@ export function scoreCandidates(candidates: NormalizedCandidate[], profile: Tast
     addSignalBucket(characterMatches, kidsOpenLibrary ? 0.8 : 1.7, matchedSignals, scoreBreakdown, "positiveTasteMatch");
     addSignalBucket(formatMatches, kidsOpenLibrary ? 0.25 : 0.8, matchedSignals, scoreBreakdown, "positiveTasteMatch");
     if (kidsNarrativeEvidence.score > 0) scoreBreakdown.narrativeSemanticEvidence = kidsNarrativeEvidence.score;
-    addAvoidSignalBucket(avoidMatches, matchedSignals, scoreBreakdown);
+    addAvoidSignalBucket(avoidMatches, matchedSignals, scoreBreakdown, preteen, intenseHorror);
 
     const suitabilityScore = ageSuitabilityScore(candidate, profile);
     scoreBreakdown.ageTeenSuitability = suitabilityScore;
