@@ -30,6 +30,9 @@ const {
   cleanRecommendationDescription,
   recommendationDescriptionExcerpt,
 } = require(resolve(root, "screens", "swipe", "recommendationDescription.ts"));
+const { recommendationReason } = require(resolve(root, "screens", "swipe", "recommendationReason.ts"));
+const { buildTasteProfile } = require(resolve(root, "app", "recommender-v2", "tasteProfile.ts"));
+const { scoreCandidates } = require(resolve(root, "app", "recommender-v2", "score.ts"));
 const { encodeGzipBase64Json } = require(resolve(root, "lib", "librarySharing", "client.ts"));
 
 const swipeSource = readFileSync(resolve(root, "screens", "SwipeDeckScreen.tsx"), "utf8");
@@ -144,6 +147,46 @@ check("CSV summary aliases persist into recommendation records", () => {
     recommendationArtifact.records[0]?.description === "A catalog-provided summary.",
     "CSV summary did not survive normalization and recommendation storage",
   );
+});
+
+check("recommendation reason connects a scored match to the correct liked card", () => {
+  const profile = buildTasteProfile({
+    ageBand: "teens",
+    signals: [
+      { title: "The Wild Robot", action: "like", genres: ["survival"] },
+      { title: "The Office", action: "like", genres: ["comedy"] },
+      { title: "Skip Card", action: "skip", genres: ["nature"] },
+      { title: "Disliked Card", action: "dislike", genres: ["horror"] },
+    ],
+  });
+  const [candidate] = scoreCandidates([{
+    id: "fixture",
+    source: "localLibrary",
+    title: "Island Book",
+    creators: ["Fixture Author"],
+    formats: ["book"],
+    genres: ["survival", "horror"],
+    themes: ["nature"],
+    tones: [],
+    characterDynamics: [],
+    diagnostics: {},
+  }], profile);
+  const reason = recommendationReason(candidate, profile);
+  assert(reason.includes("survival") && reason.includes("The Wild Robot"), "scored match or liked title missing");
+  assert(!/The Office|nature|horror/.test(reason), "unrelated, skipped, or disliked signals entered the explanation");
+});
+
+check("recommendation reason uses an honest fallback for generic or absent matches", () => {
+  const profile = buildTasteProfile({
+    ageBand: "preteens",
+    signals: [{ title: "Sample Card", action: "like", tags: ["book", "preteens"] }],
+  });
+  const reason = recommendationReason({
+    source: "localLibrary",
+    matchedSignals: ["positiveTasteMatch:book", "positiveTasteMatch:preteens", "avoidSignalPenalty:precise:scary"],
+  }, profile);
+  assert(reason.includes("library’s catalog") && !reason.includes("Sample Card"), "generic match attributed to a liked card");
+  assert(recommendationReason({ source: "openLibrary", matchedSignals: [] }, profile).includes("general suggestion"), "missing public-catalog fallback");
 });
 
 check("all enabled source adapters use existing description metadata", () => {
