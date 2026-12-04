@@ -66,6 +66,7 @@ import type { MoodProfile, SwipeSignal } from "./recommenders/taste/sessionMood"
 import type { RecommenderInput } from "./recommenders/types";
 import { estimateReaderSophisticationFromTaste } from "./recommenders/taste/sophisticationModel";
 import { cardIdentityKey, selectAdaptiveCard } from "./swipe/adaptiveCardQueue";
+import { selectRecognizableTeenCard } from "./swipe/teenRecognitionQueue";
 import {
   FINE_HOVER_POINTER_QUERY,
   shouldShowDesktopSwipeControls,
@@ -1392,6 +1393,7 @@ function selectTwentyQCard(args: {
   tagCounts: TagCounts;
   recentCardKeys: string[];
   recentCards: SwipeDeckCard[];
+  swipeHistory: readonly SwipeHistoryEntry[];
   objective: TwentyQObjective | null;
 }): SwipeDeckCard | null {
   const { deckKey, cards, tagCounts, recentCardKeys, recentCards, objective } = args;
@@ -1405,6 +1407,11 @@ function selectTwentyQCard(args: {
   // diagnostic/20Q cards. The first position of the unbiased session shuffle
   // already gives every enabled card an equal chance to lead.
   if (!hasSessionEvidence) return cards[0] ?? null;
+
+  if (deckKey === "ms_hs") {
+    const recognizableCard = selectRecognizableTeenCard(cards, args.swipeHistory);
+    if (recognizableCard) return recognizableCard;
+  }
 
   const fallback = selectAdaptiveCard({ deckKey, cards, tagCounts, recentCardKeys, recentCards });
 
@@ -2140,9 +2147,10 @@ export default function SwipeDeckScreen(props: Props) {
       tagCounts,
       recentCardKeys,
       recentCards,
+      swipeHistory,
       objective: activeTwentyQObjective,
     });
-  }, [isDone, deckKey, remainingCards, tagCounts, recentCardKeys, recentCards, activeTwentyQObjective]);
+  }, [isDone, deckKey, remainingCards, tagCounts, recentCardKeys, recentCards, swipeHistory, activeTwentyQObjective]);
   // Always keep the ref in sync so the panResponder closure never reads a stale card.
   currentCardRef.current = currentCard;
 
