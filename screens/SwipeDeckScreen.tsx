@@ -67,6 +67,7 @@ import type { RecommenderInput } from "./recommenders/types";
 import { estimateReaderSophisticationFromTaste } from "./recommenders/taste/sophisticationModel";
 import { cardIdentityKey, selectAdaptiveCard } from "./swipe/adaptiveCardQueue";
 import { selectRecognizableTeenCard } from "./swipe/teenRecognitionQueue";
+import { shouldOfferEarlyRecommendations } from "./swipe/earlyRecommendations";
 import {
   FINE_HOVER_POINTER_QUERY,
   shouldShowDesktopSwipeControls,
@@ -1589,6 +1590,7 @@ export default function SwipeDeckScreen(props: Props) {
   const [recCoverCache, setRecCoverCache] = useState<Record<string, string>>({});
   const [recCoverFailures, setRecCoverFailures] = useState<Record<string, string[]>>({});
   const [autoSearched, setAutoSearched] = useState(false);
+  const [earlyRecommendationsRequested, setEarlyRecommendationsRequested] = useState(false);
   const [forceRecommendationsView, setForceRecommendationsView] = useState(false);
   const [presetTestName, setPresetTestName] = useState<string>("");
   const [presetExecutionStarted, setPresetExecutionStarted] = useState<string>("");
@@ -2077,6 +2079,7 @@ export default function SwipeDeckScreen(props: Props) {
     setRecIndex(0);
     setAutoSearched(false);
     setForceRecommendationsView(false);
+    setEarlyRecommendationsRequested(false);
     setShowRating(false);
     setLastSourceCounts(null);
     setLastCandidatePool([]);
@@ -2134,13 +2137,17 @@ export default function SwipeDeckScreen(props: Props) {
   const remainingCards = useMemo(() => cards.filter((card) => !seenCardKeys.includes(cardIdentityKey(card))), [cards, seenCardKeys]);
   const isDone = decisionSwipes >= SWIPE_RATING_TARGET
     || (remainingCards.length === 0 && decisionSwipes >= MIN_RATINGS_FOR_EXHAUSTED_DECK);
-  const showRecommendationsView = isDone || forceRecommendationsView;
+  const shouldRunRecommendations = isDone || earlyRecommendationsRequested;
+  const showRecommendationsView = shouldRunRecommendations || forceRecommendationsView;
+  const offerEarlyRecommendations = !showRecommendationsView && shouldOfferEarlyRecommendations(
+    props.libraryId, rightSwipes, decisionSwipes, swipeHistory
+  );
   const recentCards = useMemo(
     () => swipeHistory.slice(-8).map((entry) => entry.card).filter(Boolean),
     [swipeHistory]
   );
   const currentCard: SwipeDeckCard | null = useMemo(() => {
-    if (isDone) return null;
+    if (shouldRunRecommendations) return null;
     return selectTwentyQCard({
       deckKey,
       cards: remainingCards,
@@ -2150,7 +2157,7 @@ export default function SwipeDeckScreen(props: Props) {
       swipeHistory,
       objective: activeTwentyQObjective,
     });
-  }, [isDone, deckKey, remainingCards, tagCounts, recentCardKeys, recentCards, swipeHistory, activeTwentyQObjective]);
+  }, [shouldRunRecommendations, deckKey, remainingCards, tagCounts, recentCardKeys, recentCards, swipeHistory, activeTwentyQObjective]);
   // Always keep the ref in sync so the panResponder closure never reads a stale card.
   currentCardRef.current = currentCard;
 
@@ -3905,6 +3912,7 @@ function handleLeft(card?: SwipeDeckCard | null) {
     setRecCoverCache({});
     setAutoSearched(false);
     setForceRecommendationsView(false);
+    setEarlyRecommendationsRequested(false);
     setPresetTestName("");
     setPresetExecutionStarted("");
     setPresetSwipesAppliedCount(0);
@@ -5981,11 +5989,11 @@ function handleLeft(card?: SwipeDeckCard | null) {
 
 
   React.useEffect(() => {
-    if (!isDone) return;
+    if (!shouldRunRecommendations) return;
     if (autoSearched) return;
     setAutoSearched(true);
     runAutoRecommendations();
-  }, [isDone, autoSearched, tasteProfileWithMood, currentLaneOverride]);
+  }, [shouldRunRecommendations, autoSearched, tasteProfileWithMood, currentLaneOverride]);
 
   const recDone = recItems.length > 0 && recIndex === recItems.length;
 
@@ -6210,6 +6218,16 @@ function handleLeft(card?: SwipeDeckCard | null) {
             <Text style={styles.ratingProgress} accessibilityLiveRegion="polite">
               {decisionSwipes}/{SWIPE_RATING_TARGET} ratings
             </Text>
+          ) : null}
+          {offerEarlyRecommendations && currentCard ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityHint="Finds books using the ratings you have already given"
+              onPress={() => setEarlyRecommendationsRequested(true)}
+              style={[styles.earlyRecommendationsButton, { borderColor: highlightColor }]}
+            >
+              <Text style={styles.btnText}>See recommendations now</Text>
+            </Pressable>
           ) : null}
         </View>
 
@@ -7281,6 +7299,16 @@ const styles = StyleSheet.create({
 
   topRow: { width: "100%", maxWidth: "100%", minWidth: 0, flexDirection: "row", flexWrap: "wrap", gap: 8 },
   ratingProgress: { marginLeft: "auto", alignSelf: "center", color: "#e5efff", fontWeight: "800", fontSize: 12 },
+  earlyRecommendationsButton: {
+    maxWidth: "100%",
+    minHeight: 44,
+    justifyContent: "center",
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderWidth: 1,
+    borderRadius: 12,
+    backgroundColor: "#0b1e33",
+  },
   deckChip: {
     maxWidth: "100%",
     minWidth: 0,
