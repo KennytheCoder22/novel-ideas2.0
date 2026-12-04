@@ -410,6 +410,25 @@ test("S10: fresh sessions use shuffled position one and do not reuse prior card 
   assert.ok(maxDeviation < 5 * Math.sqrt(expected), "first-card distribution must remain statistically reasonable");
 });
 
+test("S11: swipe progress counts decisions and normally finishes at eight", () => {
+  const source = fs.readFileSync(SWIPE_DECK_SCREEN_PATH, "utf8");
+  assert.match(source, /const SWIPE_RATING_TARGET = 8;/);
+  assert.match(source, /\{decisionSwipes\}\/\{SWIPE_RATING_TARGET\} ratings/);
+
+  const body = [
+    source.match(/const SWIPE_RATING_TARGET = .*?;/)?.[0],
+    source.match(/const MIN_RATINGS_FOR_EXHAUSTED_DECK = .*?;/)?.[0],
+    source.match(/const decisionSwipes = .*?;/)?.[0],
+    source.match(/const isDone = decisionSwipes[\s\S]*?;/)?.[0],
+  ];
+  assert.ok(body.every(Boolean), "counter and completion must share the same target");
+  const evaluate = new Function("rightSwipes", "leftSwipes", "remainingCards", body.join("\n") + "\nreturn { decisionSwipes, isDone };");
+  assert.deepEqual(evaluate(4, 3, ["unrated"]), { decisionSwipes: 7, isDone: false });
+  assert.deepEqual(evaluate(8, 0, ["unrated"]), { decisionSwipes: 8, isDone: true });
+  assert.deepEqual(evaluate(4, 0, []), { decisionSwipes: 4, isDone: true });
+  assert.deepEqual(evaluate(3, 0, []), { decisionSwipes: 3, isDone: false });
+});
+
 // ---------------------------------------------------------------------------
 // Summary
 // ---------------------------------------------------------------------------

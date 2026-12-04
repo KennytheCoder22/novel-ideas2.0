@@ -34,6 +34,7 @@ import adultDeck from "../data/swipeDecks/adult";
 import { coverUrlFromCoverId, type TagCounts } from "./swipe/openLibraryFromTags";
 import { shouldShowTestingEvaluation } from "./swipe/testingControls.mjs";
 import { recommendationDescriptionExcerpt } from "./swipe/recommendationDescription";
+import { recommendationReason } from "./swipe/recommendationReason";
 import { localCollectionDetailDescription } from "../lib/localCollection/presentation";
 import coverUrlsMap from '../assets/coverUrls.json';
 import * as openLibraryFromTags from "./swipe/openLibraryFromTags";
@@ -120,7 +121,8 @@ const DEFAULT_SWIPE_CATEGORIES = {
 };
 
 const DEFAULT_ADULT_CARDS: any[] = [];
-const MIN_20Q_DECISION_SWIPES = 4;
+const SWIPE_RATING_TARGET = 8;
+const MIN_RATINGS_FOR_EXHAUSTED_DECK = 4;
 const MAX_SINGLE_CARD_DIRECT_TRAIT_WEIGHT = 1.1;
 const HUMAN_REVIEW_FAMILIARITY_OPTIONS: Array<{
   value: "never_heard_of_it" | "know_of_it" | "read_it" | "tried_but_did_not_finish";
@@ -174,7 +176,7 @@ type FallbackBook = {
 };
 
 type RecItem =
-  | { kind: "open_library"; doc: OLDoc }
+  | { kind: "open_library"; doc: OLDoc; whyRecommended?: string }
   | { kind: "fallback"; book: FallbackBook };
 
 type FeedbackKind = "already_read" | "not_interested" | "next";
@@ -1457,29 +1459,6 @@ function selectTwentyQCard(args: {
   return weightedPool[weightedPool.length - 1]?.card ?? fallback;
 }
 
-function shouldFinishTwentyQSession(args: {
-  statuses: TwentyQObjectiveStatus[];
-  decisionSwipes: number;
-  rightSwipes: number;
-  leftSwipes: number;
-  tagCounts: TagCounts;
-  totalSeenCards: number;
-  totalCards: number;
-}): boolean {
-  const { statuses, decisionSwipes, rightSwipes, leftSwipes, tagCounts, totalSeenCards, totalCards } = args;
-  const allResolved = statuses.length > 0 && statuses.every((status) => status.resolved);
-  const hitDecisionCap = decisionSwipes >= Math.max(statuses.length + 2, 8);
-  const strongSignals = Object.values(tagCounts || {}).filter((value) => Math.abs(Number(value || 0)) >= 1).length;
-  const hasBalancedPreferenceEvidence = rightSwipes >= 3 && leftSwipes >= 3;
-  const hasEnoughSignalBreadth = strongSignals >= 6;
-  const hasSufficientEvidence = hasBalancedPreferenceEvidence && hasEnoughSignalBreadth;
-
-  if (allResolved && decisionSwipes >= MIN_20Q_DECISION_SWIPES && hasSufficientEvidence) return true;
-  if (hitDecisionCap) return true;
-  if (totalSeenCards >= totalCards && decisionSwipes >= MIN_20Q_DECISION_SWIPES) return true;
-  return false;
-}
-
 export default function SwipeDeckScreen(props: Props) {
   const router = useRouter();
   const isTestingMode = props.isTestingMode === true;
@@ -2145,17 +2124,9 @@ export default function SwipeDeckScreen(props: Props) {
     position.setValue({ x: 0, y: 0 });
   }, [activePatronId, deckKey, sessionNonce, pipelineSessionId, pipelineUserId]);
 
-  const totalSeenCards = seenCardKeys.length;
   const remainingCards = useMemo(() => cards.filter((card) => !seenCardKeys.includes(cardIdentityKey(card))), [cards, seenCardKeys]);
-  const isDone = shouldFinishTwentyQSession({
-    statuses: twentyQStatuses,
-    decisionSwipes,
-    rightSwipes,
-    leftSwipes,
-    tagCounts,
-    totalSeenCards,
-    totalCards: cards.length,
-  });
+  const isDone = decisionSwipes >= SWIPE_RATING_TARGET
+    || (remainingCards.length === 0 && decisionSwipes >= MIN_RATINGS_FOR_EXHAUSTED_DECK);
   const showRecommendationsView = isDone || forceRecommendationsView;
   const recentCards = useMemo(
     () => swipeHistory.slice(-8).map((entry) => entry.card).filter(Boolean),
@@ -2459,10 +2430,11 @@ function handleLeft(card?: SwipeDeckCard | null) {
     setSessionNonce((n) => n + 1);
   }
 
-  function normalizeRecommenderV2Items(rawItems: RecommendationResultV2["items"]): RecItem[] {
-    return rawItems
+  function normalizeRecommenderV2Items(result: RecommendationResultV2): RecItem[] {
+    return result.items
       .map((candidate) => ({
       kind: "open_library",
+      whyRecommended: recommendationReason(candidate, result.diagnostics.tasteProfile),
       doc: {
         key: `/recommender-v2/${candidate.source}/${candidate.sourceId || candidate.id}`,
         title: candidate.title,
@@ -3425,7 +3397,7 @@ function handleLeft(card?: SwipeDeckCard | null) {
         markPhase("v2_after_engine_call", { selected: result.items.length });
         setV2DebugResult(result);
         setV2DebugError("");
-        const normalizedItems = normalizeRecommenderV2Items(result.items);
+        const normalizedItems = normalizeRecommenderV2Items(result);
         const diagnosticResult = applyMiddleGradesFinalPayloadGuard(
           buildV2RecommendationResultForDiagnostics(result, normalizedItems, inputWithHistory),
           inputWithHistory
@@ -6226,6 +6198,11 @@ function handleLeft(card?: SwipeDeckCard | null) {
               </TouchableOpacity>
             );
           })}
+          {!showRecommendationsView && currentCard ? (
+            <Text style={styles.ratingProgress} accessibilityLiveRegion="polite">
+              {decisionSwipes}/{SWIPE_RATING_TARGET} ratings
+            </Text>
+          ) : null}
         </View>
 
         {isAdminMode ? (
@@ -6464,6 +6441,14 @@ function handleLeft(card?: SwipeDeckCard | null) {
                         style={styles.recommendationDescriptionScroll}
                         contentContainerStyle={styles.recommendationDescriptionScrollContent}
                       >
+                        {currentRec?.kind === "open_library" && currentRec.whyRecommended ? (
+                          <View style={styles.recommendationReason}>
+                            <Text accessibilityRole="header" style={styles.recommendationReasonHeading}>
+                              Why this was recommended
+                            </Text>
+                            <Text style={styles.recommendationDescriptionBody}>{currentRec.whyRecommended}</Text>
+                          </View>
+                        ) : null}
                         <Text style={styles.recommendationDescriptionBody}>{currentRecDescription}</Text>
                       </ScrollView>
                     </View>
@@ -7287,6 +7272,7 @@ const styles = StyleSheet.create({
   cardAreaTight: { paddingTop: 0, paddingBottom: 0 },
 
   topRow: { width: "100%", maxWidth: "100%", minWidth: 0, flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  ratingProgress: { marginLeft: "auto", alignSelf: "center", color: "#e5efff", fontWeight: "800", fontSize: 12 },
   deckChip: {
     maxWidth: "100%",
     minWidth: 0,
@@ -7487,6 +7473,8 @@ const styles = StyleSheet.create({
   recommendationDescriptionTitle: { color: "#d6b35a", fontSize: 16, fontWeight: "800", marginTop: 8 },
   recommendationDescriptionScroll: { marginTop: 14, maxHeight: 360 },
   recommendationDescriptionScrollContent: { paddingBottom: 4 },
+  recommendationReason: { marginBottom: 16 },
+  recommendationReasonHeading: { color: "#e5efff", fontSize: 15, fontWeight: "800", marginBottom: 4 },
   recommendationDescriptionBody: { color: "#d5e2f3", fontSize: 16, lineHeight: 24 },
 
   recActions: { marginTop: 12, flexDirection: "row", gap: 12, justifyContent: "center" },
