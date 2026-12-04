@@ -312,4 +312,70 @@ const narrativeListTitle = googleBookCandidate(
   console.log("PASS: Pre-Teen Google Books publication identity changes final slate only for hard impostors");
 }
 
+const publicationArtifacts = [
+  {
+    candidate: googleBookCandidate(
+      "Books of 1926(-1928). Cumulated from the Book Bulletin of the Chicago Public Library",
+      "Finding family life irksome, a literary woman seeks adventure with a musician.",
+      [],
+      { creators: ["CHICAGO. Chicago Public Library"], publicationYear: 1929, score: 20 },
+    ),
+    identity: "institutional_library_list",
+    evidence: "library_book_bulletin_cumulation_identity",
+  },
+  {
+    candidate: googleBookCandidate(
+      "Books of 1912-",
+      "",
+      ["Best books"],
+      { subtitle: "Cumulated from the Book Bulletin of the Chicago Public Library", publicationYear: 1924 },
+    ),
+    identity: "institutional_library_list",
+    evidence: "library_book_bulletin_cumulation_identity",
+  },
+  {
+    candidate: googleBookCandidate(
+      "The Collected Novels and Stories of Guy de Maupassant",
+      "Stories of adventure, the middle class like sentimental novels, and the truly literary people like only the books of real artistry.",
+      [],
+      { creators: ["Guy de Maupassant"], publicationYear: 1924, score: 21 },
+    ),
+    identity: "literary_compilation",
+    evidence: "collected_novels_and_stories_without_juvenile_fiction_metadata",
+  },
+  {
+    candidate: googleBookCandidate(
+      "University of California Publications in Modern Philology",
+      "",
+      ["Literature"],
+      { creators: ["University of California (1868-1952)"], publicationYear: 1919, score: 22 },
+    ),
+    identity: "academic_serial",
+    evidence: "academic_publications_series_with_institutional_author",
+  },
+];
+
+{
+  const childStoryCollection = googleBookCandidate(
+    "The Collected Novels and Stories of Willow Grove",
+    "In this middle-grade collection, friends discover a hidden world and must solve a magical mystery.",
+    ["Juvenile Fiction / Fantasy & Magic"],
+  );
+  const inputs = [genuineNovel, childStoryCollection, ...publicationArtifacts.map(({ candidate }) => candidate)];
+  const gate = applyPreteenGoogleBooksPublicationIdentityPreScoringGate(inputs, profile);
+  const selected = selectRecommendations(inputs, profile, 6).selected.map(({ title }) => title);
+  for (const { candidate, identity, evidence } of publicationArtifacts) {
+    const audit = gate.diagnostics.auditByTitle[candidate.title];
+    assertEqual(audit.identity, identity, candidate.title);
+    assertIncludes(audit.artifactEvidence, evidence, candidate.title);
+    assertEqual(gate.diagnostics.rejectedBeforeScoringByTitle[candidate.title],
+      "preteen_googlebooks_publication_identity_rejected_" + identity, candidate.title);
+    assertNotIncludes(selected, candidate.title, candidate.title + " should not reach final selection");
+  }
+  assertIncludes(gate.candidates.map(({ title }) => title), childStoryCollection.title, "A juvenile story collection should remain eligible");
+  const adultGate = applyPreteenGoogleBooksPublicationIdentityPreScoringGate(inputs, { ...profile, ageBand: "adult" });
+  assertEqual(adultGate.candidates.length, inputs.length, "Pre-Teen identity changes should not affect Adults");
+  console.log("PASS: Library cumulations, untargeted literary compilations, and university serials stay out of Pre-Teen slates");
+}
+
 console.log("All Pre-Teen Google Books publication identity regressions passed.");
