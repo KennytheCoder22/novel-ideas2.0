@@ -509,13 +509,10 @@ function hasPositiveSignal(value: string, maps: Map<string, WeightedSignalV2>[])
 }
 
 function middleGradesAvoidSignals(avoidSignals: Map<string, WeightedSignalV2>, positiveMaps: Map<string, WeightedSignalV2>[]): WeightedSignalV2[] {
-  return sortedSignals(avoidSignals, false).filter((signal) => {
-    const value = normalizeSignal(signal.value);
-    if (!value) return false;
-    if (hasPositiveSignal(value, positiveMaps)) return false;
-    if (MIDDLE_GRADES_SHARED_AVOID_SIGNAL.test(value)) return false;
-    return true;
-  });
+  const specificSignals = new Map([...avoidSignals].filter(([value]) =>
+    !hasPositiveSignal(value, positiveMaps) && !MIDDLE_GRADES_SHARED_AVOID_SIGNAL.test(value)
+  ));
+  return sortedSignals(specificSignals, false);
 }
 
 const MIDDLE_GRADES_DEEP_DEBUG_FLAG_NAMES = [
