@@ -302,6 +302,9 @@ function swipeHistoryToV2Signals(entries: SwipeHistoryEntry[]): SwipeSignalV2[] 
       title: String(card.title || card.prompt || "").trim(),
       action: entry.direction === "like" ? "like" : entry.direction === "dislike" ? "dislike" : "skip",
       source: String(card.source || "mock"),
+      bookAuthor: card.title && cardCategoryFromTags(card) === "books"
+        ? String(card.author || "").trim()
+        : undefined,
       format: formatFromTagsForV2(tags),
       tags: bareTags,
       genres,

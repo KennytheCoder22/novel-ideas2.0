@@ -34,6 +34,8 @@ export interface SwipeSignalV2 {
   id?: string;
   title?: string;
   action: "like" | "dislike" | "skip";
+  // Set only for book cards, with an empty string when the author is unknown.
+  bookAuthor?: string;
   source?: string;
   format?: CandidateFormatV2;
   tags?: string[];
