@@ -358,7 +358,7 @@ test("S10: fresh sessions use shuffled position one and do not reuse prior card 
   const source = fs.readFileSync(SWIPE_DECK_SCREEN_PATH, "utf8");
   assert.match(
     source,
-    /if \(!hasSessionEvidence\) return cards\[0\] \?\? null;\s*\n\s*const fallback = selectAdaptiveCard/,
+    /if \(!hasSessionEvidence\) return cards\[0\] \?\? null;\s*if \(deckKey === "ms_hs"\) \{\s*const recognizableCard = selectRecognizableTeenCard[\s\S]*?const fallback = selectAdaptiveCard/,
     "fresh sessions must use the first card from the session shuffle before adaptive ranking",
   );
   assert.match(
