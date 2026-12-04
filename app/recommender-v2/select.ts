@@ -2416,6 +2416,39 @@ function middleGradesFallbackPenalty(candidate: ScoredCandidate): number {
 }
 
 
+function isOutsideMiddleGradesReadingLevel(candidate: ScoredCandidate): boolean {
+  const raw = (candidate.raw || {}) as Record<string, unknown>;
+  const volumeInfo = raw.volumeInfo as { categories?: unknown } | undefined;
+  const subjects = normalized([
+    ...asStringList(candidate.genres),
+    ...asStringList(raw.subject),
+    ...asStringList(raw.subjects),
+    ...asStringList(raw.subject_facet),
+    ...asStringList(raw.subject_key),
+    ...asStringList(raw.categories),
+    ...asStringList(volumeInfo?.categories),
+  ].join(" "));
+  // Use catalog reading levels, not plot references to older students.
+  if (/\breading level grades? (?:9|10|11|12)\b/.test(subjects)
+    && !/\breading level grades? [3-8]\b/.test(subjects)) return true;
+  if (candidate.formats?.some((format) => format === "graphicNovel" || format === "comic" || format === "manga")
+    || /\b(?:graphic novels?|comic books?|comics|manga)\b/.test(subjects)) return false;
+  if (/\b(?:picture|board) books?\b/.test(subjects)) return true;
+  const formatDescription = /^(?:in )?(?:this |an? )?(?:(?:(?:beautifully|fully|richly) )?illustrated |(?:humorous|wordless|rhyming) )?(?:picture|board) books?\b/;
+  return formatDescription.test(normalized(candidate.subtitle))
+    || formatDescription.test(normalized(candidate.description || candidate.displayDescription));
+}
+
+function prioritizeMiddleGradesReadingLevel(candidates: ScoredCandidate[], profile: TasteProfile): ScoredCandidate[] {
+  if (profile.ageBand !== "preteens") return candidates;
+  const preferred: ScoredCandidate[] = [];
+  const outsideReadingLevel: ScoredCandidate[] = [];
+  for (const candidate of candidates) {
+    (isOutsideMiddleGradesReadingLevel(candidate) ? outsideReadingLevel : preferred).push(candidate);
+  }
+  return preferred.concat(outsideReadingLevel);
+}
+
 function middleGradesSelectionScore(candidate: ScoredCandidate, profile: TasteProfile): number {
   if (profile.ageBand !== "preteens") return candidate.score;
   return candidate.score + (middleGradesRouteAlignmentScore(candidate) * 1.2) - (middleGradesFallbackPenalty(candidate) * 1.4);
@@ -9018,7 +9051,7 @@ export function selectRecommendations(candidates: ScoredCandidate[], profile: Ta
   for (const [ruleId, count] of Object.entries(safetyGate.diagnostics.rejectionRuleHistogram)) {
     rejectedReasons[`student_content_safety_${ruleId}`] = Number(count || 0);
   }
-  const selected: ScoredCandidate[] = [];
+  let selected: ScoredCandidate[] = [];
   const deferred: DeferredCandidate[] = [];
   const lowScoreRescue: ScoredCandidate[] = [];
   const adultWeakOpenLibraryCandidates: ScoredCandidate[] = [];
@@ -9037,8 +9070,11 @@ export function selectRecommendations(candidates: ScoredCandidate[], profile: Ta
   const seenAdultGoogleBooksClusterAuthors: Record<string, Set<string>> = {};
 
   applyMiddleGradesQueryOnlyScoreCaps(eligibleCandidates, profile, rejectedReasons);
-  const rankedCandidates = adultGoogleBooksApplyNarrativeStrengthRanking(
-    [...eligibleCandidates].sort((a, b) => compareForInitialSelection(a, b, profile)),
+  const rankedCandidates = prioritizeMiddleGradesReadingLevel(
+    adultGoogleBooksApplyNarrativeStrengthRanking(
+      [...eligibleCandidates].sort((a, b) => compareForInitialSelection(a, b, profile)),
+      profile,
+    ),
     profile,
   );
   const localLibraryRankedCount = rankedCandidates.filter((candidate) => candidate.source === "localLibrary").length;
@@ -9451,6 +9487,8 @@ export function selectRecommendations(candidates: ScoredCandidate[], profile: Ta
   applyKidsCleanFinalTopUp(rankedCandidates, selected, rejectedReasons, profile, limit);
   applyKidsProfileCoverageDiversification(rankedCandidates, selected, rejectedReasons, profile, limit);
 
+  // Underfill and diversity passes can add fallback titles back to the slate.
+  selected = prioritizeMiddleGradesReadingLevel(selected, profile);
   addMiddleGradesSlateDiagnostics(selected, rejectedReasons, profile);
   addMiddleGradesSelectionObservability(rankedCandidates, selected, rejectedReasons, profile);
   addKidsSelectionObservability(rankedCandidates, selected, rejectedReasons, profile);
