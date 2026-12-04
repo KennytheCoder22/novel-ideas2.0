@@ -31,8 +31,6 @@ const {
   recommendationDescriptionExcerpt,
 } = require(resolve(root, "screens", "swipe", "recommendationDescription.ts"));
 const { recommendationReason } = require(resolve(root, "screens", "swipe", "recommendationReason.ts"));
-const { buildTasteProfile } = require(resolve(root, "app", "recommender-v2", "tasteProfile.ts"));
-const { scoreCandidates } = require(resolve(root, "app", "recommender-v2", "score.ts"));
 const { encodeGzipBase64Json } = require(resolve(root, "lib", "librarySharing", "client.ts"));
 
 const swipeSource = readFileSync(resolve(root, "screens", "SwipeDeckScreen.tsx"), "utf8");
@@ -149,45 +147,72 @@ check("CSV summary aliases persist into recommendation records", () => {
   );
 });
 
-check("recommendation reason connects a scored match to the correct liked card", () => {
-  const profile = buildTasteProfile({
-    ageBand: "teens",
-    signals: [
-      { title: "The Wild Robot", action: "like", genres: ["survival"] },
-      { title: "The Office", action: "like", genres: ["comedy"] },
-      { title: "Skip Card", action: "skip", genres: ["nature"] },
-      { title: "Disliked Card", action: "dislike", genres: ["horror"] },
-    ],
-  });
-  const [candidate] = scoreCandidates([{
-    id: "fixture",
-    source: "localLibrary",
-    title: "Island Book",
-    creators: ["Fixture Author"],
-    formats: ["book"],
-    genres: ["survival", "horror"],
-    themes: ["nature"],
-    tones: [],
-    characterDynamics: [],
-    diagnostics: {},
-  }], profile);
-  const reason = recommendationReason(candidate, profile);
-  assert(reason.includes("survival") && reason.includes("The Wild Robot"), "scored match or liked title missing");
-  assert(!/The Office|nature|horror/.test(reason), "unrelated, skipped, or disliked signals entered the explanation");
+check("why text uses the same actual swipes as the recommendation run", () => {
+  assert(swipeSource.includes("normalizeRecommenderV2Items(result, v2Signals)"), "presentation did not receive the engine's swipes");
+  assert(swipeSource.includes("recommendationReason(candidate, swipes)"), "card reasons were not generated from the swipes");
 });
 
-check("recommendation reason uses an honest fallback for generic or absent matches", () => {
-  const profile = buildTasteProfile({
-    ageBand: "preteens",
-    signals: [{ title: "Sample Card", action: "like", tags: ["book", "preteens"] }],
-  });
+check("YVHS reason connects a specific Like to a detail in the catalog description", () => {
+  const [candidate] = normalizeSourceResults([{
+    source: "localLibrary",
+    status: "succeeded",
+    rawItems: [{
+      id: "local:black-white",
+      title: "Black and White",
+      description: "Two star high school basketball players, one black and one white, experience the justice system differently after committing a crime together and getting caught.",
+      genres: ["Sports"],
+      facets: ["fantasy"],
+    }],
+    diagnostics: { source: "localLibrary" },
+  }]);
+  assert(candidate.description === undefined, "test must use the display-only local catalog description");
+  const reason = recommendationReason(candidate, [
+    { title: "The Hate U Give", action: "like", tags: ["systemic injustice"] },
+    { title: "Ted Lasso", action: "like", genres: ["Sports / Comedy"] },
+    { title: "A Disliked Card", action: "dislike", genres: ["Crime"] },
+  ]);
+  assert(reason.includes("The Hate U Give") && reason.includes("justice system differently"), "missing the liked title or the book's evidence");
+  assert(!/A Disliked Card|fantasy/.test(reason), "unrelated evidence entered the reason");
+});
+
+check("shared named characters outrank a generic mystery connection", () => {
   const reason = recommendationReason({
     source: "localLibrary",
-    matchedSignals: ["positiveTasteMatch:book", "positiveTasteMatch:preteens", "avoidSignalPenalty:precise:scary"],
-  }, profile);
-  assert(reason.includes("library’s catalog") && !reason.includes("Sample Card"), "generic match attributed to a liked card");
-  assert(recommendationReason({ source: "openLibrary", matchedSignals: [] }, profile).includes("general suggestion"), "missing public-catalog fallback");
+    title: "Library of Souls",
+    displayDescription: "Time is running out for the Peculiar Children. They must rescue their beloved Miss Peregrine.",
+    raw: {},
+  }, [
+    { title: "Sherlock", action: "like", genres: ["Mystery"] },
+    { title: "Miss Peregrine's Home for Peculiar Children", action: "like", genres: ["Fantasy"] },
+  ]);
+  assert(reason.includes("Miss Peregrine's Home for Peculiar Children") && reason.includes("features Miss Peregrine and the Peculiar Children"), "the concrete story link is missing");
+  assert(!reason.includes("Sherlock"), "the generic mystery card displaced the shared story link");
+  const uncorroborated = recommendationReason({
+    source: "localLibrary", title: "Her New School", displayDescription: "The new student meets Miss Peregrine.", raw: {},
+  }, [{ title: "Miss Peregrine's Home for Peculiar Children", action: "like", genres: ["Fantasy"] }]);
+  assert(!uncorroborated.includes("You liked"), "a shared name alone should not imply a series connection");
 });
+
+check("reasons ignore search snippets, reference records, and negated or promotional features", () => {
+  const likes = [{ title: "The Wild Robot", action: "like", genres: ["Survival"] }];
+  const narrative = "A young robot must survive alone in the forest.";
+  const cases = [
+    { source: "googleBooks", title: "Unrelated Volume", description: narrative, raw: { volumeInfo: {} } },
+    { source: "googleBooks", title: "Critical Studies", raw: { volumeInfo: { description: "A seminar paper on a character who must survive alone." } } },
+    { source: "openLibrary", title: "A History", description: "No fight for survival appears in this story.", raw: {} },
+    { source: "openLibrary", title: "Book Club Selection", description: "For fans of stories where a robot must survive.", raw: {} },
+    { source: "localLibrary", title: "Untitled", description: "", raw: { queryText: narrative, facets: ["survival"] } },
+  ];
+  for (const item of cases) {
+    assert(!recommendationReason(item, likes).includes("The Wild Robot"), "unsupported story claim for " + item.title);
+  }
+  const item = { source: "googleBooks", title: "Forest Robot", raw: { volumeInfo: { description: narrative } } };
+  assert(recommendationReason(item, likes).includes("must survive alone"), "actual volume description should support a reason");
+  for (const action of ["skip", "dislike"]) {
+    assert(!recommendationReason(item, [{ ...likes[0], action }]).includes("The Wild Robot"), action + " supplied a positive reason");
+  }
+});
+
 
 check("all enabled source adapters use existing description metadata", () => {
   assert(sourceFiles.googleBooks.includes("description: description || undefined"), "Google Books description is not forwarded");
