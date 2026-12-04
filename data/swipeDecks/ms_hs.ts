@@ -95,6 +95,8 @@ const CANON_MSHS_BOOKS: any[] = [
   { isDefault: true, title: "Heartstopper: Volume 1", semantic: { contentTraits: ["romance","friendship","identity"], toneTraits: ["warm","gentle","hopeful"], characterTraits: ["kindhearted_teens"], storyTraits: ["relationship_building","self_acceptance","coming_of_age"], aversionTraits: ["low_conflict"] }, author: "Alice Oseman", genre: "Graphic Novel / Romance", wikiTitle: "Heartstopper", tags: ["audience:teen","age:mshs","media:book","format:graphic_novel","publisher:first second books","facet:ya_library","graphic novel","romance","identity","friendship","coming of age","warm","gentle","hopeful"],tasteTraits: { warmth: 1, darkness: 0.41, pacing: -0.41, realism: -0.18, characterFocus: 1, ideaDensity: 0.41 },  output: { genre: ["graphic novel","romance","identity","friendship"], vibes: ["coming of age","warm","gentle","hopeful"] }, },
   { isDefault: true, title: "Nimona", semantic: { contentTraits: ["friendship","monsters","identity"], toneTraits: ["funny","playful","heartfelt"], characterTraits: ["lovable_misfits"], storyTraits: ["team_up","identity_conflict","redemption_arc"], aversionTraits: ["goofy_tone"] }, author: "ND Stevenson", genre: "Graphic Novel / Fantasy", wikiTitle: "Nimona", tags: ["audience:teen","age:mshs","media:book","format:graphic_novel","publisher:oni press","facet:ya_library","facet:humor","graphic novel","fantasy","friendship","identity","comedy","playful"],tasteTraits: { warmth: 1, darkness: 0.34, pacing: 0.18, realism: -1, characterFocus: 1, ideaDensity: 0.61 },  output: { genre: ["graphic novel","fantasy","friendship","identity","comedy"], vibes: ["playful"] }, },
   { isDefault: true, title: "Lore Olympus: Volume One", semantic: { contentTraits: ["mythology","romance","identity"], toneTraits: ["stylish","warm","dramatic"], characterTraits: ["complicated_lovers"], storyTraits: ["relationship_building","self_acceptance","myth_reframing"], aversionTraits: ["romance_dominance"] }, author: "Rachel Smythe", genre: "Graphic Novel / Romance", wikiTitle: "Lore Olympus", tags: ["audience:teen","age:mshs","media:book","graphic novel","romance","mythology","identity","atmospheric"],tasteTraits: { warmth: 1, darkness: 0.2, pacing: -0.05, realism: -1, characterFocus: 1, ideaDensity: 0.43 },  output: { genre: ["graphic novel","romance","mythology","identity"], vibes: ["atmospheric"] }, },
+  { isDefault: true, title: "The Hobbit", author: "J.R.R. Tolkien", genre: "Fantasy / Quest", wikiTitle: "The Hobbit", tags: ["audience:teen", "age:mshs", "media:book", "fantasy", "adventure", "friendship", "mythology", "whimsical", "adventurous"], output: { genre: ["fantasy", "adventure", "friendship", "mythology"], vibes: ["whimsical", "adventurous"] } },
+  { isDefault: true, title: "Five Nights at Freddy's: The Silver Eyes", author: "Scott Cawthon and Kira Breed-Wrisley", genre: "Horror / Mystery", wikiTitle: "Five Nights at Freddy's: The Silver Eyes", tags: ["audience:teen", "age:mshs", "media:book", "horror", "mystery", "survival", "friendship", "tense", "dark"], output: { genre: ["horror", "mystery", "survival", "friendship"], vibes: ["tense", "dark"] } },
 ];
 
 const CANON_MSHS_TV: any[] = [
@@ -313,6 +315,8 @@ const CANON_MSHS_TV: any[] = [
    genre: ["horror", "drama", "friendship"],
    vibes: ["dark", "emotional growth"],
  }, },
+  { isDefault: true, title: "The Office (U.S.)", imageUri: "https://www.peacocktv.com/dam/growth/assets/Library/TheOffice/office-anniversary2.jpg?downsize=1200%3A%2A&output-format=webp&output-quality=70", author: "NBC", genre: "Comedy / Workplace", wikiTitle: "The Office (American TV series)", tags: ["audience:teen", "age:mshs", "media:tv", "comedy", "realistic", "workplace", "relationships", "dry", "awkward"], output: { genre: ["comedy", "realistic", "workplace", "relationships"], vibes: ["dry", "awkward"] } },
+  { isDefault: true, title: "The Simpsons", author: "Fox", genre: "Animation / Satire", wikiTitle: "The Simpsons", tags: ["audience:teen", "age:mshs", "media:tv", "animation", "comedy", "satire", "family", "playful", "irreverent"], output: { genre: ["animation", "comedy", "satire", "family"], vibes: ["playful", "irreverent"] } },
 ];
 
 const CANON_MSHS_MOVIES: any[] = [
@@ -541,6 +545,8 @@ const CANON_MSHS_MOVIES: any[] = [
    genre: ["romance", "identity", "friendship"],
    vibes: ["coming of age", "warm"],
  }, },
+  { isDefault: true, title: "Barbie", author: "Warner Bros. Pictures", genre: "Comedy / Fantasy", wikiTitle: "Barbie (film)", tags: ["audience:teen", "age:mshs", "media:movie", "comedy", "fantasy", "identity", "satire", "playful", "thoughtful"], output: { genre: ["comedy", "fantasy", "identity", "satire"], vibes: ["playful", "thoughtful"] } },
+  { isDefault: true, title: "Avengers: Endgame", author: "Marvel Studios", genre: "Superhero / Action", wikiTitle: "Avengers: Endgame", tags: ["audience:teen", "age:mshs", "media:movie", "superhero", "action", "science fiction", "friendship", "intense", "dramatic"], output: { genre: ["superhero", "action", "science fiction", "friendship"], vibes: ["intense", "dramatic"] } },
 ];
 
 const CANON_MSHS_GAMES: any[] = [
@@ -724,6 +730,8 @@ const CANON_MSHS_GAMES: any[] = [
    genre: ["science fiction", "adventure", "family", "comedy"],
    vibes: ["human connection"],
  }, },
+  { isDefault: true, title: "Roblox", imageUri: "https://play-lh.googleusercontent.com/QqZj22aXblAyYDxLQw-Gg0ycW0QkKhrDnwqgERZU9BMRXZnMlgXfq-94sikG5mEpt_I0lzZxcUzfLblmQgwYzUE=s0-br30", author: "Roblox Corporation", genre: "Sandbox / Social", wikiTitle: "Roblox", tags: ["audience:teen", "age:mshs", "media:game", "creativity", "adventure", "simulation", "community", "playful", "energetic"], output: { genre: ["creativity", "adventure", "simulation", "community"], vibes: ["playful", "energetic"] } },
+  { isDefault: true, title: "Mario Kart 8 Deluxe", author: "Nintendo", genre: "Racing / Competition", wikiTitle: "Mario Kart 8 Deluxe", tags: ["audience:teen", "age:mshs", "media:game", "racing", "competition", "sports", "playful", "fast-paced"], output: { genre: ["racing", "competition", "sports"], vibes: ["playful", "fast-paced"] } },
 ];
 
 const CANON_MSHS_ANIME: any[] = [
@@ -927,6 +935,8 @@ const CANON_MSHS_ANIME: any[] = [
    genre: ["adventure", "identity", "mythology", "friendship", "outsider", "comedy"],
    vibes: ["spooky"],
  }, },
+  { isDefault: true, title: "Dragon Ball Z", imageUri: "https://image.tmdb.org/t/p/w500/jUHL5Wur4prR8YvbeymhewbFV6K.jpg", author: "Toei Animation", genre: "Action / Adventure", wikiTitle: "Dragon Ball Z", tags: ["audience:teen", "age:mshs", "media:anime", "action", "adventure", "fantasy", "friendship", "energetic", "fast-paced"], output: { genre: ["action", "adventure", "fantasy", "friendship"], vibes: ["energetic", "fast-paced"] } },
+  { isDefault: true, title: "Pokémon: Indigo League", author: "OLM", genre: "Adventure / Friendship", wikiTitle: "Pokémon: Indigo League", tags: ["audience:teen", "age:mshs", "media:anime", "adventure", "fantasy", "friendship", "competition", "playful", "uplifting"], output: { genre: ["adventure", "fantasy", "friendship", "competition"], vibes: ["playful", "uplifting"] } },
 ];
 
 const msHsDeck: SwipeDeck = {
