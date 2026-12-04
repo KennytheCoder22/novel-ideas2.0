@@ -13,6 +13,7 @@ require.extensions[".ts"] = (module, filename) => {
   module._compile(outputText, filename);
 };
 
+const { shouldOfferEarlyRecommendations } = require("../screens/swipe/earlyRecommendations.ts");
 const { selectRecognizableTeenCard } = require("../screens/swipe/teenRecognitionQueue.ts");
 
 const unknown = { title: "Unknown film", genre: "Comedy", tags: ["media:movie"] };
@@ -57,4 +58,36 @@ test("recent variants and unavailable cards are never introduced by the recognit
   assert.equal(selectRecognizableTeenCard([homecoming, sherlock], history), sherlock);
   assert.equal(selectRecognizableTeenCard([homecoming, unknown], history), null);
   assert.equal(selectRecognizableTeenCard([], history), null);
+});
+
+const skips = (count) => Array.from({ length: count }, () => skip(unknown));
+
+test("YVHS offers early results after twelve consecutive skips and at least four ratings with a like", () => {
+  const ratings = [like(sherlock), dislike(enola), like(minecraft), dislike(homecoming)];
+  assert.equal(shouldOfferEarlyRecommendations("yvhs", 2, 4, [...ratings, ...skips(11)]), false);
+  assert.equal(shouldOfferEarlyRecommendations("yvhs", 2, 4, [...ratings, ...skips(12)]), true);
+  assert.equal(shouldOfferEarlyRecommendations("y", 2, 4, [...ratings, ...skips(12)]), true);
+  assert.equal(shouldOfferEarlyRecommendations(undefined, 2, 4, [...ratings, ...skips(12)]), false);
+  assert.equal(shouldOfferEarlyRecommendations("another-library", 2, 4, [...ratings, ...skips(12)]), false);
+  assert.equal(shouldOfferEarlyRecommendations("yvhs", 1, 3, [...ratings.slice(1), ...skips(12)]), false);
+  assert.equal(shouldOfferEarlyRecommendations("yvhs", 0, 5, [...Array(5).fill(dislike(enola)), ...skips(12)]), false);
+});
+
+test("early results remain optional and a new rating breaks the skip streak", () => {
+  const source = readFileSync(new URL("../screens/SwipeDeckScreen.tsx", import.meta.url), "utf8");
+  const ratings = [like(sherlock), dislike(enola), like(minecraft), dislike(homecoming)];
+  const history = [...ratings, ...skips(12)];
+  assert.equal(shouldOfferEarlyRecommendations("yvhs", 2, 4, history), true);
+  assert.equal(shouldOfferEarlyRecommendations("yvhs", 2, 5, [...history, dislike(spiderVerse)]), false);
+  assert.match(source, /onPress=\{\(\) => setEarlyRecommendationsRequested\(true\)\}/);
+  assert.match(source, /const shouldRunRecommendations = isDone \|\| earlyRecommendationsRequested;/);
+  assert.match(source, /if \(!shouldRunRecommendations\) return;\s+if \(autoSearched\) return;\s+setAutoSearched\(true\);\s+runAutoRecommendations\(\);/);
+  assert.match(source, /setAutoSearched\(false\);\s+setForceRecommendationsView\(false\);\s+setEarlyRecommendationsRequested\(false\);/);
+});
+
+test("modeling the reported sparse YVHS profile offers early results by card 43", () => {
+  const prefix = [like(sherlock), ...skips(7), like(enola), ...skips(7), like(minecraft), ...skips(6), like(spiderVerse), ...skips(6), like(homecoming)];
+  assert.equal(prefix.length, 31);
+  assert.equal(shouldOfferEarlyRecommendations("yvhs", 5, 5, [...prefix, ...skips(11)]), false);
+  assert.equal(shouldOfferEarlyRecommendations("yvhs", 5, 5, [...prefix, ...skips(12)]), true);
 });
