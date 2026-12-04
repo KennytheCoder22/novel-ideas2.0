@@ -214,6 +214,63 @@ check("reasons ignore search snippets, reference records, and negated or promoti
 });
 
 
+check("explicit Runaways crossover outranks a generic feature and names the actual team", () => {
+  const description = "When an alien invades Los Angeles, Karolina Dean must stop him. The Runaways embark on a coast-to-coast adventure with Cloak and Dagger and the New Avengers. A childhood friendship is tested.";
+  const likes = [
+    { title: "One Piece", action: "like", tags: ["friendship"] },
+    { title: "Avengers: Endgame", action: "like", tags: ["superheroes"] },
+  ];
+  for (const candidate of [
+    { source: "openLibrary", title: "Runaways", description, raw: {} },
+    { source: "googleBooks", title: "Runaways", raw: { volumeInfo: { description } } },
+  ]) {
+    const reason = recommendationReason(candidate, likes);
+    assert(reason.startsWith("You liked “Avengers: Endgame.”"), "specific crossover should outrank friendship");
+    assert(reason.includes("adventure with Cloak and Dagger and the New Avengers"), "the actual crossover sentence should appear");
+  }
+});
+
+check("YVHS can use explicit series world and prequel evidence from catalog details", () => {
+  const like = { title: "The Maze Runner", action: "like", tags: ["survival"] };
+  const local = {
+    source: "localLibrary", title: "The Maze Cutter",
+    displayDescription: "73 years after THE MAZE RUNNER series, the descendants of dystopia have thrived on the island.",
+    raw: {},
+  };
+  const reason = recommendationReason(local, [like]);
+  assert(reason.includes("You liked “The Maze Runner.”") && reason.includes("after THE MAZE RUNNER series"), "catalog series evidence was missed");
+  const prequel = { ...local, title: "The Kill Order", displayDescription: "A prequel to The Maze Runner, set before the maze was built." };
+  assert(recommendationReason(prequel, [like]).includes("A prequel to The Maze Runner"), "catalog prequel evidence was missed");
+  for (const action of ["skip", "dislike"]) {
+    assert(!recommendationReason(local, [{ ...like, action }]).includes("You liked"), action + " supplied a series reason");
+  }
+});
+
+check("named references require an actual relationship and positive swipe evidence", () => {
+  const cases = [
+    { title: "Runaways", description: "Perfect for fans of the New Avengers, this mystery follows young heroes." },
+    { title: "Runaways", description: "The publisher also puts out New Avengers comics." },
+    { title: "Runaways", description: "The Runaways never team up with the New Avengers." },
+    { title: "Runaways", description: "The Runaways team up with Cloak instead of the New Avengers." },
+  ];
+  const like = { title: "Avengers: Endgame", action: "like", tags: ["superheroes"] };
+  for (const candidate of cases) {
+    const reason = recommendationReason({ ...candidate, source: "openLibrary", raw: {} }, [like]);
+    assert(!reason.includes("You liked"), "unsupported crossover: " + candidate.description);
+  }
+  const description = "The Runaways go on an adventure alongside the New Avengers.";
+  for (const action of ["skip", "dislike"]) {
+    assert(!recommendationReason({ title: "Runaways", source: "openLibrary", raw: {}, description }, [{ ...like, action }]).includes("You liked"), action + " supplied a crossover reason");
+  }
+  assert(!recommendationReason({
+    title: "Runaways", source: "googleBooks", description, raw: { volumeInfo: {} },
+  }, [like]).includes("You liked"), "a search excerpt supplied the crossover");
+  assert(!recommendationReason({
+    title: "The Maze Cutter", source: "localLibrary",
+    displayDescription: "Perfect for readers of The Maze Runner series.", raw: {},
+  }, [{ title: "The Maze Runner", action: "like" }]).includes("You liked"), "a comparison supplied the series link");
+});
+
 check("all enabled source adapters use existing description metadata", () => {
   assert(sourceFiles.googleBooks.includes("description: description || undefined"), "Google Books description is not forwarded");
   assert(sourceFiles.openLibrary.includes("description,"), "Open Library description is not forwarded");
