@@ -2500,14 +2500,22 @@ export async function runRecommenderV2(session: SwipeSessionV2): Promise<Recomme
 
   const ratedAuthorsByTitle = ratedBookAuthors(session.signals ?? []);
   const excludedRatedBookIds = new Set<string>();
+  const matchesRatedBook = (title: string, creators: string[]): boolean => {
+    const ratedAuthors = ratedAuthorsByTitle.get(normalizedTokenText(title));
+    return !!ratedAuthors && (ratedAuthors.has("") || !creators.length
+      || creators.some((creator) => ratedAuthors.has(ratedBookAuthorKey(creator))));
+  };
   const normalizeForSession = (results: SourceResult[]): NormalizedCandidate[] => {
     const candidates = normalizeSourceResults(results);
     if (!ratedAuthorsByTitle.size) return candidates;
     return candidates.filter((candidate) => {
-      const ratedAuthors = ratedAuthorsByTitle.get(normalizedTokenText(candidate.title));
-      if (!ratedAuthors) return true;
-      const alreadyRated = ratedAuthors.has("") || !candidate.creators.length
-        || candidate.creators.some((creator) => ratedAuthors.has(ratedBookAuthorKey(creator)));
+      // A catalog can append "[title] / BOOK 1" to the first work. Keep
+      // higher volume numbers as part of the identity so sequels stay eligible.
+      const firstBookTitle = candidate.source === "localLibrary"
+        ? candidate.title.replace(/\s*\/\s*book\s+1\.?\s*$/i, "")
+        : candidate.title;
+      const alreadyRated = matchesRatedBook(candidate.title, candidate.creators)
+        || (firstBookTitle !== candidate.title && matchesRatedBook(firstBookTitle, candidate.creators));
       if (alreadyRated) excludedRatedBookIds.add(candidate.id);
       return !alreadyRated;
     });
