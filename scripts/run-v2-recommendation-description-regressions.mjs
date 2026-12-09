@@ -271,6 +271,51 @@ check("named references require an actual relationship and positive swipe eviden
   }, [{ title: "The Maze Runner", action: "like" }]).includes("You liked"), "a comparison supplied the series link");
 });
 
+check("verified catalog names, creators and volumes explain same-series books without a synopsis", () => {
+  const scythe = { title: "Scythe", bookAuthor: "Neal Shusterman", action: "like" };
+  const gleanings = {
+    source: "localLibrary", title: "Gleanings : stories from Arc of a Scythe /", creators: ["Shusterman, Neal, 1962-"],
+    displayDescription: "A collection of short stories.", raw: {},
+  };
+  const reason = recommendationReason(gleanings, [scythe]);
+  assert(reason.includes("You liked “Scythe.”") && reason.includes("collects stories") && reason.includes("Arc of a Scythe"), "missing verified collection connection");
+  const lying = { title: "One of Us Is Lying", bookAuthor: "Karen M. McManus", action: "like" };
+  const back = { source: "localLibrary", title: "One of us is back / BOOK 3", creators: ["McManus, Karen M.,"], raw: {} };
+  const backReason = recommendationReason(back, [lying]);
+  assert(backReason.includes("You liked “One of Us Is Lying.”") && backReason.includes("book 3"), "missing verified third book");
+});
+
+check("series metadata cannot override a wrong creator, wrong volume, or ineligible swipe", () => {
+  const like = { title: "One of Us Is Lying", bookAuthor: "Karen M. McManus", action: "like" };
+  const candidate = { source: "localLibrary", title: "One of us is back / BOOK 3", creators: ["McManus, Karen M."], raw: {} };
+  for (const book of [
+    { ...candidate, creators: [] },
+    { ...candidate, creators: ["Different Author"] },
+    { ...candidate, title: "One of us is back / BOOK 2" },
+    { ...candidate, title: "One of Us Is Lying / BOOK 1" },
+    { ...candidate, displayDescription: "A study guide to the original novel." },
+  ]) {
+    assert(!recommendationReason(book, [like]).includes("You liked"), "unverified series reason for " + book.title);
+  }
+  for (const swipe of [{ ...like, action: "dislike" }, { ...like, action: "skip" }, { ...like, bookAuthor: undefined }]) {
+    assert(!recommendationReason(candidate, [swipe]).includes("You liked"), "a series reason used an ineligible swipe");
+  }
+});
+
+check("space-travel explanations require specific positive evidence on both sides", () => {
+  const candidate = { source: "openLibrary", title: "The Star Challengers Trilogy",
+    description: "They venture to a moon base, a space station, and an asteroid!", raw: {} };
+  const jurassic = { title: "Jurassic Park", action: "like", genres: ["Adventure / Sci-Fi"],
+    tags: ["science fiction", "dinosaurs"], storyEvidence: ["dinosaurs", "science_problem_solving", "survival"] };
+  const martian = { title: "The Martian", action: "like", genres: ["Science Fiction"],
+    storyEvidence: ["space_survival", "science_problem_solving"] };
+  assert(!recommendationReason(candidate, [jurassic]).includes("space travel"), "a broad sci-fi tag invented a space feature");
+  const reason = recommendationReason(candidate, [jurassic, martian]);
+  assert(reason.includes("You liked “The Martian.”") && reason.includes("space station"), "specific space evidence did not win");
+  assert(!recommendationReason(candidate, [jurassic, { ...martian, action: "dislike" }]).includes("space travel"), "a Dislike supplied space evidence");
+  assert(!recommendationReason({ ...candidate, description: "Children make toy robots in class." }, [martian]).includes("space travel"), "book evidence was missing");
+});
+
 check("all enabled source adapters use existing description metadata", () => {
   assert(sourceFiles.googleBooks.includes("description: description || undefined"), "Google Books description is not forwarded");
   assert(sourceFiles.openLibrary.includes("description,"), "Open Library description is not forwarded");
