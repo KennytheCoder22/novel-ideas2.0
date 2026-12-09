@@ -1,12 +1,15 @@
 import type { NormalizedCandidate, SwipeSignalV2 } from "../../app/recommender-v2/types";
 import { cleanRecommendationDescription } from "./recommendationDescription";
+import { verifiedSeriesWork } from "./verifiedBookSeries";
 
-type BookDetails = Pick<NormalizedCandidate, "title" | "source" | "description" | "displayDescription" | "raw">;
+type BookDetails = Pick<NormalizedCandidate, "title" | "source" | "description" | "displayDescription" | "raw">
+  & Partial<Pick<NormalizedCandidate, "creators">>;
 
 type Feature = {
   label: string;
   like: RegExp;
   book: RegExp;
+  useStoryEvidence?: boolean;
 };
 
 // The book patterns are intentionally narrower than the swipe tags. A generic
@@ -15,7 +18,7 @@ const FEATURES: readonly Feature[] = [
   { label: "racial injustice", like: /\b(?:systemic injustice|racial injustice|racism|social justice|race and justice)\b/, book: /\b(?:justice system differently|racial injustice|racial discrimination|racism|police (?:brutality|shooting))\b/i },
   { label: "competitive sports", like: /\b(?:sports?|football|soccer|basketball|baseball|volleyball|team competition)\b/, book: /\b(?:basketball players?|(?:basketball|football|soccer|baseball|volleyball) team|(?:plays?|playing|play|try out for|go out for) (?:the )?(?:basketball|football|soccer|baseball|volleyball)|(?:varsity|wrestling) team|teen wrestlers|(?:canoe|canoeing) race|go(?:es)? out for the sport)\b/i },
   { label: "young people facing danger", like: /\b(?:survival|high stakes|dystopian)\b/, book: /\b(?:teens?|teenagers?|young \w+)[^.!?]{0,85}\b(?:desperate battle|deadly threat|fight(?:s|ing)? to survive)\b/i },
-  { label: "space travel or life in space", like: /\b(?:sci fi|science fiction|space|interstellar|spacecraft|space survival|aliens?)\b/, book: /\b(?:space ?ships?|spacecraft|space station|astronauts?|outer space|interstellar)\b/i },
+  { label: "space travel or life in space", like: /\b(?:outer space|space (?:travel|flight|exploration|survival|station|opera|politics|western)|interstellar|spacecraft|space ?ships?|astronauts?)\b/, book: /\b(?:space ?ships?|spacecraft|space station|astronauts?|outer space|interstellar)\b/i, useStoryEvidence: true },
   { label: "scientific experiments or discoveries", like: /\b(?:science|science fiction|experiments?|scientific discovery|science problem solving|technology)\b/, book: /\b(?:scientific (?:experiment|discovery)|science experiment|laboratory experiment|unexplained fossil|mysterious fossil)\b/i },
   { label: "a mystery to solve", like: /\b(?:myster(?:y|ies)|detective|crime solving|investigation|whodunit|clues?)\b/, book: /\b(?:detectives?|investigat(?:es?|ing|ion)|clues?|solv(?:e|es|ing) (?:a|the|this) (?:mystery|case|murder)|find out who|new mystery|unsolved (?:case|crime|murder))\b/i },
   { label: "crime and its consequences", like: /\b(?:crime|murder|heist|criminal|detective|legal drama)\b/, book: /\b(?:murder(?:ed|er)?|criminals?|committing a crime|stolen (?:money|jewels)|heist)\b/i },
@@ -143,6 +146,21 @@ function quotedExcerpt(sentence: string, match: RegExpExecArray): string {
   return text + (/[.!?…]$/.test(text) ? "" : ".");
 }
 
+function verifiedSeriesReason(candidate: BookDetails, likes: readonly SwipeSignalV2[]): string | undefined {
+  const book = verifiedSeriesWork(candidate.title, candidate.creators ?? []);
+  if (!book) return;
+  const liked = likes.find((swipe) => {
+    if (!swipe.title || !swipe.bookAuthor) return false;
+    const work = verifiedSeriesWork(swipe.title, [swipe.bookAuthor]);
+    return work?.series === book.series && work.title !== book.title;
+  });
+  if (!liked) return;
+  const detail = book.kind === "collection"
+    ? "This book collects stories set in the world of the " + book.series + " series."
+    : "This is book " + book.volume + " in the " + book.series + " series.";
+  return "You liked “" + liked.title!.trim() + ".” " + detail;
+}
+
 export function recommendationReason(candidate: BookDetails, swipes: readonly SwipeSignalV2[]): string {
   const fallback = candidate.source === "localLibrary"
     ? "The library’s catalog details don’t show a specific match to your Likes."
@@ -151,11 +169,15 @@ export function recommendationReason(candidate: BookDetails, swipes: readonly Sw
   if (!likes.length) return fallback;
 
   const description = actualDescription(candidate);
-  if (!description || REFERENCE_DESCRIPTION.test(description) || REFERENCE_TITLE.test(candidate.title)) return fallback;
+  if (REFERENCE_DESCRIPTION.test(description) || REFERENCE_TITLE.test(candidate.title)) return fallback;
+  const verifiedSeries = verifiedSeriesReason(candidate, likes);
+  if (verifiedSeries) return verifiedSeries;
+  if (!description) return fallback;
 
   const likedFeatures = likes.map((swipe) => ({
     title: swipe.title!.trim(),
     genre: normalized((swipe.genres ?? []).join(" ")),
+    story: normalized((swipe.storyEvidence ?? []).join(" ")),
     text: normalized([...(swipe.tags ?? []), ...(swipe.themes ?? []),
       ...(swipe.tones ?? []), ...(swipe.characterDynamics ?? [])].join(" ")),
   }));
@@ -171,7 +193,8 @@ export function recommendationReason(candidate: BookDetails, swipes: readonly Sw
 
   for (const feature of FEATURES) {
     const like = likedFeatures.find(({ genre }) => feature.like.test(genre))
-      ?? likedFeatures.find(({ text }) => feature.like.test(text));
+      ?? likedFeatures.find(({ text, story }) => feature.like.test(text)
+        || (feature.useStoryEvidence && feature.like.test(story)));
     if (!like) continue;
     for (const sentence of sentences) {
       if (isPromotional(sentence)) continue;

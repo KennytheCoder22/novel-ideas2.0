@@ -36,6 +36,8 @@ export interface SwipeSignalV2 {
   action: "like" | "dislike" | "skip";
   // Set only for book cards, with an empty string when the author is unknown.
   bookAuthor?: string;
+  // Curated content traits used to verify explanations, not to rank books.
+  storyEvidence?: string[];
   source?: string;
   format?: CandidateFormatV2;
   tags?: string[];

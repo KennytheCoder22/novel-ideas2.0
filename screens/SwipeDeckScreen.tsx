@@ -305,6 +305,7 @@ function swipeHistoryToV2Signals(entries: SwipeHistoryEntry[]): SwipeSignalV2[] 
       bookAuthor: card.title && cardCategoryFromTags(card) === "books"
         ? String(card.author || "").trim()
         : undefined,
+      storyEvidence: Array.isArray(card.semantic?.contentTraits) ? card.semantic.contentTraits : undefined,
       format: formatFromTagsForV2(tags),
       tags: bareTags,
       genres,
