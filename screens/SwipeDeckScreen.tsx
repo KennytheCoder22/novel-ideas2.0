@@ -67,6 +67,7 @@ import type { RecommenderInput } from "./recommenders/types";
 import { estimateReaderSophisticationFromTaste } from "./recommenders/taste/sophisticationModel";
 import { cardIdentityKey, selectAdaptiveCard } from "./swipe/adaptiveCardQueue";
 import { selectRecognizableTeenCard } from "./swipe/teenRecognitionQueue";
+import { selectK2DiscoveryCard } from "./swipe/k2DiscoveryQueue";
 import { shouldOfferEarlyRecommendations } from "./swipe/earlyRecommendations";
 import {
   FINE_HOVER_POINTER_QUERY,
@@ -1416,6 +1417,11 @@ function selectTwentyQCard(args: {
   if (deckKey === "ms_hs") {
     const recognizableCard = selectRecognizableTeenCard(cards, args.swipeHistory);
     if (recognizableCard) return recognizableCard;
+  }
+
+  if (deckKey === "k2") {
+    const discoveryCard = selectK2DiscoveryCard(cards, args.swipeHistory);
+    if (discoveryCard) return discoveryCard;
   }
 
   const fallback = selectAdaptiveCard({ deckKey, cards, tagCounts, recentCardKeys, recentCards });

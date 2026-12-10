@@ -1079,6 +1079,42 @@ export const k2: SwipeDeck = {
       },
     },
 
+
+    // Space and invention across stories and familiar screen formats.
+    {
+      title: "Rocket Says Look Up!", author: "Nathan Bryon", genre: "Science / Space",
+      tags: ["media:book", "layout:neutral", "format:Picture Book", "audience:children", "age:k2",
+        "genre:science", "theme:space", "theme:astronomy", "vibe:curious"],
+    },
+    {
+      title: "The Magic School Bus Lost in the Solar System", author: "Joanna Cole", genre: "Science / Space",
+      wikiTitle: "The Magic School Bus Lost in the Solar System",
+      tags: ["media:book", "layout:neutral", "format:Picture Book", "audience:children", "age:k2",
+        "genre:science", "theme:space", "theme:astronomy", "vibe:adventurous"],
+    },
+    {
+      isDefault: true, title: "Ready Jet Go!", author: "PBS Kids", genre: "Science / Space",
+      wikiTitle: "Ready Jet Go!",
+      tags: ["media:tv", "audience:children", "age:k2",
+        "genre:science", "theme:space", "theme:astronomy", "vibe:curious"],
+    },
+    {
+      title: "Rosie Revere, Engineer", author: "Andrea Beaty", genre: "Science / Invention",
+      tags: ["media:book", "layout:neutral", "format:Picture Book", "audience:children", "age:k2",
+        "genre:science", "theme:invention", "theme:engineering", "theme:problem solving", "vibe:persistent"],
+    },
+    {
+      title: "If I Built a Car", author: "Chris Van Dusen", genre: "Imagination / Invention",
+      tags: ["media:book", "layout:neutral", "format:Picture Book", "audience:children", "age:k2",
+        "genre:imagination", "theme:invention", "theme:building", "vibe:playful"],
+    },
+    {
+      isDefault: true, title: "Blaze and the Monster Machines", author: "Nickelodeon", genre: "Science / Engineering",
+      wikiTitle: "Blaze and the Monster Machines",
+      tags: ["media:tv", "audience:children", "age:k2",
+        "genre:science", "theme:invention", "theme:engineering", "theme:problem solving", "vibe:energetic"],
+    },
+
     // Imported from screens/swipe/defaultCards.ts (K–2)
     { isDefault: true, title: "Don’t Let the Pigeon Drive the Bus!", author: "Mo Willems", genre: "Humor", wikiTitle: "Don't Let the Pigeon Drive the Bus!", tags: ["audience:children", "age:k2", "format:picture_book", "genre:humor", "vibe:silly"] },
     { isDefault: true, title: "There’s a Monster at the End of This Book", author: "Jon Stone", genre: "Humor / Classic", wikiTitle: "The Monster at the End of This Book", tags: ["audience:children", "age:k2", "format:picture_book", "genre:humor", "vibe:meta"] },
@@ -1087,7 +1123,7 @@ export const k2: SwipeDeck = {
     { isDefault: true, title: "Froggy Gets Dressed", author: "Jonathan London", genre: "Humor / Everyday", wikiTitle: "Froggy Gets Dressed", tags: ["audience:children", "age:k2", "format:picture_book", "genre:humor", "vibe:silly"] },
     { isDefault: true, title: "How Do Dinosaurs Say Goodnight?", author: "Jane Yolen", genre: "Dinosaurs / Bedtime", wikiTitle: "How Do Dinosaurs Say Goodnight?", tags: ["audience:children", "age:k2", "format:picture_book", "topic:dinosaurs", "genre:bedtime", "vibe:warm"] },
     { isDefault: true, title: "First Big Book of Animals", author: "Catherine D. Hughes", genre: "Animals / Nonfiction", wikiTitle: "National Geographic Little Kids First Big Book of Animals", tags: ["audience:children", "age:k2", "format:nonfiction", "genre:animals"] },
-    { isDefault: true, title: "Goodnight, Goodnight, Construction Site", author: "Sherri Duskey Rinker", genre: "Vehicles / Bedtime", wikiTitle: "Goodnight, Goodnight, Construction Site", tags: ["audience:children", "age:k2", "format:picture_book", "topic:vehicles", "genre:bedtime", "vibe:calm"] },
+    { isDefault: true, title: "Goodnight, Goodnight, Construction Site", author: "Sherri Duskey Rinker", genre: "Vehicles / Bedtime", wikiTitle: "Goodnight, Goodnight, Construction Site", tags: ["audience:children", "age:k2", "theme:building", "format:picture_book", "topic:vehicles", "genre:bedtime", "vibe:calm"] },
     { isDefault: true, title: "The Color Monster", author: "Anna Llenas", genre: "SEL / Feelings", wikiTitle: "The Colour Monster", tags: ["audience:children", "age:k2", "format:picture_book", "topic:feelings", "vibe:gentle"] },
     { isDefault: true, title: "The Invisible String", author: "Patrice Karst", genre: "SEL / Family", wikiTitle: "The Invisible String", tags: ["audience:children", "age:k2", "format:picture_book", "topic:family", "topic:feelings", "vibe:cozy"] },
     { isDefault: true, title: "Not a Box", author: "Antoinette Portis", genre: "Imagination", wikiTitle: "Not a Box", tags: ["audience:children", "age:k2", "format:picture_book"] },
@@ -1125,10 +1161,10 @@ export const k2: SwipeDeck = {
     { isDefault: true, title: "Cars", author: "Pixar", genre: "Illustrated / Adventure", wikiTitle: "Cars (film)", tags: ["audience:children", "age:k2", "media:movie", "genre:animation", "genre:adventure"] },
     { isDefault: true, title: "Inside Out", author: "Pixar", genre: "Illustrated / Feelings", wikiTitle: "Inside Out (2015 film)", tags: ["audience:children", "age:k2", "media:movie", "genre:animation", "genre:feelings"] },
     { isDefault: true, title: "The Incredibles", author: "Pixar", genre: "Illustrated / Superhero", wikiTitle: "The Incredibles", tags: ["audience:children", "age:k2", "media:movie", "genre:animation", "genre:superheroes"] },
-    { isDefault: true, title: "WALL·E", author: "Pixar", genre: "Illustrated / Sci‑Fi", wikiTitle: "WALL-E", tags: ["audience:children", "age:k2", "media:movie", "genre:animation", "genre:science_fiction"] },
+    { isDefault: true, title: "WALL·E", author: "Pixar", genre: "Illustrated / Sci‑Fi", wikiTitle: "WALL-E", tags: ["audience:children", "age:k2", "media:movie", "genre:animation", "genre:science_fiction", "theme:space", "theme:robots"] },
     { isDefault: true, title: "The Peanuts Movie", author: "Blue Sky", genre: "Illustrated / Friendship", wikiTitle: "The Peanuts Movie", tags: ["audience:children", "age:k2", "media:movie", "genre:animation", "theme:friendship"] },
     { isDefault: true, title: "Curious George (2006)", author: "Universal", genre: "Illustrated / Adventure", wikiTitle: "Curious George (film)", tags: ["audience:children", "age:k2", "media:movie", "genre:animation", "genre:adventure"] },
-    { isDefault: true, title: "Minecraft", author: "Mojang", genre: "Creative / Sandbox", wikiTitle: "Minecraft", tags: ["media:game", "audience:children", "age:k2"] },
+    { isDefault: true, title: "Minecraft", author: "Mojang", genre: "Creative / Sandbox", wikiTitle: "Minecraft", tags: ["media:game", "audience:children", "age:k2", "theme:building"] },
     { isDefault: true, title: "Animal Crossing: New Horizons", author: "Nintendo", genre: "Cozy / Life Sim", wikiTitle: "Animal Crossing: New Horizons", tags: ["media:game", "audience:children", "age:k2", "vibe:cozy"] },
     { isDefault: true, title: "Mario Kart 8 Deluxe", author: "Nintendo", genre: "Racing / Party", wikiTitle: "Mario Kart 8 Deluxe", tags: ["media:game", "audience:children", "age:k2"] },
     { isDefault: true, title: "Super Mario Odyssey", author: "Nintendo", genre: "Platformer / Adventure", wikiTitle: "Super Mario Odyssey", tags: ["media:game", "audience:children", "age:k2", "genre:adventure"] },
