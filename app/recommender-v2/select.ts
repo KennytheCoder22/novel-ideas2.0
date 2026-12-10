@@ -3741,6 +3741,7 @@ function kidsTasteScore(candidate: ScoredCandidate): number {
     + Number(breakdown.positiveTasteMatch || 0)
     + Number(breakdown.toneMatch || 0)
     + Number(breakdown.themeMatch || 0)
+    + Number(breakdown.kidsFocusedTopicMatch || 0)
   ) * 1000) / 1000;
 }
 
@@ -3845,6 +3846,7 @@ function kidsFinalSelectionScore(candidate: ScoredCandidate, profile: TasteProfi
     + (kidsHasStoryAgeShape(candidate) ? 1 : 0)
     + (kidsQueryAnchoredStoryCandidate(candidate) ? 0.75 : 0)
     + Math.max(0, kidsTasteScore(candidate))
+    + 2 * Number(breakdown.kidsFocusedTopicMatch || 0)
     + Math.max(0, Number(breakdown.sourceQualityRelevance || 0)) * 0.5
     + candidate.score * 0.05
     - kidsWeakOrderingPenalty(candidate);
@@ -9542,6 +9544,10 @@ export function selectRecommendations(candidates: ScoredCandidate[], profile: Ta
   applyMiddleGradesCleanFinalTopUp(rankedCandidates, selected, rejectedReasons, profile, limit);
   applyKidsCleanFinalTopUp(rankedCandidates, selected, rejectedReasons, profile, limit);
   applyKidsProfileCoverageDiversification(rankedCandidates, selected, rejectedReasons, profile, limit);
+  if (profile.ageBand === "kids" && selected.some(candidate => candidate.scoreBreakdown.kidsFocusedTopicMatch)) {
+    // Recovery and diversity may insert a book after the initial ranking.
+    selected.sort((a, b) => (b.scoreBreakdown.kidsFocusedTopicMatch || 0) - (a.scoreBreakdown.kidsFocusedTopicMatch || 0));
+  }
 
   // Underfill and diversity passes can add fallback titles back to the slate.
   selected = prioritizeMiddleGradesReadingLevel(selected, profile);
