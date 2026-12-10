@@ -2312,5 +2312,29 @@ export const deck36 = {
     { id: "36_game_geometry_dash", title: "Geometry Dash", imageUri: "https://play-lh.googleusercontent.com/tF6siCn3bM7JmXqB_iLqZm17DCI-C2h5X8I_n1-bqmkMJrN1sm2ZDrj8IAqSFtQcF85QX1Puvhsi_vcnSmmzAOk=s0-br30", author: "RobTop Games", genre: "Platformer / Rhythm", wikiTitle: "Geometry Dash", tags: ["audience:children", "age:36", "media:game", "platformer", "music", "challenge", "energetic", "fast-paced"], output: { genre: ["platformer", "music", "challenge"], vibes: ["energetic", "fast-paced"] } },
     { id: "36_youtube_aphmau", title: "Aphmau", imageUri: "https://yt3.googleusercontent.com/ytc/AIdro_kGFsd6S-kWwQvx_DobbU5MCwPc6Rvec6-fDVnjqiEW8mI=s900-c-k-c0x00ffffff-no-rj", author: "Jess Bravura", genre: "Gaming / Roleplay", wikiTitle: "Aphmau", tags: ["audience:children", "age:36", "media:youtube", "fantasy", "comedy", "friendship", "roleplay", "playful", "upbeat"], output: { genre: ["fantasy", "comedy", "friendship", "roleplay"], vibes: ["playful", "upbeat"] } },
     { id: "36_youtube_zach_king", title: "Zach King", imageUri: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Zach_King_Photo.jpg/330px-Zach_King_Photo.jpg", author: "Zach King", genre: "Comedy / Visual Illusions", wikiTitle: "Zach King", tags: ["audience:children", "age:36", "media:youtube", "comedy", "magic", "creativity", "playful", "clever"], output: { genre: ["comedy", "magic", "creativity"], vibes: ["playful", "clever"] } },
+    {
+      id: "36_movie_space_jam_new_legacy", title: "Space Jam: A New Legacy",
+      author: "Warner Bros. Pictures", genre: "Basketball / Comedy", wikiTitle: "Space Jam: A New Legacy",
+      tags: ["audience:children", "age:36", "media:movie", "genre:sports", "theme:basketball", "theme:teamwork", "vibe:playful"],
+      output: { genre: ["sports", "basketball", "comedy", "teamwork"], vibes: ["playful"] },
+    },
+    {
+      id: "36_game_nba_2k_playgrounds_2", title: "NBA 2K Playgrounds 2",
+      author: "2K", genre: "Basketball / Arcade Sports", wikiTitle: "NBA 2K Playgrounds 2",
+      tags: ["audience:children", "age:36", "media:game", "genre:sports", "theme:basketball", "theme:competition", "vibe:fast-paced"],
+      output: { genre: ["sports", "basketball", "competition"], vibes: ["fast-paced"] },
+    },
+    {
+      id: "36_book_the_crossover_graphic_novel", title: "The Crossover: Graphic Novel",
+      author: "Kwame Alexander", genre: "Basketball / Graphic Novel", wikiTitle: "The Crossover (novel)",
+      tags: ["audience:children", "age:36", "media:book", "format:graphic novel", "genre:sports", "theme:basketball", "theme:family"],
+      output: { genre: ["sports", "basketball", "graphic novel", "family"], vibes: ["energetic"] },
+    },
+    {
+      id: "36_book_hoops_graphic_novel", title: "Hoops: A Graphic Novel",
+      author: "Matt Tavares", genre: "Basketball / Graphic Novel",
+      tags: ["audience:children", "age:36", "media:book", "format:graphic novel", "genre:sports", "theme:basketball", "theme:school", "theme:teamwork"],
+      output: { genre: ["sports", "basketball", "graphic novel", "school", "teamwork"], vibes: ["uplifting"] },
+    },
   ],
 } as const;
