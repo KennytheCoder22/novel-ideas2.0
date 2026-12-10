@@ -652,7 +652,27 @@ function sourceQualityRelevanceScore(candidate: NormalizedCandidate, profile: Ta
   return score;
 }
 
+function adultRepeatedRomanceDislikePenalty(profile: TasteProfile): number {
+  if (profile.ageBand !== "adult") return 0;
+  const dislikes = profile.diagnostics.adultTasteFamilyNegativeCount as { romance?: number } | undefined;
+  const likes = profile.diagnostics.adultTasteFamilyPositiveCount as { romance?: number } | undefined;
+  const count = dislikes?.romance ?? 0;
+  if (count < 2 || (likes?.romance ?? 0) > 0) return 0;
+  // The taste profile counts distinct titles, so repeated tags cannot stack this penalty.
+  return -Math.min(8, 3 + count);
+}
+
+function hasRomanceFirstMetadata(candidate: NormalizedCandidate): boolean {
+  const genreLabel = /\bromance\b/i;
+  const titleLabel = /(?:\([^()]*\bromance\)|(?:^|:\s*)an?\s+[\w -]*\bromance)\s*$/i;
+  const description = candidate.displayDescription || candidate.description || "";
+  return candidate.genres.some((genre) => genreLabel.test(genre))
+    || titleLabel.test(candidate.title) || titleLabel.test(candidate.subtitle || "")
+    || /^\s*genre:\s*[^.!?\n]{0,100}\bromance\b/i.test(description);
+}
+
 export function scoreCandidates(candidates: NormalizedCandidate[], profile: TasteProfile): ScoredCandidate[] {
+  const repeatedRomancePenalty = adultRepeatedRomanceDislikePenalty(profile);
   return candidates.map((candidate) => {
     const fullText = candidateText(candidate);
     const metadataText = candidateMetadataText(candidate);
@@ -740,6 +760,9 @@ export function scoreCandidates(candidates: NormalizedCandidate[], profile: Tast
     addSignalBucket(formatMatches, kidsOpenLibrary ? 0.25 : 0.8, matchedSignals, scoreBreakdown, "positiveTasteMatch");
     if (kidsNarrativeEvidence.score > 0) scoreBreakdown.narrativeSemanticEvidence = kidsNarrativeEvidence.score;
     addAvoidSignalBucket(avoidMatches, matchedSignals, scoreBreakdown, preteen, intenseHorror);
+    if (repeatedRomancePenalty && hasRomanceFirstMetadata(candidate)) {
+      scoreBreakdown.adultRepeatedRomanceDislikePenalty = repeatedRomancePenalty;
+    }
 
     const suitabilityScore = ageSuitabilityScore(candidate, profile);
     scoreBreakdown.ageTeenSuitability = suitabilityScore;
