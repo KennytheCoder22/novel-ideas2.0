@@ -1,3 +1,4 @@
+import { kidsBookMatchesFocusedTopic, likedKidsFocusedTopics } from "./kidsFocusedTopics";
 import type { NormalizedCandidate, ScoredCandidate, TasteProfile, WeightedSignalV2 } from "./types";
 
 function candidateText(candidate: NormalizedCandidate): string {
@@ -673,6 +674,7 @@ function hasRomanceFirstMetadata(candidate: NormalizedCandidate): boolean {
 
 export function scoreCandidates(candidates: NormalizedCandidate[], profile: TasteProfile): ScoredCandidate[] {
   const repeatedRomancePenalty = adultRepeatedRomanceDislikePenalty(profile);
+  const kidsFocusedTopics = likedKidsFocusedTopics(profile);
   return candidates.map((candidate) => {
     const fullText = candidateText(candidate);
     const metadataText = candidateMetadataText(candidate);
@@ -764,6 +766,19 @@ export function scoreCandidates(candidates: NormalizedCandidate[], profile: Tast
       scoreBreakdown.adultRepeatedRomanceDislikePenalty = repeatedRomancePenalty;
     }
 
+    const kidsFocusedTopicConflicts = kidsFocusedTopics.length > 0 && avoidMatches.some(signal => {
+      const value = normalized(signal.value);
+      return !isKidsGenericTasteSignal(signal) && !BROAD_AVOID_SIGNAL.test(value)
+        && (" " + normalized(metadataText) + " ").includes(" " + value + " ");
+    });
+    if (kidsFocusedTopics.length && !kidsFocusedTopicConflicts
+      && (!candidate.maturityBand || candidate.maturityBand === "kids")) {
+      const parts = rawTextParts(candidate);
+      const topicText = [parts.description, parts.firstSentence, parts.subjects,
+        candidate.displayDescription, ...candidate.genres, ...candidate.themes].join(" ");
+      const matches = kidsFocusedTopics.filter(topic => kidsBookMatchesFocusedTopic(topic, topicText));
+      if (matches.length) scoreBreakdown.kidsFocusedTopicMatch = 3 * matches.length;
+    }
     const suitabilityScore = ageSuitabilityScore(candidate, profile);
     scoreBreakdown.ageTeenSuitability = suitabilityScore;
     scoreBreakdown.ageBandSuitability = suitabilityScore;

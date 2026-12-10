@@ -1,3 +1,4 @@
+import { likedKidsFocusedTopics } from "./kidsFocusedTopics";
 import type { SearchIntentV2, SearchPlan, SourceIdV2, SourcePlan, TasteProfile } from "./types";
 
 const DEFAULT_SOURCE_TIMEOUT_MS = 2_500;
@@ -335,6 +336,28 @@ function buildKidsGoogleBooksIntents(profile: TasteProfile, genres: string[], to
     );
   }
 
+  const focusedTopics = likedKidsFocusedTopics(profile);
+  if (focusedTopics.length) {
+    const focused: KidsGoogleBooksQueryCandidate[] = focusedTopics.map(topic => ({
+      id: "kids-focused-" + topic,
+      query: kidsGoogleBooksFormatQuery(topic, "picture_book"),
+      family: topic,
+      format: "picture_book",
+      theme: topic,
+      rung: "primary",
+      priority: 1,
+      facets: [topic],
+      rationale: ["kids_googlebooks_like_backed_focused_topic"],
+    }));
+    const rungs = ["primary", "adjacent", "third"] as const;
+    const planned = [...focused, ...candidates].slice(0, rungs.length);
+    candidates.splice(0, candidates.length, ...planned.map((candidate, index) => ({
+      ...candidate,
+      rung: rungs[index],
+      priority: 1 - index * 0.15,
+    })));
+  }
+
   const plannedQueries: string[] = [];
   const familyByQuery: Record<string, string> = {};
   const formatByQuery: Record<string, string> = {};
@@ -377,7 +400,7 @@ function buildKidsGoogleBooksIntents(profile: TasteProfile, genres: string[], to
   }
 
   const omittedThirdQueryReason = selectedCascade;
-  const genericPlanningReason = theme === "general"
+  const genericPlanningReason = !focusedTopics.length && theme === "general"
     ? "no_like_backed_family_signals_survived_suppression"
     : "";
   const familySuppressedReason = avoidFamilies.length
@@ -401,14 +424,15 @@ function buildKidsGoogleBooksIntents(profile: TasteProfile, genres: string[], to
     intents,
     diagnostics: {
       kidsGoogleBooksPlannedQueries: plannedQueries,
+      kidsGoogleBooksFocusedTopics: focusedTopics,
       kidsGoogleBooksThemeCandidates: themeCandidates,
-      kidsGoogleBooksSelectedPrimaryTheme: theme,
-      kidsGoogleBooksSelectedSecondaryTheme: secondaryTheme || "",
+      kidsGoogleBooksSelectedPrimaryTheme: focusedTopics[0] ?? theme,
+      kidsGoogleBooksSelectedSecondaryTheme: focusedTopics[1] ?? (focusedTopics.length ? theme : secondaryTheme || ""),
       kidsGoogleBooksProfilePositiveFamilies: positiveFamilies,
       kidsGoogleBooksProfileAvoidFamilies: avoidFamilies,
-      kidsGoogleBooksSelectedCascade: selectedCascade,
-      kidsGoogleBooksSelectedPrimaryFamily: theme,
-      kidsGoogleBooksSelectedSecondaryFamily: secondaryTheme || "",
+      kidsGoogleBooksSelectedCascade: focusedTopics.length ? "like_backed_focused_topics" : selectedCascade,
+      kidsGoogleBooksSelectedPrimaryFamily: focusedTopics[0] ?? theme,
+      kidsGoogleBooksSelectedSecondaryFamily: focusedTopics[1] ?? (focusedTopics.length ? theme : secondaryTheme || ""),
       kidsGoogleBooksGenericPlanningReason: genericPlanningReason,
       kidsGoogleBooksFamilySuppressedReason: familySuppressedReason,
       kidsGoogleBooksSuppressedFamilyDetailsByFamily: suppressedFamilyDetails,

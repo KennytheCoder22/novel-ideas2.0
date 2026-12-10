@@ -1,0 +1,82 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const ts = require("typescript");
+require.extensions[".ts"] = (module, filename) => {
+  const { outputText } = ts.transpileModule(readFileSync(filename, "utf8"), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+  });
+  module._compile(outputText, filename);
+};
+
+const { buildTasteProfile } = require("../app/recommender-v2/tasteProfile.ts");
+const { buildSearchPlan } = require("../app/recommender-v2/searchPlan.ts");
+const { scoreCandidates } = require("../app/recommender-v2/score.ts");
+const { selectRecommendations } = require("../app/recommender-v2/select.ts");
+const { applyKidsGoogleBooksPreScoringGate } = require("../app/recommender-v2/engine.ts");
+
+const ordinaryLike = { action: "like", title: "Puffin Rock", themes: ["animals", "friendship"], format: "book" };
+const spaceLike = { action: "like", title: "WALL·E", themes: ["space", "robots"], format: "book" };
+const buildingLike = { action: "like", title: "Goodnight, Goodnight, Construction Site", themes: ["building"], format: "book" };
+const spaceSkip = { ...spaceLike, action: "skip" };
+const spaceDislike = { ...spaceLike, title: "Ready Jet Go!", action: "dislike" };
+const profile = (signals, ageBand = "kids") => buildTasteProfile({ ageBand, signals });
+const googleQueries = taste => buildSearchPlan(taste, { googleBooks: true })
+  .sourcePlans.find(plan => plan.source === "googleBooks").intents.map(intent => intent.query);
+const base = profile([ordinaryLike]);
+const mixed = profile([ordinaryLike, spaceLike, buildingLike]);
+const spaceOnly = profile([ordinaryLike, spaceLike]);
+
+assert.deepEqual(googleQueries(mixed), ["kids space picture book", "kids invention picture book", googleQueries(base)[0]]);
+assert.deepEqual(googleQueries(spaceOnly), ["kids space picture book", ...googleQueries(base).slice(0, 2)]);
+assert.deepEqual(googleQueries(profile([ordinaryLike, spaceSkip])), googleQueries(base));
+assert.deepEqual(googleQueries(profile([ordinaryLike, spaceLike, spaceDislike])), googleQueries(base));
+assert.ok(!googleQueries(profile([ordinaryLike, spaceLike, buildingLike], "preteens")).some(query => query.startsWith("kids ")));
+
+function book(title, description, extra = {}) {
+  return {
+    id: title, source: "googleBooks", sourceId: title, title, description,
+    creators: [title + " Author"], formats: ["book"], maturityBand: "kids",
+    genres: ["Juvenile Fiction", "Picture Books"], themes: [], tones: [], characterDynamics: [],
+    raw: { contentMaturity: "not_mature" },
+    diagnostics: { googleBooksAudienceBand: "kids", googleBooksPublicationShape: "novel" },
+    ...extra,
+  };
+}
+
+const ordinary = book("Otters at the River", "Two animal friends keep each other company in this warm picture book about friendship.");
+const astronaut = book("Star Trip", "A picture book follows a young astronaut exploring the solar system with friends.");
+const inventor = book("Spare Parts", "This picture book follows a young inventor who builds a machine to help a friend.");
+const titleOnly = book("Space Invention", "A picture book about a child finding quiet personal space.", {
+  diagnostics: { queryText: "kids space and invention picture book", googleBooksAudienceBand: "kids" },
+});
+const manual = book("Spacecraft Technical Manual", "A reference handbook of spacecraft engineering and rocket propulsion.", {
+  maturityBand: "adult", genres: ["Technology", "Reference"],
+});
+const youngerMature = book("Space for Older Readers", "A young adult novel about a mission to a space station.", {
+  maturityBand: "teens", genres: ["Young Adult Fiction"],
+});
+
+const rows = [ordinary, astronaut, inventor, titleOnly, manual, youngerMature];
+const scored = scoreCandidates(rows, mixed);
+const bonus = title => scored.find(candidate => candidate.title === title).scoreBreakdown.kidsFocusedTopicMatch || 0;
+assert.ok(bonus(astronaut.title) > 0);
+assert.ok(bonus(inventor.title) > 0);
+assert.equal(bonus(titleOnly.title), 0, "Search terms and titles cannot substitute for book evidence");
+assert.equal(bonus(manual.title), 0);
+assert.equal(bonus(youngerMature.title), 0);
+assert.ok(scoreCandidates(rows, base).every(row => !row.scoreBreakdown.kidsFocusedTopicMatch));
+const withAvoidance = profile([ordinaryLike, spaceLike, { action: "dislike", title: "A scary film", themes: ["monsters"] }]);
+const frightening = book("Monster Astronauts", "In this picture book, a small child encounters monsters on a space station.");
+assert.equal(scoreCandidates([frightening], withAvoidance)[0].scoreBreakdown.kidsFocusedTopicMatch, undefined);
+
+const gated = applyKidsGoogleBooksPreScoringGate(rows, mixed);
+assert.ok(gated.candidates.every(candidate => candidate.title !== manual.title && candidate.title !== youngerMature.title));
+const selected = selectRecommendations(scoreCandidates(gated.candidates, mixed), mixed, 5).selected;
+assert.deepEqual(new Set(selected.slice(0, 2).map(row => row.title)), new Set([astronaut.title, inventor.title]));
+assert.ok(selected.some(row => row.title === ordinary.title), "Keep an eligible fallback alongside the focused titles");
+assert.ok(selectRecommendations(scoreCandidates([ordinary], mixed), mixed, 5).selected.some(row => row.title === ordinary.title));
+
+console.log("PASS: K–2 focused retrieval and ranking use real Likes, documented book themes, and existing age gates.");
