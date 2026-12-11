@@ -1,3 +1,4 @@
+import { likedKidsFocusedTopics } from "./kidsFocusedTopics";
 import type { NormalizedCandidate, ScoredCandidate, TasteProfile } from "./types";
 import { semanticSignalMatchedFieldsByField, signalPresentInText } from "./score";
 import { annotatePreteenGoogleBooksPublicationIdentity, preteenGoogleBooksPublicationIdentityAudit } from "./preteenGoogleBooksPublicationIdentity";
@@ -4230,7 +4231,8 @@ function kidsCleanFinalCandidateWithEvidence(candidate: ScoredCandidate): {
   const queryAnchoredForDiagnosticsOnly = kidsQueryAnchoredStoryCandidate(candidate);
   const storyAgeShape = kidsHasStoryAgeShape(candidate);
   if (!storyAgeShape) return { passed: false, reason: "k2_missing_story_picture_reader_relevance", evidence: ["no_story_age_shape"], failedCheck: "story_age_shape" };
-  const documentBackedTaste = kidsDistinctiveSignalsSupportedByDocument(candidate).length > 0;
+  const documentBackedTaste = kidsDistinctiveSignalsSupportedByDocument(candidate).length > 0
+    || Number(candidate.scoreBreakdown.kidsFocusedTopicMatch || 0) > 0;
   if (kidsOlderClassicLeakage(candidate) && !kidsHasStrongStoryReaderEvidence(candidate)) return { passed: false, reason: "k2_missing_story_picture_reader_relevance", evidence: ["older_classic_leakage", "no_strong_story_reader_evidence"], failedCheck: "older_classic_leakage" };
   if (kidsWeakFallbackTitleShape(candidate) && !kidsHasStrongStoryReaderEvidence(candidate) && !documentBackedTaste) return { passed: false, reason: "k2_missing_story_picture_reader_relevance", evidence: ["weak_fallback_title_shape", "no_strong_story_reader_evidence", "no_document_backed_taste"], failedCheck: "weak_fallback_title_shape" };
   const passed = documentBackedTaste
@@ -4352,6 +4354,35 @@ function applyKidsProfileCoverageDiversification(rankedCandidates: ScoredCandida
     rejectedReasons.k2_profile_coverage_added_signals = Number(rejectedReasons.k2_profile_coverage_added_signals || 0) + replacement.coveredMissing.length;
     replacements += 1;
   }
+}
+
+function prioritizeKidsFocusedTopicCoverage(
+  ranked: ScoredCandidate[],
+  selected: ScoredCandidate[],
+  profile: TasteProfile,
+  limit: number,
+): ScoredCandidate[] {
+  const topics = likedKidsFocusedTopics(profile);
+  if (!topics.length) return selected;
+
+  const focused = ranked.filter(candidate => candidate.scoreBreakdown.kidsFocusedTopicMatch
+    && isKidsCleanFinalCandidate(candidate) && !rejectReason(candidate, profile));
+  const coversTopic = (candidate: ScoredCandidate, topic: string) => {
+    const matches = candidate.diagnostics?.kidsFocusedTopicMatches;
+    return Array.isArray(matches) && matches.includes(topic);
+  };
+  const picks: ScoredCandidate[] = [];
+  for (const topic of topics) {
+    if (picks.some(candidate => coversTopic(candidate, topic))) continue;
+    const best = focused.find(candidate => coversTopic(candidate, topic)
+      && !picks.some(pick => normalized(pick.title) === normalized(candidate.title)));
+    if (best) picks.push(best);
+  }
+  if (!picks.length) return selected;
+
+  const pickedTitles = new Set(picks.map(candidate => normalized(candidate.title)));
+  const remainder = selected.filter(candidate => !pickedTitles.has(normalized(candidate.title)));
+  return [...picks, ...remainder].slice(0, limit);
 }
 
 function kidsQualityAuditRow(candidate: ScoredCandidate, selectedTitles: Set<string>, label = "candidate"): Record<string, unknown> {
@@ -9587,10 +9618,7 @@ export function selectRecommendations(candidates: ScoredCandidate[], profile: Ta
   applyMiddleGradesCleanFinalTopUp(rankedCandidates, selected, rejectedReasons, profile, limit);
   applyKidsCleanFinalTopUp(rankedCandidates, selected, rejectedReasons, profile, limit);
   applyKidsProfileCoverageDiversification(rankedCandidates, selected, rejectedReasons, profile, limit);
-  if (profile.ageBand === "kids" && selected.some(candidate => candidate.scoreBreakdown.kidsFocusedTopicMatch)) {
-    // Recovery and diversity may insert a book after the initial ranking.
-    selected.sort((a, b) => (b.scoreBreakdown.kidsFocusedTopicMatch || 0) - (a.scoreBreakdown.kidsFocusedTopicMatch || 0));
-  }
+  selected = prioritizeKidsFocusedTopicCoverage(rankedCandidates, selected, profile, limit);
 
   // Underfill and diversity passes can add fallback titles back to the slate.
   selected = prioritizePreteenFantasyAgeFit(selected, profile);
