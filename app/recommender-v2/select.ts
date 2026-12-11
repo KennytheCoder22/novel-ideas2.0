@@ -2416,10 +2416,10 @@ function middleGradesFallbackPenalty(candidate: ScoredCandidate): number {
 }
 
 
-function isOutsideMiddleGradesReadingLevel(candidate: ScoredCandidate): boolean {
+function middleGradesCatalogSubjects(candidate: ScoredCandidate): string {
   const raw = (candidate.raw || {}) as Record<string, unknown>;
   const volumeInfo = raw.volumeInfo as { categories?: unknown } | undefined;
-  const subjects = normalized([
+  return normalized([
     ...asStringList(candidate.genres),
     ...asStringList(raw.subject),
     ...asStringList(raw.subjects),
@@ -2428,6 +2428,10 @@ function isOutsideMiddleGradesReadingLevel(candidate: ScoredCandidate): boolean 
     ...asStringList(raw.categories),
     ...asStringList(volumeInfo?.categories),
   ].join(" "));
+}
+
+function isOutsideMiddleGradesReadingLevel(candidate: ScoredCandidate): boolean {
+  const subjects = middleGradesCatalogSubjects(candidate);
   // Use catalog reading levels, not plot references to older students.
   if (/\breading level grades? (?:9|10|11|12)\b/.test(subjects)
     && !/\breading level grades? [3-8]\b/.test(subjects)) return true;
@@ -2447,6 +2451,45 @@ function prioritizeMiddleGradesReadingLevel(candidates: ScoredCandidate[], profi
     (isOutsideMiddleGradesReadingLevel(candidate) ? outsideReadingLevel : preferred).push(candidate);
   }
   return preferred.concat(outsideReadingLevel);
+}
+
+const PRETEEN_FANTASY_EVIDENCE = /\b(?:fantasy|magic|magical|mythology|dragons?|enchanted|shapeshifters?)\b/;
+const MIDDLE_GRADE_FANTASY_AUDIENCE = /\b(?:middle grades?|chapter books?|ages? (?:8|9|10) (?:to )?12)\b/;
+const ADULT_READER_METADATA = /\b(?:(?<!young )adult fiction|fiction for adults|for adult readers|adult readership|adult audience)\b/;
+const ADULT_LEAD_ROLE = /(?:^|[.!?]\s+)(?:[Pp]ower engineer|[Ee]lectrical engineer|[Ss]tructural engineer|[Tt]rauma surgeon|[Cc]orporate lawyer|[Rr]etired detective) \p{Lu}[\p{L}'’-]+ \p{Lu}[\p{L}'’-]+/u;
+
+function preteenFantasyAgeFit(candidate: ScoredCandidate): "middleGrade" | "adult" | undefined {
+  if (candidate.source !== "googleBooks" && candidate.source !== "openLibrary") return;
+  const description = candidate.description || candidate.displayDescription || "";
+  const subjects = middleGradesCatalogSubjects(candidate);
+  const synopsis = normalized(description);
+  const middleGrade = MIDDLE_GRADE_FANTASY_AUDIENCE.test(normalized([subjects, candidate.subtitle, synopsis].join(" ")))
+    || /\b(?:juvenile fiction|children s fiction)\b/.test(subjects);
+  const adultAudience = ADULT_READER_METADATA.test(subjects);
+  if (adultAudience) return middleGrade ? undefined : "adult";
+  if (!middleGrade) {
+    if (!/\b(?:young adult fiction|teen fiction|juvenile|children s books)\b/.test(subjects)
+      && ADULT_LEAD_ROLE.test(description)) return "adult";
+    return;
+  }
+  if (isOutsideMiddleGradesReadingLevel(candidate) || (candidate.scoreBreakdown.avoidSignalPenalty || 0) < 0) return;
+  if (PRETEEN_FANTASY_EVIDENCE.test(normalized([candidate.title, candidate.subtitle, subjects, synopsis].join(" ")))) return "middleGrade";
+}
+
+function prioritizePreteenFantasyAgeFit(candidates: ScoredCandidate[], profile: TasteProfile): ScoredCandidate[] {
+  if (profile.ageBand !== "preteens" || !profile.genreFamily.some((signal) =>
+    signal.weight > 0 && PRETEEN_FANTASY_EVIDENCE.test(normalized(signal.value)))) return candidates;
+
+  const ageFits = candidates.map(preteenFantasyAgeFit);
+  const preferred = candidates.filter((_, index) => ageFits[index] === "middleGrade");
+  const fallback = candidates.filter((_, index) => ageFits[index] === "adult");
+  if (!preferred.length || !fallback.length) return candidates;
+
+  // Preserve the positions of unrelated or ambiguous books and retain adult-led
+  // fallbacks when the slate needs them.
+  const ordered = preferred.concat(fallback);
+  let next = 0;
+  return candidates.map((candidate, index) => ageFits[index] ? ordered[next++] : candidate);
 }
 
 const TEEN_MYSTERY_INTEREST = /\b(?:myster(?:y|ies)|crime|detectives?|whodunits?)\b/;
@@ -9134,7 +9177,7 @@ export function selectRecommendations(candidates: ScoredCandidate[], profile: Ta
     ),
     profile,
   );
-  const rankedCandidates = prioritizeTeenMysteryPerspective(baseRanking, profile);
+  const rankedCandidates = prioritizeTeenMysteryPerspective(prioritizePreteenFantasyAgeFit(baseRanking, profile), profile);
   const localLibraryRankedCount = rankedCandidates.filter((candidate) => candidate.source === "localLibrary").length;
   rejectedReasons.local_library_candidates_after_ranking = localLibraryRankedCount;
   rejectedReasons.local_library_candidates_entering_selection = localLibraryRankedCount;
@@ -9550,6 +9593,7 @@ export function selectRecommendations(candidates: ScoredCandidate[], profile: Ta
   }
 
   // Underfill and diversity passes can add fallback titles back to the slate.
+  selected = prioritizePreteenFantasyAgeFit(selected, profile);
   selected = prioritizeMiddleGradesReadingLevel(selected, profile);
   selected = prioritizeTeenMysteryPerspective(selected, profile);
   addMiddleGradesSlateDiagnostics(selected, rejectedReasons, profile);
