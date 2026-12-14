@@ -771,13 +771,14 @@ export function scoreCandidates(candidates: NormalizedCandidate[], profile: Tast
       return !isKidsGenericTasteSignal(signal) && !BROAD_AVOID_SIGNAL.test(value)
         && (" " + normalized(metadataText) + " ").includes(" " + value + " ");
     });
+    const kidsFocusedTopicMatches: ReturnType<typeof likedKidsFocusedTopics> = [];
     if (kidsFocusedTopics.length && !kidsFocusedTopicConflicts
       && (!candidate.maturityBand || candidate.maturityBand === "kids")) {
       const parts = rawTextParts(candidate);
       const topicText = [parts.description, parts.firstSentence, parts.subjects,
         candidate.displayDescription, ...candidate.genres, ...candidate.themes].join(" ");
-      const matches = kidsFocusedTopics.filter(topic => kidsBookMatchesFocusedTopic(topic, topicText));
-      if (matches.length) scoreBreakdown.kidsFocusedTopicMatch = 3 * matches.length;
+      kidsFocusedTopicMatches.push(...kidsFocusedTopics.filter(topic => kidsBookMatchesFocusedTopic(topic, topicText)));
+      if (kidsFocusedTopicMatches.length) scoreBreakdown.kidsFocusedTopicMatch = 3 * kidsFocusedTopicMatches.length;
     }
     const suitabilityScore = ageSuitabilityScore(candidate, profile);
     scoreBreakdown.ageTeenSuitability = suitabilityScore;
@@ -807,6 +808,7 @@ export function scoreCandidates(candidates: NormalizedCandidate[], profile: Tast
         genericOnlyTasteMatch,
         documentBackedTasteSignals: metadataBackedMatchedLikedSignals,
         narrativeSemanticSignals: kidsNarrativeEvidence.signals,
+        ...(kidsFocusedTopicMatches.length ? { kidsFocusedTopicMatches } : {}),
         googleBooksNarrativeSignals: googleBooksNarrativeEvidence.signals,
         metadataBackedMatchedLikedSignals,
         metadataBackedMatchedDislikedSignals,

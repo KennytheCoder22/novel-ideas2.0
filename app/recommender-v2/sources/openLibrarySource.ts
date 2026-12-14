@@ -1,3 +1,4 @@
+import { likedKidsFocusedTopics } from "../kidsFocusedTopics";
 import type { SourceAdapterV2, SourceDiagnosticV2, SourceFetchDiagnosticV2, SourcePlan, SourceResult, TasteProfile } from "../types";
 import { DEFAULT_OPEN_LIBRARY_PROFILE, openLibraryArtifactReasonLabels, openLibraryProfileForAgeBand, type OpenLibraryAgeProfile } from "./openLibraryProfiles";
 
@@ -1051,6 +1052,13 @@ function buildKidsOpenLibraryQueryPlans(plan: SourcePlan, profile: TasteProfile,
     if (queries.length < 5) add(query);
   };
   const forceSemanticExpansion = Boolean((profile.diagnostics as Record<string, unknown>)?.forceKidsCleanCandidateShortfallExpansion);
+  for (const topic of likedKidsFocusedTopics(profile)) {
+    if (forceSemanticExpansion) {
+      add(topic === "space" ? "solar system early readers" : "engineering early readers");
+    } else {
+      add(topic === "space" ? "astronaut juvenile fiction" : "inventor juvenile fiction");
+    }
+  }
   if (forceSemanticExpansion) {
     if (/cozy|calm/.test(likedText) && /adventure|wonder|magic|explor/.test(likedText)) add("cozy adventure picture books");
     if (/cozy|life sim|calm/.test(likedText) && !(/folklore|folk tale|folktale|classic|winter|mitten/.test(likedText) && /animals?/.test(likedText))) add("cozy everyday picture books");

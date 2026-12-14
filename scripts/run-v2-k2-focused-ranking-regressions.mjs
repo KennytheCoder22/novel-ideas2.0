@@ -16,6 +16,10 @@ const { buildSearchPlan } = require("../app/recommender-v2/searchPlan.ts");
 const { scoreCandidates } = require("../app/recommender-v2/score.ts");
 const { selectRecommendations } = require("../app/recommender-v2/select.ts");
 const { applyKidsGoogleBooksPreScoringGate } = require("../app/recommender-v2/engine.ts");
+const { likedKidsFocusedTopics } = require("../app/recommender-v2/kidsFocusedTopics.ts");
+const { buildOpenLibraryQueryPlansForRegression } = require("../app/recommender-v2/sources/openLibrarySource.ts");
+const { openLibraryProfileForAgeBand } = require("../app/recommender-v2/sources/openLibraryProfiles.ts");
+const { k2 } = require("../data/swipeDecks/k2.ts");
 
 const ordinaryLike = { action: "like", title: "Puffin Rock", themes: ["animals", "friendship"], format: "book" };
 const spaceLike = { action: "like", title: "WALL·E", themes: ["space", "robots"], format: "book" };
@@ -78,5 +82,40 @@ const selected = selectRecommendations(scoreCandidates(gated.candidates, mixed),
 assert.deepEqual(new Set(selected.slice(0, 2).map(row => row.title)), new Set([astronaut.title, inventor.title]));
 assert.ok(selected.some(row => row.title === ordinary.title), "Keep an eligible fallback alongside the focused titles");
 assert.ok(selectRecommendations(scoreCandidates([ordinary], mixed), mixed, 5).selected.some(row => row.title === ordinary.title));
+
+const creativeGalaxy = k2.cards.find(card => card.title === "Creative Galaxy");
+assert.ok(creativeGalaxy);
+const makingLike = {
+  action: "like",
+  title: creativeGalaxy.title,
+  themes: creativeGalaxy.tags.filter(tag => tag.startsWith("theme:")).map(tag => tag.slice(6)),
+  format: "tv",
+};
+const discoveryProfile = profile([ordinaryLike, spaceLike, makingLike]);
+assert.deepEqual(likedKidsFocusedTopics(discoveryProfile), ["space", "invention"]);
+const libraryQueries = taste => {
+  const plan = buildSearchPlan(taste, { openLibrary: true }).sourcePlans.find(row => row.source === "openLibrary");
+  return buildOpenLibraryQueryPlansForRegression(plan, taste, openLibraryProfileForAgeBand("kids")).map(row => row.query);
+};
+assert.deepEqual(libraryQueries(discoveryProfile).slice(0, 2), ["astronaut juvenile fiction", "inventor juvenile fiction"]);
+assert.deepEqual(libraryQueries({
+  ...discoveryProfile, diagnostics: { ...discoveryProfile.diagnostics, forceKidsCleanCandidateShortfallExpansion: true },
+}).slice(0, 2), ["solar system early readers", "engineering early readers"]);
+assert.deepEqual(libraryQueries(profile([ordinaryLike, spaceSkip, { ...makingLike, action: "skip" }])), libraryQueries(base));
+assert.ok(!libraryQueries(profile([ordinaryLike, spaceLike, spaceDislike])).some(query => query.includes("astronaut")));
+
+const multipleSpaceBooks = Array.from({ length: 6 }, (_, index) =>
+  book("Astronaut Adventure " + (index + 1),
+    "This picture book follows a young astronaut who explores the solar system with funny friends and must fix her spacecraft."));
+const balancedPool = [ordinary, ...multipleSpaceBooks, inventor, manual, youngerMature, titleOnly];
+const balanced = selectRecommendations(
+  scoreCandidates(applyKidsGoogleBooksPreScoringGate(balancedPool, discoveryProfile).candidates, discoveryProfile),
+  discoveryProfile,
+  5,
+).selected;
+assert.ok(multipleSpaceBooks.some(row => row.title === balanced[0]?.title));
+assert.equal(balanced[1]?.title, inventor.title, "Several high-scoring space books should leave a top slot for eligible invention");
+assert.equal(balanced.length, 5);
+assert.ok(balanced.every(row => row.title !== manual.title && row.title !== youngerMature.title));
 
 console.log("PASS: K–2 focused retrieval and ranking use real Likes, documented book themes, and existing age gates.");
