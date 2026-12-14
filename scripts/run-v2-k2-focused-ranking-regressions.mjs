@@ -118,4 +118,39 @@ assert.equal(balanced[1]?.title, inventor.title, "Several high-scoring space boo
 assert.equal(balanced.length, 5);
 assert.ok(balanced.every(row => row.title !== manual.title && row.title !== youngerMature.title));
 
+// Open Library sometimes provides a child-led synopsis and a juvenile
+// subject without a picture-book label for the edition.
+function catalogSpaceBook(title, description, subjects, diagnostics = {}) {
+  return book(title, description, {
+    source: "openLibrary",
+    genres: subjects,
+    raw: { subject: subjects, description },
+    diagnostics,
+  });
+}
+const youngAstronaut = catalogSpaceBook("I Want to Be an Astronaut",
+  "A young child thinks about what it would be like to be an astronaut and go out on a mission into space.",
+  ["Juvenile fiction", "Children's fiction", "Astronauts, fiction"]);
+const academy = catalogSpaceBook("Astronaut Academy",
+  "A former space hero goes to Astronaut Academy, where his friends help him fight a robot doppelganger.",
+  ["Juvenile Fiction", "Graphic novels", "Teenagers", "Astronauts"]);
+const queryOnlyAge = catalogSpaceBook("Station Training Manual",
+  "An engineer presents a technical reference manual about work aboard a space station.",
+  ["Astronauts", "Reference"], { queryText: "astronaut picture books ages 4–7" });
+const olderGraphicNovel = catalogSpaceBook("Orbit Rescue",
+  "A middle grade graphic novel about an astronaut team on an adventure to save a space station.",
+  ["Juvenile Fiction", "Graphic novels", "Ages 8–12"]);
+const sparseSpacePool = [academy, olderGraphicNovel, youngAstronaut, queryOnlyAge, ordinary, inventor];
+const selectSpace = (rows, taste = discoveryProfile) =>
+  selectRecommendations(scoreCandidates(rows, taste), taste, 7).selected.map(candidate => candidate.title);
+const spaceResults = selectSpace(sparseSpacePool);
+assert.equal(spaceResults[0], youngAstronaut.title, "A child-led catalog record should outrank an older space comic");
+assert.ok(spaceResults.indexOf(academy.title) > 0 && spaceResults.indexOf(olderGraphicNovel.title) > 0,
+  "Eligible older titles remain available lower in the list");
+assert.ok(!spaceResults.includes(queryOnlyAge.title), "Query age labels cannot admit a reference manual");
+assert.ok(!selectSpace(sparseSpacePool, base).includes(youngAstronaut.title),
+  "An unrelated K–2 profile does not activate focused catalog admission");
+assert.ok(selectSpace([academy, ordinary]).includes(academy.title),
+  "Keep an eligible space fallback if there is no stronger age match");
+
 console.log("PASS: K–2 focused retrieval and ranking use real Likes, documented book themes, and existing age gates.");

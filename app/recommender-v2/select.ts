@@ -3816,6 +3816,21 @@ function kidsNonTitleDocumentText(candidate: ScoredCandidate): string {
   ].filter(Boolean).join(" ")).replace(/[\u2018\u2019\u201A\u201B\u2032\u2035]/g, "'");
 }
 
+function kidsFocusedSpaceAgeFit(candidate: ScoredCandidate): number {
+  const topics = candidate.diagnostics?.kidsFocusedTopicMatches;
+  if (!Array.isArray(topics) || !topics.includes("space")) return 0;
+
+  const text = kidsNonTitleDocumentText(candidate);
+  if (/\b(?:middle grades?|young adult|ya fiction|teenagers|grades? [3-9]|ages? (?:8|9|10|11) (?:to )?(?:10|11|12|13|14))\b/.test(text)) return -1;
+  if (/\b(?:picture books?|early readers?|easy readers?|beginning readers?|read aloud|ages? [3-7]|grades? (?:k|1|2))\b/.test(text)) return 1;
+  // Open Library can describe a young protagonist while omitting the edition's
+  // picture-book label. Pair that setup with an independent children's subject.
+  if (candidate.source === "openLibrary"
+    && /\b(?:juvenile fiction|children[ ']?s fiction|children[ ']?s stories)\b/.test(text)
+    && /^(?:a|one) young (?:child|girl|boy)\b/.test(normalized(candidate.description || candidate.displayDescription))) return 1;
+  return 0;
+}
+
 function kidsHasStoryAgeShape(candidate: ScoredCandidate): boolean {
   const text = kidsNonTitleDocumentText(candidate);
   return /\b(picture books?|juvenile fiction|juvenile literature|children[ ']?s stories|children[ ']?s books?|easy readers?|early readers?|beginning readers?|beginner books?|read aloud|read alouds?|ages? [4-8]|grades? (?:k|1|2)|kindergarten|preschool)\b/.test(text);
@@ -4077,6 +4092,12 @@ function kidsGoogleBooksAudienceEligibility(candidate: ScoredCandidate): KidsGoo
   if (/\b(sandman|preludes and nocturnes|30th anniversary edition)\b/.test(combined)) contradictionEvidence.push("adult_graphic_novel_identity");
   if (/\b(poetry|poems?|literary criticism|history and criticism|critical studies?|essays?|anthology|reference|catalog|bibliograph(?:y|ies)|periodical)\b/.test(combined)) contradictionEvidence.push("academic_reference_or_non_narrative_identity");
   if (shape && KIDS_GOOGLE_BOOKS_NON_NARRATIVE_SHAPES.has(shape)) contradictionEvidence.push(`non_narrative_publication_shape:${shape}`);
+
+  if (formatIdentity === "unknown" && candidate.source === "openLibrary"
+    && audienceEvidence.includes("juvenile_or_childrens_fiction_category") && kidsFocusedSpaceAgeFit(candidate) > 0) {
+    formatIdentity = "juvenile_narrative";
+    formatEvidence.push("child_led_space_narrative_with_juvenile_subject");
+  }
 
   if (formatIdentity === "unknown" && audienceEvidence.includes("juvenile_or_childrens_fiction_category")) {
     // Only apply pronoun expansion when page count is unknown or within K-2 range.
@@ -4374,9 +4395,10 @@ function prioritizeKidsFocusedTopicCoverage(
   const picks: ScoredCandidate[] = [];
   for (const topic of topics) {
     if (picks.some(candidate => coversTopic(candidate, topic))) continue;
-    const best = focused.find(candidate => coversTopic(candidate, topic)
+    const available = focused.filter(candidate => coversTopic(candidate, topic)
       && !picks.some(pick => normalized(pick.title) === normalized(candidate.title)));
-    if (best) picks.push(best);
+    if (topic === "space") available.sort((a, b) => kidsFocusedSpaceAgeFit(b) - kidsFocusedSpaceAgeFit(a));
+    if (available[0]) picks.push(available[0]);
   }
   if (!picks.length) return selected;
 
