@@ -3816,13 +3816,19 @@ function kidsNonTitleDocumentText(candidate: ScoredCandidate): string {
   ].filter(Boolean).join(" ")).replace(/[\u2018\u2019\u201A\u201B\u2032\u2035]/g, "'");
 }
 
+function kidsCatalogReadingLevelFit(text: string): number {
+  if (/\b(?:middle grades?|young adult|ya fiction|teenagers|grades? [3-9]|ages? (?:8|9|10|11) (?:to )?(?:10|11|12|13|14))\b/.test(text)) return -1;
+  if (/\b(?:picture books?|early readers?|easy readers?|beginning readers?|read aloud|ages? [3-7]|grades? (?:k|1|2)|kindergarten|preschool)\b/.test(text)) return 1;
+  return 0;
+}
+
 function kidsFocusedSpaceAgeFit(candidate: ScoredCandidate): number {
   const topics = candidate.diagnostics?.kidsFocusedTopicMatches;
   if (!Array.isArray(topics) || !topics.includes("space")) return 0;
 
   const text = kidsNonTitleDocumentText(candidate);
-  if (/\b(?:middle grades?|young adult|ya fiction|teenagers|grades? [3-9]|ages? (?:8|9|10|11) (?:to )?(?:10|11|12|13|14))\b/.test(text)) return -1;
-  if (/\b(?:picture books?|early readers?|easy readers?|beginning readers?|read aloud|ages? [3-7]|grades? (?:k|1|2))\b/.test(text)) return 1;
+  const readingLevelFit = kidsCatalogReadingLevelFit(text);
+  if (readingLevelFit) return readingLevelFit;
   // Open Library can describe a young protagonist while omitting the edition's
   // picture-book label. Pair that setup with an independent children's subject.
   if (candidate.source === "openLibrary"
@@ -3848,7 +3854,6 @@ function kidsDistinctiveSignalsSupportedByDocument(candidate: ScoredCandidate): 
 
 function kidsWeakFallbackTitleShape(candidate: ScoredCandidate): boolean {
   const title = normalized([candidate.title, candidate.subtitle].filter(Boolean).join(" "));
-  if (/\b(frog and toad|george and martha)\b/.test(title)) return false;
   return /^(?:the )?friends?$/.test(title)
     || /\b(?:are friends|two great friends|friend for life|friendship)\b/.test(title);
 }
@@ -3876,39 +3881,24 @@ function kidsOlderClassicLeakage(candidate: ScoredCandidate): boolean {
   return /\b(chitty chitty bang bang|alice(?: s)? (?:adventures in )?wonderland|alice in wonderland|twice told tales)\b/.test(text);
 }
 
-function kidsPreferredK2FallbackTitle(candidate: ScoredCandidate): boolean {
-  const title = normalized([candidate.title, candidate.subtitle].filter(Boolean).join(" "));
-  return /\b(mr funny|beekle|harold(?: s)?|arthur(?: s| writes| adventure)|franklin|little bear|henry and mudge|george and martha|frog and toad|be kind|guess how much i love you|do unto otters)\b/.test(title);
-}
-
-function kidsWeakOrderingPenalty(candidate: ScoredCandidate): number {
-  const text = normalized([candidate.title, candidate.subtitle, kidsNonTitleDocumentText(candidate)].filter(Boolean).join(" "));
-  let penalty = 0;
-  if (/\b(bible|biblical|jesus|moses|noah|christian|prayer|religion|saints?)\b/.test(text)) penalty += 4;
-  if (/\b(folklore|folk tale|folktale|mythology|myths?|legend|legends)\b/.test(text)) penalty += 2;
-  if (/\b(christmasaurus|mr mischief|madeleine|fawn|animal talent fairy|fairies|spider man|spiderman|superman|batman|star wars|pokemon|marvel|disney)\b/.test(text)) penalty += 3;
-  if (/\bwho will be my friends\b/.test(text)) penalty += 3;
-  if (kidsWeakFallbackTitleShape(candidate) && !kidsPreferredK2FallbackTitle(candidate)) penalty += 2;
-  if (!kidsHasStrongStoryReaderEvidence(candidate) && !kidsDistinctiveSignalsSupportedByDocument(candidate).length && !kidsPreferredK2FallbackTitle(candidate)) penalty += 1.5;
-  if (kidsTasteScore(candidate) < 0.75 && kidsDistinctiveSignalsSupportedByDocument(candidate).length === 0 && !kidsPreferredK2FallbackTitle(candidate)) penalty += 2;
-  return penalty;
-}
-
 function kidsFinalSelectionScore(candidate: ScoredCandidate, profile: TasteProfile): number {
   const breakdown = candidate.scoreBreakdown || {};
   const documentBackedTasteCount = kidsDistinctiveSignalsSupportedByDocument(candidate).length;
   const profileCoverageCount = kidsCandidateCoverageSignals(candidate, profile).length;
-  return (kidsPreferredK2FallbackTitle(candidate) ? 6 : 0)
-    + documentBackedTasteCount * 3
+  const readingLevelFit = kidsCatalogReadingLevelFit(kidsNonTitleDocumentText(candidate));
+  const tasteScore = kidsTasteScore(candidate);
+  const weakTastePenalty = documentBackedTasteCount === 0 && tasteScore < 0.75 ? 2 : 0;
+  const dislikePenalty = Number(breakdown.avoidSignalPenalty || 0) + Number(breakdown.broadAvoidSignalPenalty || 0);
+  return documentBackedTasteCount * 3
     + profileCoverageCount * 2
-    + (kidsHasStrongStoryReaderEvidence(candidate) ? 2 : 0)
+    + readingLevelFit * 2
     + (kidsHasStoryAgeShape(candidate) ? 1 : 0)
-    + (kidsQueryAnchoredStoryCandidate(candidate) ? 0.75 : 0)
-    + Math.max(0, kidsTasteScore(candidate))
+    + Math.max(0, tasteScore)
     + 2 * Number(breakdown.kidsFocusedTopicMatch || 0)
     + Math.max(0, Number(breakdown.sourceQualityRelevance || 0)) * 0.5
     + candidate.score * 0.05
-    - kidsWeakOrderingPenalty(candidate);
+    + dislikePenalty
+    - weakTastePenalty;
 }
 
 function compareKidsFinalSelectionCandidates(a: ScoredCandidate, b: ScoredCandidate, profile: TasteProfile): number {
