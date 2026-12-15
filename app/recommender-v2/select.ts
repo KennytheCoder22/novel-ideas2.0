@@ -2594,6 +2594,60 @@ function prioritizeTeenMysteryPerspective(candidates: ScoredCandidate[], profile
   return candidates.map((candidate, index) => perspectives[index] ? mysteries[next++] : candidate);
 }
 
+
+const ADULT_PERIOD_LIKE = /^(?:history|historical(?: .+)?|period (?:drama|fiction|mystery)|regency|victorian)$/;
+const ADULT_MYSTERY_LIKE = /\b(?:myster(?:y|ies)|whodunits?|detectives?|crime)\b/;
+const ADULT_ROMANCE_LIKE = /\b(?:romance|romantic|love story)\b/;
+const ADULT_PERIOD_SETTING = /\b(?:historical (?:fiction|romance|mystery|thriller|drama)|period (?:fiction|drama|mystery)|regency|victorian|edwardian|georgian|tudor|civil war|world war (?:i|ii|one|two)|1[5-9]\d{2}s|(?:set in|year is) 1[5-9]\d{2})\b/;
+const ADULT_MYSTERY_CASE = /\b(?:murder(?:ed)?|killer|killing|found dead|unsolved crime|missing person)\b/;
+const ADULT_MYSTERY_INVESTIGATION = /\b(?:investigat\w*|inspectors?|detectives?|sleuths?|suspects?|clues?|whodunits?)\b/;
+const ADULT_LOCKED_ROOM = /\b(?:locked room|room locked from (?:the )?inside)\b/;
+const ADULT_COUNTRY_HOUSE = /\b(?:country house|house party|stately home|manor house|country estate)\b/;
+
+function adultPeriodMysteryPreference(profile: TasteProfile): boolean {
+  if (profile.ageBand !== "adult") return false;
+  const signals = [...profile.genreFamily, ...profile.themes];
+  const likesFor = (pattern: RegExp) => new Set(signals
+    .filter(({ value, weight }) => weight > 0 && pattern.test(normalized(value)))
+    .flatMap(({ evidence }) => evidence.filter((entry) => entry.startsWith("like:"))));
+  const mysteryLikes = likesFor(ADULT_MYSTERY_LIKE);
+  if (!mysteryLikes.size || !likesFor(ADULT_PERIOD_LIKE).size) return false;
+
+  // A Like for a gothic mystery can also carry a romance tag. Separate
+  // romance Likes are stronger evidence for prioritizing romance as a genre.
+  const separateRomanceLikes = [...likesFor(ADULT_ROMANCE_LIKE)].filter((entry) => !mysteryLikes.has(entry));
+  return separateRomanceLikes.length < mysteryLikes.size;
+}
+
+function adultPeriodBookType(candidate: ScoredCandidate): "mystery" | "romance" | undefined {
+  if (candidate.source !== "openLibrary" && candidate.source !== "googleBooks") return;
+  const fields = candidate.source === "openLibrary"
+    ? adultOpenLibraryMetadataFieldGroups(candidate)
+    : adultGoogleBooksMetadataFields(candidate);
+  const description = fields.description;
+  const subjects = "subjects" in fields ? fields.subjects : [fields.categories, fields.genres].join(" ");
+  const period = ADULT_PERIOD_SETTING.test(description) || ADULT_PERIOD_SETTING.test(subjects) || /\bhistorical\b/.test(subjects);
+  const hasCase = ADULT_MYSTERY_CASE.test(description) && ADULT_MYSTERY_INVESTIGATION.test(description);
+  const classicSetup = ADULT_LOCKED_ROOM.test(description) && ADULT_COUNTRY_HOUSE.test(description);
+  const romance = ADULT_ROMANCE_LIKE.test(subjects) || /\b(?:historical romance|falls? in love|rekindle their marriage)\b/.test(description);
+
+  if (hasCase && (period || classicSetup) && !romance) return "mystery";
+  if (period && romance && !hasCase) return "romance";
+}
+
+function prioritizeAdultPeriodMysteries(candidates: ScoredCandidate[], preferPeriodMystery: boolean): ScoredCandidate[] {
+  if (!preferPeriodMystery) return candidates;
+  const types = candidates.map(adultPeriodBookType);
+  const mysteries = candidates.filter((_, index) => types[index] === "mystery");
+  const romances = candidates.filter((_, index) => types[index] === "romance");
+  if (!mysteries.length || !romances.length) return candidates;
+
+  // Keep the positions of other genres and mixed romance/mystery books.
+  const ordered = mysteries.concat(romances);
+  let next = 0;
+  return candidates.map((candidate, index) => types[index] ? ordered[next++] : candidate);
+}
+
 function middleGradesSelectionScore(candidate: ScoredCandidate, profile: TasteProfile): number {
   if (profile.ageBand !== "preteens") return candidate.score;
   return candidate.score + (middleGradesRouteAlignmentScore(candidate) * 1.2) - (middleGradesFallbackPenalty(candidate) * 1.4);
@@ -9292,7 +9346,11 @@ export function selectRecommendations(candidates: ScoredCandidate[], profile: Ta
     ),
     profile,
   );
-  const rankedCandidates = prioritizeTeenMysteryPerspective(prioritizePreteenFantasyAgeFit(baseRanking, profile), profile);
+  const preferAdultPeriodMystery = adultPeriodMysteryPreference(profile);
+  const rankedCandidates = prioritizeAdultPeriodMysteries(
+    prioritizeTeenMysteryPerspective(prioritizePreteenFantasyAgeFit(baseRanking, profile), profile),
+    preferAdultPeriodMystery,
+  );
   const localLibraryRankedCount = rankedCandidates.filter((candidate) => candidate.source === "localLibrary").length;
   rejectedReasons.local_library_candidates_after_ranking = localLibraryRankedCount;
   rejectedReasons.local_library_candidates_entering_selection = localLibraryRankedCount;
@@ -9708,6 +9766,7 @@ export function selectRecommendations(candidates: ScoredCandidate[], profile: Ta
   selected = prioritizePreteenFantasyAgeFit(selected, profile);
   selected = prioritizeMiddleGradesReadingLevel(selected, profile);
   selected = prioritizeTeenMysteryPerspective(selected, profile);
+  selected = prioritizeAdultPeriodMysteries(selected, preferAdultPeriodMystery);
   addMiddleGradesSlateDiagnostics(selected, rejectedReasons, profile);
   addMiddleGradesSelectionObservability(rankedCandidates, selected, rejectedReasons, profile);
   addKidsSelectionObservability(rankedCandidates, selected, rejectedReasons, profile);
