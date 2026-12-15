@@ -1,5 +1,5 @@
 type SeriesWork =
-  | { title: string; kind: "volume"; volume: number }
+  | { title: string; kind: "volume"; volume: number; prequel?: true }
   | { title: string; kind: "collection"; aliases?: readonly string[] };
 
 type VerifiedSeries = { name: string; author: string; works: readonly SeriesWork[] };
@@ -7,6 +7,18 @@ type VerifiedSeries = { name: string; author: string; works: readonly SeriesWork
 // Publisher-verified works. A title, an author and any catalog volume suffix
 // must agree before we treat a record as a member of a series.
 const VERIFIED_SERIES: readonly VerifiedSeries[] = [
+  {
+    // https://randomhousekids.com/series/MZR/the-maze-runner-series/
+    name: "Maze Runner",
+    author: "James Dashner",
+    works: [
+      { title: "The Maze Runner", kind: "volume", volume: 1 },
+      { title: "The Scorch Trials", kind: "volume", volume: 2 },
+      { title: "The Death Cure", kind: "volume", volume: 3 },
+      { title: "The Kill Order", kind: "volume", volume: 4, prequel: true },
+      { title: "The Fever Code", kind: "volume", volume: 5, prequel: true },
+    ],
+  },
   {
     // https://www.simonandschuster.com/series/Arc-of-a-Scythe
     name: "Arc of a Scythe",
