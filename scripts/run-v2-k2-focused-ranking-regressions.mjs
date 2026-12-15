@@ -153,4 +153,36 @@ assert.ok(!selectSpace(sparseSpacePool, base).includes(youngAstronaut.title),
 assert.ok(selectSpace([academy, ordinary]).includes(academy.title),
   "Keep an eligible space fallback if there is no stronger age match");
 
+// Changing a title to a formerly preferred series name does not outweigh
+// independent evidence supplied by the catalog and the reader's swipes.
+const meadow = book("Meadow Neighbors", "A gentle picture book about animal friends caring for one another in a meadow.");
+const forest = book("Forest Neighbors", "A gentle picture book about animal friends caring for one another in a forest.");
+const chooseFallback = (candidateTitle) => {
+  const [preferred, renamed] = scoreCandidates([
+    meadow,
+    { ...forest, title: candidateTitle },
+  ], base).sort((a, b) => Number(b.id === meadow.id) - Number(a.id === meadow.id));
+  preferred.score += 2;
+  return selectRecommendations([preferred, renamed], base, 1).selected[0]?.id;
+};
+assert.equal(chooseFallback(forest.title), meadow.id);
+assert.equal(chooseFallback("Franklin in the Forest"), meadow.id,
+  "A formerly boosted name cannot flip the result when the underlying evidence is unchanged");
+
+const avoidMonsters = profile([
+  ordinaryLike,
+  { action: "dislike", title: "A scary show", themes: ["monsters"] },
+]);
+const scaryFallback = book("Little Bear's Monster Night",
+  "This picture book follows animal friends who face frightening monsters in a meadow.");
+const gentleFallback = book("The Meadow Walk",
+  "This picture book follows animal friends who walk together through a meadow.");
+assert.equal(selectRecommendations(scoreCandidates([scaryFallback, gentleFallback], avoidMonsters), avoidMonsters, 1)
+  .selected[0]?.title, gentleFallback.title, "A named series cannot outweigh a documented Dislike");
+
+const olderFallback = book("The Forest Circle",
+  "This middle grade novel for ages 8–12 follows animal friends on an adventure in a forest.");
+assert.equal(selectRecommendations(scoreCandidates([olderFallback, meadow], base), base, 1)
+  .selected[0]?.title, meadow.title, "Prefer the catalog picture book for the K–2 reader");
+
 console.log("PASS: K–2 focused retrieval and ranking use real Likes, documented book themes, and existing age gates.");
