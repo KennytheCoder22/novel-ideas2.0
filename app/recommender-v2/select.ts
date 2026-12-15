@@ -1,4 +1,4 @@
-import { likedKidsFocusedTopics } from "./kidsFocusedTopics";
+import { kidsBookMatchesFocusedTopic, likedKidsFocusedTopics } from "./kidsFocusedTopics";
 import type { NormalizedCandidate, ScoredCandidate, TasteProfile } from "./types";
 import { semanticSignalMatchedFieldsByField, signalPresentInText } from "./score";
 import { annotatePreteenGoogleBooksPublicationIdentity, preteenGoogleBooksPublicationIdentityAudit } from "./preteenGoogleBooksPublicationIdentity";
@@ -4367,6 +4367,13 @@ function applyKidsProfileCoverageDiversification(rankedCandidates: ScoredCandida
   }
 }
 
+function hasK2InventionStory(candidate: ScoredCandidate): boolean {
+  const topics = candidate.diagnostics?.kidsFocusedTopicMatches;
+  return Array.isArray(topics) && topics.includes("invention")
+    && kidsCatalogReadingLevelFit(kidsNonTitleDocumentText(candidate)) > 0
+    && kidsBookMatchesFocusedTopic("invention", candidate.description || candidate.displayDescription || "");
+}
+
 function prioritizeKidsFocusedTopicCoverage(
   ranked: ScoredCandidate[],
   selected: ScoredCandidate[],
@@ -4388,13 +4395,32 @@ function prioritizeKidsFocusedTopicCoverage(
     const available = focused.filter(candidate => coversTopic(candidate, topic)
       && !picks.some(pick => normalized(pick.title) === normalized(candidate.title)));
     if (topic === "space") available.sort((a, b) => kidsFocusedSpaceAgeFit(b) - kidsFocusedSpaceAgeFit(a));
+    if (topic === "invention") available.sort((a, b) => Number(hasK2InventionStory(b)) - Number(hasK2InventionStory(a)));
     if (available[0]) picks.push(available[0]);
   }
   if (!picks.length) return selected;
 
   const pickedTitles = new Set(picks.map(candidate => normalized(candidate.title)));
   const remainder = selected.filter(candidate => !pickedTitles.has(normalized(candidate.title)));
-  return [...picks, ...remainder].slice(0, limit);
+  const ordered = [...picks, ...remainder];
+  const topFive = Math.min(5, limit);
+  if (topics.includes("invention") && topFive > picks.length) {
+    const visible = ordered.slice(0, topFive);
+    if (visible.filter(hasK2InventionStory).length < 2) {
+      const visibleTitles = new Set(visible.map(candidate => normalized(candidate.title)));
+      const alternative = focused.find(candidate => hasK2InventionStory(candidate)
+        && !visibleTitles.has(normalized(candidate.title)));
+      if (alternative) {
+        // Give the reader an invention alternative without displacing the space
+        // pick or the higher-ranked choices already in view.
+        const alternativeTitle = normalized(alternative.title);
+        const previousIndex = ordered.findIndex(candidate => normalized(candidate.title) === alternativeTitle);
+        if (previousIndex >= 0) ordered.splice(previousIndex, 1);
+        ordered.splice(topFive - 1, 0, alternative);
+      }
+    }
+  }
+  return ordered.slice(0, limit);
 }
 
 function kidsQualityAuditRow(candidate: ScoredCandidate, selectedTitles: Set<string>, label = "candidate"): Record<string, unknown> {

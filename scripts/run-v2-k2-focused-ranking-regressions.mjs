@@ -185,4 +185,31 @@ const olderFallback = book("The Forest Circle",
 assert.equal(selectRecommendations(scoreCandidates([olderFallback, meadow], base), base, 1)
   .selected[0]?.title, meadow.title, "Prefer the catalog picture book for the K–2 reader");
 
+const bathtub = book("Benny's Blocky Bathtub Blunder",
+  "In this picture book, two animal friends build a bathtub. It leaks, so they turn their failed design into an invention, a water slide.");
+const gadget = book("The Awesome, Impossible, Unstoppable Gadget",
+  "In this picture book, Trixie attends invention camp and uses the gadget she invents to save the day.");
+const shallowGadget = book("The Secret Gadget",
+  "This picture book follows two friends who settle an argument.", {
+    diagnostics: { queryText: "kids invention picture book" },
+  });
+const olderInventor = book("The Station Workshop",
+  "An ages 8–12 middle-grade story about friends who invent robots for a space station.",
+  { genres: ["Juvenile Fiction", "Middle Grade"] });
+const otherReadAlouds = ["Meadow Friends", "River Picnic", "Hedgehog Helpers", "Forest Walk", "Otter Cove", "Puppy Parade"].map(title => book(title,
+  "This picture book follows two animal friends on a gentle adventure."));
+const crowdedPool = [youngAstronaut, bathtub, gadget, shallowGadget, olderInventor, ...otherReadAlouds];
+const selectCrowded = (taste, limit = 10) => {
+  const scored = scoreCandidates(crowdedPool, taste);
+  for (const row of scored) if (row.title !== gadget.title) row.scoreBreakdown.positiveTasteMatch += 80;
+  return selectRecommendations(scored, taste, limit).selected.map(row => row.title);
+};
+const crowdedTop = selectCrowded(discoveryProfile).slice(0, 5);
+assert.equal(crowdedTop[0], youngAstronaut.title);
+assert.equal(crowdedTop[1], bathtub.title);
+assert.equal(crowdedTop[4], gadget.title, "An age-appropriate invention alternative should make the top five");
+assert.ok(!selectCrowded(spaceOnly).slice(0, 5).includes(gadget.title),
+  "A space Like alone does not activate a second invention slot");
+assert.deepEqual(selectCrowded(discoveryProfile, 2), [youngAstronaut.title, bathtub.title]);
+
 console.log("PASS: K–2 focused retrieval and ranking use real Likes, documented book themes, and existing age gates.");
