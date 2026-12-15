@@ -2313,6 +2313,20 @@ export const deck36 = {
     { id: "36_youtube_aphmau", title: "Aphmau", imageUri: "https://yt3.googleusercontent.com/ytc/AIdro_kGFsd6S-kWwQvx_DobbU5MCwPc6Rvec6-fDVnjqiEW8mI=s900-c-k-c0x00ffffff-no-rj", author: "Jess Bravura", genre: "Gaming / Roleplay", wikiTitle: "Aphmau", tags: ["audience:children", "age:36", "media:youtube", "fantasy", "comedy", "friendship", "roleplay", "playful", "upbeat"], output: { genre: ["fantasy", "comedy", "friendship", "roleplay"], vibes: ["playful", "upbeat"] } },
     { id: "36_youtube_zach_king", title: "Zach King", imageUri: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Zach_King_Photo.jpg/330px-Zach_King_Photo.jpg", author: "Zach King", genre: "Comedy / Visual Illusions", wikiTitle: "Zach King", tags: ["audience:children", "age:36", "media:youtube", "comedy", "magic", "creativity", "playful", "clever"], output: { genre: ["comedy", "magic", "creativity"], vibes: ["playful", "clever"] } },
     {
+      id: "36_game_nba_2k26", title: "NBA 2K26",
+      author: "2K", genre: "Basketball / Sports Simulation", wikiTitle: "NBA 2K26",
+      display: { basketballDiscovery: true },
+      tags: ["audience:children", "age:36", "media:game", "genre:sports", "theme:basketball", "theme:competition", "vibe:fast-paced"],
+      output: { genre: ["sports", "basketball", "competition"], vibes: ["fast-paced"] },
+    },
+    {
+      id: "36_movie_space_jam", title: "Space Jam",
+      author: "Warner Bros. Pictures", genre: "Basketball / Comedy", wikiTitle: "Space Jam",
+      display: { basketballDiscovery: true },
+      tags: ["audience:children", "age:36", "media:movie", "genre:sports", "theme:basketball", "theme:teamwork", "vibe:playful"],
+      output: { genre: ["sports", "basketball", "comedy", "teamwork"], vibes: ["playful"] },
+    },
+    {
       id: "36_movie_space_jam_new_legacy", title: "Space Jam: A New Legacy",
       author: "Warner Bros. Pictures", genre: "Basketball / Comedy", wikiTitle: "Space Jam: A New Legacy",
       tags: ["audience:children", "age:36", "media:movie", "genre:sports", "theme:basketball", "theme:teamwork", "vibe:playful"],

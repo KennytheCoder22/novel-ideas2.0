@@ -16,7 +16,7 @@ const { cardCategoryFromTags, cardIdentityKey } = require("../data/swipeDecks/ca
 const { selectPreteenBasketballCard } = require("../screens/swipe/preteenBasketballQueue.ts");
 
 const candidates = deck36.cards.filter(card => card.tags.includes("theme:basketball"));
-assert.equal(candidates.length, 4);
+assert.equal(candidates.length, 6);
 assert.equal(new Set(candidates.map(cardIdentityKey)).size, candidates.length);
 assert.ok(candidates.every(card => card.tags.includes("age:36")));
 assert.deepEqual(new Set(candidates.map(cardCategoryFromTags)), new Set(["books", "movies", "games"]));
@@ -43,7 +43,7 @@ assert.equal(selectPreteenBasketballCard([], opening), null, "Media filters and 
 
 for (const action of ["skip", "dislike"]) {
   assert.equal(selectPreteenBasketballCard([game, graphicNovel], [...opening, swipe(movie, action), ...continueSwiping]), null,
-    "No additional discovery without a basketball Like");
+    "Legacy options stay out of the follow-up after a Skip or Dislike");
 }
 const withBasketballLike = [...opening, swipe(movie)];
 assert.equal(selectPreteenBasketballCard([game], [...withBasketballLike, continueSwiping[0]]), null,
@@ -52,4 +52,30 @@ assert.equal(selectPreteenBasketballCard([graphicNovel, game], [...withBasketbal
 assert.equal(selectPreteenBasketballCard([movie], [...opening, swipe(movie), ...continueSwiping]), null, "A second discovery requires another medium");
 assert.equal(selectPreteenBasketballCard([game], [...withBasketballLike, ...continueSwiping, swipe(graphicNovel)]), null);
 
-console.log("PASS: Pre-Teen basketball cards surface early, honor media settings, and follow a Like with a different medium.");
+
+const mainlineGame = byTitle("NBA 2K26");
+const classicMovie = byTitle("Space Jam");
+const alternate = [movie, game, graphicNovel, mainlineGame, classicMovie];
+const twoSwipes = regular.slice(0, 2).map(card => swipe(card, "skip"));
+const widerOpening = regular.slice(0, 6).map(card => swipe(card, "skip"));
+
+assert.equal(selectPreteenBasketballCard(alternate, twoSwipes.slice(0, 1)), null);
+assert.equal(selectPreteenBasketballCard(alternate, twoSwipes), mainlineGame,
+  "A flagship basketball card is available by the third card.");
+assert.equal(selectPreteenBasketballCard([classicMovie, mainlineGame], twoSwipes), classicMovie,
+  "The shuffled order of flagship cards is preserved.");
+assert.equal(selectPreteenBasketballCard([graphicNovel, movie, game], twoSwipes), null,
+  "With the new discovery cards disabled, the previous timing stays in effect.");
+const skipped = [...twoSwipes, swipe(mainlineGame, "skip")];
+const filler = widerOpening.slice(3);
+assert.equal(selectPreteenBasketballCard(alternate, [...skipped, ...filler.slice(0, 2)]), null,
+  "Wait for three other cards before a second attempt.");
+assert.equal(selectPreteenBasketballCard(alternate, [...skipped, ...filler]), classicMovie,
+  "Offer one different featured medium after a Skip.");
+assert.equal(selectPreteenBasketballCard([mainlineGame, game, graphicNovel], [...skipped, ...filler]), null,
+  "A Skip does not force a second card from the same medium or an unfeatured card.");
+assert.equal(selectPreteenBasketballCard(alternate, [...twoSwipes, swipe(mainlineGame, "dislike"), ...filler]), null);
+assert.equal(selectPreteenBasketballCard(alternate, [...skipped, ...filler, swipe(classicMovie, "skip"), ...filler]), null,
+  "Stop after two basketball exposures.");
+
+console.log("PASS: Pre-Teen basketball cards surface early, honor media settings, and space out follow-ups across media.");
