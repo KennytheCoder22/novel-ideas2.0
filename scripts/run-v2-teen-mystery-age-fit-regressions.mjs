@@ -104,3 +104,59 @@ assert.deepEqual(ranked(mysteryReader, 3, [privateEye, teenWithCop, catalogMyste
   "Mixed evidence does not move a book out of its original slot.");
 
 console.log("PASS: Teen mysteries rank ahead of adult detectives without changing safe fallback, unrelated books, or safety gates.");
+
+const mysteryReaderWithDislikes = buildTasteProfile({
+  ageBand: "teens",
+  signals: [
+    { action: "like", genres: ["mystery crime"] },
+    { action: "like", genres: ["mystery suspense"] },
+    { action: "dislike", genres: ["fantasy epic"] },
+    { action: "dislike", genres: ["romance coming of age"] },
+  ],
+});
+const reporter = candidate("The County Line", 36,
+  "When local newspaper reporter Cal Morris begins to uncover a series of strange deaths, the town closes ranks. Two of the murder victims attend the local high school.");
+const royalRomance = candidate("The Glass Crown", 40,
+  "A historical fantasy about forbidden love and royal romance. A princess falls for a prince from a rival kingdom.", {
+    genres: ["Young Adult Fiction / Fantasy", "Young Adult Fiction / Romance"],
+  });
+const romanticMystery = candidate("The Winter Hall", 27,
+  "High school junior Nadia Chen investigates a suspicious death in the dorms. The teen mystery has a hint of romance.");
+const teenSpy = candidate("The Secret Assignment", 30,
+  "Sixteen-year-old Emma is a spy and investigates a criminal network in this young adult spy thriller.", {
+    genres: ["Young Adult Fiction / Spy Thrillers"],
+  });
+const mixedMysteryAndFantasy = [royalRomance, reporter, teenSpy, romanticMystery, studentSleuth];
+assert.deepEqual(ranked(mysteryReaderWithDislikes, 5, mixedMysteryAndFantasy), [
+  romanticMystery.title, studentSleuth.title, teenSpy.title, royalRomance.title, reporter.title,
+], "Prioritize teen investigations over an adult-led thriller and strongly disliked fantasy romance, without moving a teen spy thriller across unrelated slots.");
+assert.deepEqual(ranked(mysteryReaderWithDislikes, 2, mixedMysteryAndFantasy),
+  [romanticMystery.title, studentSleuth.title], "The lead preference applies before cutting the slate to the requested size.");
+assert.deepEqual(ranked(mysteryReader, 5, mixedMysteryAndFantasy), [
+  royalRomance.title, romanticMystery.title, teenSpy.title, studentSleuth.title, reporter.title,
+], "The fantasy-romance demotion requires swipe evidence, while an adult professional lead still weighs against an explicit teen investigator.");
+assert.deepEqual(ranked(adventureReader, 5, mixedMysteryAndFantasy),
+  mixedMysteryAndFantasy.map((book) => book.title), "The rerank is scoped to mystery readers.");
+const readerWithFantasyLikes = buildTasteProfile({
+  ageBand: "teens",
+  signals: [
+    { action: "like", genres: ["mystery crime", "romantic fantasy"] },
+    { action: "dislike", genres: ["fantasy epic", "romance coming of age"] },
+  ],
+});
+assert.equal(ranked(readerWithFantasyLikes, 5, mixedMysteryAndFantasy)[0], royalRomance.title,
+  "Mixed likes keep fantasy romance eligible for its original rank.");
+
+const readerWhoSkippedFantasy = buildTasteProfile({
+  ageBand: "teens",
+  signals: [
+    { action: "like", genres: ["mystery suspense"] },
+    { action: "skip", genres: ["fantasy epic", "romance"] },
+  ],
+});
+assert.equal(ranked(readerWhoSkippedFantasy, 5, mixedMysteryAndFantasy)[0], royalRomance.title,
+  "Skipping a genre does not count as a dislike.");
+assert.deepEqual(ranked(mysteryReaderWithDislikes, 2, [royalRomance, reporter]),
+  [royalRomance.title, reporter.title], "Fallbacks retain their order when no teen-led mystery is available.");
+
+console.log("PASS: Teen-led mysteries outrank adult-led thrillers and strongly disliked fantasy romance.");

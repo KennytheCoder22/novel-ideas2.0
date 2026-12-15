@@ -2495,13 +2495,23 @@ function prioritizePreteenFantasyAgeFit(candidates: ScoredCandidate[], profile: 
 
 const TEEN_MYSTERY_INTEREST = /\b(?:myster(?:y|ies)|crime|detectives?|whodunits?)\b/;
 const MYSTERY_STORY = /\b(?:myster(?:y|ies)|crime|murder|whodunits?|detectives?|investigat(?:e|es|ing|ion|or)s?)\b/;
+const MYSTERY_GENRE = /\b(?:myster(?:y|ies)|detectives?|whodunits?|crime fiction)\b/;
 const TEEN_MYSTERY_AUDIENCE = /\b(?:ya|young adult|teen(?:age)?) (?:fiction|thriller|mystery|crime|detective)\b/;
 const TEEN_INVESTIGATOR_ROLE = /\bteen(?:age)? (?:sleuths?|detectives?|investigators?)\b/i;
 const TEEN_INVESTIGATOR_ACTION = /\b(?:[Tt]een(?:ager|age (?:girl|boy))?|[Hh]igh school (?:student|freshman|sophomore|junior|senior)|1[3-9][- ]year[- ]old) (?:[A-Z][a-z]+ ){0,3}(?:investigates?|uncovers?|solves?|looks into|must (?:find|solve|uncover))\b/;
 const PROFESSIONAL_DETECTIVE_ROLE = /\b(?:private (?:investigators?|detectives?|eyes?)|(?:police|homicide|retired|former) detectives?|(?:ex|former|female|male|undercover|veteran|rookie)[ -]cops?|detective (?:inspector|sergeant))\b/i;
 const PROFESSIONAL_DETECTIVE_TITLE = /\b(?:P\.?I|Detective [A-Z][a-z]+ [A-Z][a-z]+)\b/;
 
-function teenMysteryPerspective(candidate: ScoredCandidate): "teen" | "professional" | undefined {
+const ADULT_INVESTIGATING_REPORTER = /\b(?:[Nn]ewspaper|[Ii]nvestigative|[Cc]rime) (?:reporter|journalist) \p{Lu}[\p{L}'’-]+(?: \p{Lu}[\p{L}'’-]+){0,2} (?:begins|uncovers?|investigates?|discovers?|looks into|sets out|must)\b/u;
+const FANTASY_TASTE = /\b(?:fantasy|romantasy)\b/;
+const ROMANCE_TASTE = /\b(?:romance|romantic fantasy|romantasy)\b/;
+const FANTASY_ROMANCE = /\b(?:romantasy|romance fantasy|romantic fantasy|fantasy romance)\b/;
+const PROMINENT_ROMANCE = /\b(?:royal romance|forbidden love|star[- ]crossed love|romance (?:novel|story))\b/;
+
+function teenMysteryPerspective(
+  candidate: ScoredCandidate,
+  avoidFantasyRomance: boolean,
+): "teen" | "fallback" | undefined {
   if (candidate.source !== "googleBooks" && candidate.source !== "openLibrary") return;
   const raw = (candidate.raw || {}) as Record<string, unknown>;
   const volume = raw.volumeInfo as { categories?: unknown; description?: unknown } | undefined;
@@ -2522,26 +2532,40 @@ function teenMysteryPerspective(candidate: ScoredCandidate): "teen" | "professio
     ...asStringList(volume?.categories),
   ].join(" "));
   const bookText = normalized([candidate.title, candidate.subtitle, subjects, ...descriptions].join(" "));
+  const descriptionText = normalized(descriptions.join(" "));
+  if (avoidFantasyRomance && (FANTASY_ROMANCE.test(bookText)
+    || (FANTASY_TASTE.test(bookText) && (ROMANCE_TASTE.test(subjects) || PROMINENT_ROMANCE.test(descriptionText))))) {
+    return "fallback";
+  }
   if (!MYSTERY_STORY.test(bookText)) return;
   if (descriptions.some((description) => TEEN_INVESTIGATOR_ROLE.test(description) || TEEN_INVESTIGATOR_ACTION.test(description))) return "teen";
   const hasTeenAudience = TEEN_MYSTERY_AUDIENCE.test(bookText);
+  const hasMysteryGenre = MYSTERY_GENRE.test(normalized([candidate.title, candidate.subtitle, subjects].join(" ")))
+    || /\b(?:teen|ya|young adult) (?:myster(?:y|ies)|detective stor(?:y|ies)|whodunits?)\b/.test(descriptionText);
   const hasProfessionalInvestigator = PROFESSIONAL_DETECTIVE_ROLE.test(subjects)
-    || descriptions.some((description) => PROFESSIONAL_DETECTIVE_ROLE.test(description) || PROFESSIONAL_DETECTIVE_TITLE.test(description));
+    || descriptions.some((description) => PROFESSIONAL_DETECTIVE_ROLE.test(description)
+      || PROFESSIONAL_DETECTIVE_TITLE.test(description) || ADULT_INVESTIGATING_REPORTER.test(description));
   // Conflicting evidence can describe a supporting character, so keep its original position.
   if (hasTeenAudience === hasProfessionalInvestigator) return;
-  return hasTeenAudience ? "teen" : "professional";
+  if (hasProfessionalInvestigator) return "fallback";
+  if (hasMysteryGenre) return "teen";
 }
 
 function prioritizeTeenMysteryPerspective(candidates: ScoredCandidate[], profile: TasteProfile): ScoredCandidate[] {
   if (profile.ageBand !== "teens" || ![...profile.genreFamily, ...profile.themes]
     .some((signal) => signal.weight > 0 && TEEN_MYSTERY_INTEREST.test(normalized(signal.value)))) return candidates;
 
-  const perspectives = candidates.map(teenMysteryPerspective);
+  const disliked = profile.avoidSignals.filter((signal) => signal.weight < 0).map((signal) => normalized(signal.value));
+  const liked = profile.genreFamily.filter((signal) => signal.weight > 0).map((signal) => normalized(signal.value));
+  const avoidFantasyRomance = disliked.some((value) => FANTASY_TASTE.test(value))
+    && disliked.some((value) => ROMANCE_TASTE.test(value))
+    && !liked.some((value) => FANTASY_TASTE.test(value) || ROMANCE_TASTE.test(value));
+  const perspectives = candidates.map((candidate) => teenMysteryPerspective(candidate, avoidFantasyRomance));
   const preferred = candidates.filter((_, index) => perspectives[index] === "teen");
-  const fallback = candidates.filter((_, index) => perspectives[index] === "professional");
+  const fallback = candidates.filter((_, index) => perspectives[index] === "fallback");
   if (!preferred.length || !fallback.length) return candidates;
 
-  // Only exchange slots held by these mysteries. Preserve the score order within
+  // Only exchange slots held by clear matches and mismatches. Preserve score order within
   // each group and the positions of unrelated or ambiguous candidates.
   const mysteries = preferred.concat(fallback);
   let next = 0;
