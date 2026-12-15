@@ -1108,6 +1108,27 @@ function adultOpenLibraryNonNarrativeShapeReasons(candidate: ScoredCandidate, me
   return uniqueSignals(reasons);
 }
 
+
+const ADULT_OPENLIBRARY_GENERIC_WORK_SUBJECT = /^(?:adult|general|general fiction|fiction(?: general)?|novels?|stories|english language|large (?:print|type) books?|accessible books?|protected daisy|in library|(?:fiction )?(?:science fiction|speculative fiction|fantasy|mystery(?: and detective)?|detective(?: and mystery)?|crime|thrillers?|suspense|romance|horror|historical|literary|contemporary|adventure)(?: (?:fiction|novels?|general|suspense))*)$/;
+const ADULT_OPENLIBRARY_MISSING_DESCRIPTION = /^(?:no (?:book )?(?:description|synopsis)(?: is)? available|(?:description|synopsis) (?:not available|unavailable)|cataloguer|n a|none)\b/;
+
+function adultOpenLibraryHasWorkDetails(candidate: ScoredCandidate): boolean {
+  const raw = (candidate.raw || {}) as Record<string, unknown>;
+  const descriptions = [candidate.description, rawOpenLibraryDescription(raw), ...asStringList(raw.first_sentence)];
+  if (descriptions.some((value) => {
+    const text = normalized(value);
+    return text.split(" ").length >= 5 && !ADULT_OPENLIBRARY_MISSING_DESCRIPTION.test(text);
+  })) return true;
+
+  // A title, edition ID and generic genre labels establish a listing, but do
+  // not establish what this particular book is about.
+  const subjects = [raw.subject, raw.subjects, raw.subject_facet, raw.subject_key].flatMap(asStringList);
+  return subjects.some((subject) => {
+    const text = normalized(subject);
+    return Boolean(text) && !ADULT_OPENLIBRARY_GENERIC_WORK_SUBJECT.test(text);
+  });
+}
+
 function adultOpenLibraryMeaningfulTasteEligibility(candidate: ScoredCandidate, profile: TasteProfile): AdultOpenLibraryTasteEligibility {
   if (profile.ageBand !== "adult" || candidate.source !== "openLibrary") {
     return { allowed: true, signals: [], nonTitleSignals: [], rawContentSignals: [], contentSignals: [], contextOnlySignals: [], supplementalSignals: [], meaningfulLikedContentSignals: [], overlappingDislikedContentSignals: [], nonOverlappingLikedContentSignals: [], dislikeOverlapRatio: 0, likedContentFamilies: [], dislikedContentFamilies: [], overlappingDislikedFamilies: [], nonOverlappingLikedFamilies: [], familyDislikeOverlapRatio: 0, likedFamilyWeightByFamily: {}, dislikedFamilyWeightByFamily: {}, netFamilyWeightByFamily: {}, likedItemCountByFamily: {}, dislikedItemCountByFamily: {}, positiveNetFamilies: [], nonPositiveNetFamilies: [], familySupportFieldsByFamily: {}, familySupportEvidenceGroupsByFamily: {}, strongAdultFitSignals: [], narrativeFictionShape: false, narrativeShapeEvidence: [], sparseNarrativeShapeApplied: false, collectionShapeCorroboration: [], puzzleGameShapeReasons: [], nonNarrativeShapeReasons: [], sparseSingleFamilyExceptionConsidered: false, sparseSingleFamilyExceptionAllowed: false, credibleNarrativeGenreSubjectSignals: [], sparseSingleFamilyBibliographicIdentity: [], sparseExceptionIgnoredNonPositiveFamilies: [], sparseExceptionYouthAudienceSignals: [], sparseExceptionYouthAudienceBlocked: false };
@@ -1274,6 +1295,7 @@ function adultOpenLibraryMeaningfulTasteEligibility(candidate: ScoredCandidate, 
   if (nonNarrativeShapeReasons.includes("adult_openlibrary_instructional_writing_artifact")) return { allowed: false, reason: "adult_openlibrary_instructional_writing_artifact", ...resultEvidence };
   if (nonNarrativeShapeReasons.length > 0) return { allowed: false, reason: "adult_openlibrary_non_narrative_or_collection_artifact", ...resultEvidence };
   if (ageBandSuitability <= -2 && strongAdultFitSignals.length === 0) return { allowed: false, reason: "adult_openlibrary_strongly_juvenile_without_adult_fit", ...resultEvidence };
+  if (!adultOpenLibraryHasWorkDetails(candidate)) return { allowed: false, reason: "adult_openlibrary_missing_work_details", ...resultEvidence };
   if (!rawContentSignals.length) return { allowed: false, reason: nonTitleLikedSignals.length ? "adult_openlibrary_context_or_generic_only_metadata_taste" : "adult_openlibrary_title_only_metadata_taste", ...resultEvidence };
   if (likedContentFamilies.length === 1) {
     const family = likedContentFamilies[0];
