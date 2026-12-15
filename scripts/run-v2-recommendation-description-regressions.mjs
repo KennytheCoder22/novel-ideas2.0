@@ -316,6 +316,61 @@ check("space-travel explanations require specific positive evidence on both side
   assert(!recommendationReason({ ...candidate, description: "Children make toy robots in class." }, [martian]).includes("space travel"), "book evidence was missing");
 });
 
+
+check("verified Maze Runner prequels use the book Like even when the synopsis omits the series", () => {
+  const likedBook = { title: "The Maze Runner", bookAuthor: "James Dashner", action: "like" };
+  const hungerGames = { title: "The Hunger Games", action: "like", tags: ["survival"] };
+  const prequel = {
+    title: "The kill order /", source: "localLibrary", creators: ["Dashner, James,"],
+    displayDescription: "Mark and Trina struggle to survive as modern civilization is destroyed by sun flares and mutating diseases.", raw: {},
+  };
+  const reason = recommendationReason(prequel, [hungerGames, likedBook]);
+  assert(reason.includes("You liked “The Maze Runner.”") && reason.includes("a prequel in the Maze Runner series"), "the verified prequel should take precedence over survival");
+  for (const book of [
+    { ...prequel, creators: ["Other Author"] },
+    { ...prequel, title: "The Kill Order / BOOK 2 /" },
+    { ...prequel, displayDescription: "A study guide to The Kill Order." },
+  ]) assert(!recommendationReason(book, [likedBook]).includes("You liked"), "unverified prequel identification");
+  for (const swipe of [
+    { ...likedBook, bookAuthor: undefined },
+    { ...likedBook, action: "dislike" },
+    { ...likedBook, action: "skip" },
+  ]) assert(!recommendationReason(prequel, [swipe]).includes("You liked"), "ineligible prequel Like");
+  const other = { ...prequel, title: "The Fever Code / BOOK 5 /", displayDescription: undefined };
+  assert(recommendationReason(other, [likedBook]).includes("a prequel in the Maze Runner series"), "the other verified prequel should use the same metadata path");
+});
+
+check("creative building Likes match documented inventions and physical builds", () => {
+  const creative = { title: "Creative Galaxy", action: "like", genres: ["Creativity / Art / Expression"], themes: ["building", "art"] };
+  const toyStory = { title: "Toy Story", action: "like", tags: ["friendship"] };
+  const candidate = { title: "An Inventor's Mess", source: "googleBooks", raw: { volumeInfo: {
+    description: "Trixie and her best friend build a robot. Some of their inventions go haywire.",
+  } } };
+  const reason = recommendationReason(candidate, [toyStory, creative]);
+  assert(reason.includes("You liked “Creative Galaxy.”") && reason.includes("build a robot"), "specific building evidence should outrank friendship");
+  assert(recommendationReason({
+    ...candidate, raw: { volumeInfo: { description: "At camp, Trixie can invent whatever she likes." } },
+  }, [creative]).includes("invent whatever"), "explicit invention in a trusted synopsis should support the reason");
+  for (const description of [
+    "They are building a friendship at camp.",
+    "They build a house of cards in their imagination.",
+    "Trixie never builds a robot.",
+    "The market has a display of inventions.",
+    "Perfect for fans of stories about children building machines.",
+  ]) {
+    assert(!recommendationReason({
+      ...candidate, raw: { volumeInfo: { description } },
+    }, [creative]).includes("You liked"), "unsupported invention explanation for " + description);
+  }
+  assert(!recommendationReason(candidate, [{ ...creative, themes: ["world building"] }]).includes("You liked"), "world building is not a making-things signal");
+  assert(!recommendationReason({ ...candidate, description: candidate.raw.volumeInfo.description, raw: { volumeInfo: {} } }, [creative]).includes("You liked"),
+    "a search snippet cannot supply invention evidence");
+  for (const action of ["skip", "dislike"]) {
+    assert(!recommendationReason(candidate, [{ ...creative, action }]).includes("You liked"), action + " supplied invention evidence");
+  }
+});
+
+
 check("all enabled source adapters use existing description metadata", () => {
   assert(sourceFiles.googleBooks.includes("description: description || undefined"), "Google Books description is not forwarded");
   assert(sourceFiles.openLibrary.includes("description,"), "Open Library description is not forwarded");
