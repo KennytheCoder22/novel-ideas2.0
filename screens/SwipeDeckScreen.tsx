@@ -2479,11 +2479,11 @@ function handleLeft(card?: SwipeDeckCard | null) {
     setSessionNonce((n) => n + 1);
   }
 
-  function normalizeRecommenderV2Items(result: RecommendationResultV2, swipes: readonly SwipeSignalV2[]): RecItem[] {
+  function normalizeRecommenderV2Items(result: RecommendationResultV2, swipes: readonly SwipeSignalV2[], ageBand: AgeBandV2): RecItem[] {
     return result.items
       .map((candidate) => ({
       kind: "open_library",
-      whyRecommended: recommendationReason(candidate, swipes),
+      whyRecommended: recommendationReason(candidate, swipes, ageBand),
       doc: {
         key: `/recommender-v2/${candidate.source}/${candidate.sourceId || candidate.id}`,
         title: candidate.title,
@@ -3446,7 +3446,7 @@ function handleLeft(card?: SwipeDeckCard | null) {
         markPhase("v2_after_engine_call", { selected: result.items.length });
         setV2DebugResult(result);
         setV2DebugError("");
-        const normalizedItems = normalizeRecommenderV2Items(result, v2Signals);
+        const normalizedItems = normalizeRecommenderV2Items(result, v2Signals, ageBand);
         const diagnosticResult = applyMiddleGradesFinalPayloadGuard(
           buildV2RecommendationResultForDiagnostics(result, normalizedItems, inputWithHistory),
           inputWithHistory

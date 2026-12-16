@@ -1,4 +1,4 @@
-import type { NormalizedCandidate, SwipeSignalV2 } from "../../app/recommender-v2/types";
+import type { AgeBandV2, NormalizedCandidate, SwipeSignalV2 } from "../../app/recommender-v2/types";
 import { cleanRecommendationDescription } from "./recommendationDescription";
 import { verifiedSeriesWork } from "./verifiedBookSeries";
 
@@ -13,13 +13,15 @@ type Feature = {
   likeTag?: string;
 };
 
+const SPACE_LIKE = /\b(?:outer space|space (?:travel|flight|exploration|survival|station|opera|politics|western)|interstellar|spacecraft|space ?ships?|astronauts?)\b/;
+
 // The book patterns are intentionally narrower than the swipe tags. A generic
 // label such as "adventure" is not enough to make a claim about a book.
 const FEATURES: readonly Feature[] = [
   { label: "racial injustice", like: /\b(?:systemic injustice|racial injustice|racism|social justice|race and justice)\b/, book: /\b(?:justice system differently|racial injustice|racial discrimination|racism|police (?:brutality|shooting))\b/i },
   { label: "competitive sports", like: /\b(?:sports?|football|soccer|basketball|baseball|volleyball|team competition)\b/, book: /\b(?:basketball players?|(?:basketball|football|soccer|baseball|volleyball) team|(?:plays?|playing|play|try out for|go out for) (?:the )?(?:basketball|football|soccer|baseball|volleyball)|(?:varsity|wrestling) team|teen wrestlers|(?:canoe|canoeing) race|go(?:es)? out for the sport)\b/i },
   { label: "young people facing danger", like: /\b(?:survival|high stakes|dystopian)\b/, book: /\b(?:teens?|teenagers?|young \w+)[^.!?]{0,85}\b(?:desperate battle|deadly threat|fight(?:s|ing)? to survive)\b/i },
-  { label: "space travel or life in space", like: /\b(?:outer space|space (?:travel|flight|exploration|survival|station|opera|politics|western)|interstellar|spacecraft|space ?ships?|astronauts?)\b/, book: /\b(?:space ?ships?|spacecraft|space station|astronauts?|outer space|interstellar)\b/i, useStoryEvidence: true },
+  { label: "space travel or life in space", like: SPACE_LIKE, book: /\b(?:space ?ships?|spacecraft|space station|astronauts?|outer space|interstellar)\b/i, useStoryEvidence: true },
 
   {
     label: "inventions or building things",
@@ -172,7 +174,30 @@ function verifiedSeriesReason(candidate: BookDetails, likes: readonly SwipeSigna
   return "You liked “" + liked.title!.trim() + ".” " + detail;
 }
 
-export function recommendationReason(candidate: BookDetails, swipes: readonly SwipeSignalV2[]): string {
+const SPACE_CATALOG_SUBJECT = /^(?:astronauts?|astronautics|space (?:travel|flights?|exploration|stations?)|(?:exploration of )?outer space)(?: in fiction)?$/;
+
+function kidsCatalogSpaceSubject(candidate: BookDetails): string | undefined {
+  const raw = candidate.raw as {
+    rawOpenLibraryDoc?: { subject?: unknown; subject_facet?: unknown };
+    volumeInfo?: { categories?: unknown };
+  } | undefined;
+  const catalogFields = candidate.source === "openLibrary"
+    ? [raw?.rawOpenLibraryDoc?.subject, raw?.rawOpenLibraryDoc?.subject_facet]
+    : candidate.source === "googleBooks" ? [raw?.volumeInfo?.categories] : [];
+  // The provider's own subjects describe this record. Retrieval terms and
+  // inferred themes alone cannot support an explanation.
+  return catalogFields.flatMap((field) => Array.isArray(field) ? field : [])
+    .filter((value): value is string => typeof value === "string")
+    .flatMap((value) => value.split(/\/|,|\s+--\s+/))
+    .map((value) => value.trim())
+    .find((value) => SPACE_CATALOG_SUBJECT.test(normalized(value)));
+}
+
+export function recommendationReason(
+  candidate: BookDetails,
+  swipes: readonly SwipeSignalV2[],
+  ageBand?: AgeBandV2,
+): string {
   const fallback = candidate.source === "localLibrary"
     ? "The library’s catalog details don’t show a specific match to your Likes."
     : "The available book details don’t show a specific match to your Likes.";
@@ -183,7 +208,6 @@ export function recommendationReason(candidate: BookDetails, swipes: readonly Sw
   if (REFERENCE_DESCRIPTION.test(description) || REFERENCE_TITLE.test(candidate.title)) return fallback;
   const verifiedSeries = verifiedSeriesReason(candidate, likes);
   if (verifiedSeries) return verifiedSeries;
-  if (!description) return fallback;
 
   const likedFeatures = likes.map((swipe) => ({
     title: swipe.title!.trim(),
@@ -218,5 +242,13 @@ export function recommendationReason(candidate: BookDetails, swipes: readonly Sw
     }
   }
 
+  if (ageBand === "kids") {
+    const like = likedFeatures.find(({ tags, story, genre }) =>
+      tags.includes("space") || tags.some((tag) => SPACE_LIKE.test(tag)) || SPACE_LIKE.test(story) || SPACE_LIKE.test(genre));
+    if (like) {
+      const subject = kidsCatalogSpaceSubject(candidate);
+      if (subject) return "You liked “" + like.title + ".” This book’s catalog lists “" + subject + "” as a subject.";
+    }
+  }
   return fallback;
 }
