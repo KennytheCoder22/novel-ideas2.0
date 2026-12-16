@@ -381,8 +381,8 @@ export function adultInverseAgeBandEligibility(
     || "",
   );
   const structuredChildPreteenMarkers = structuredAudienceValues.filter((value) =>
-    /^(kids|children|childrens|juvenile|preteens|preteen|middle grades?)$/.test(value)
-    || /\b(picture books?|board books?|early readers?|easy readers?|beginning readers?|leveled readers?|learn to read|read aloud|phonics readers?|juvenile fiction|juvenile literature|children s fiction|children s books|middle grade|chapter books?|elementary school|primary school|kindergarten|preschool|grades?\s*(?:k|1|2|3|4|5|6|7|8)\b)\b/.test(value)
+    /^(kids|children|childrens|children s literature|juvenile|preteens|preteen|middle grades?)$/.test(value)
+    || /\b(picture books?|board books?|early readers?|easy readers?|beginning readers?|leveled readers?|learn to read|read aloud|phonics readers?|juvenile (?:fiction|literature|works|graphic novels?|comics)|children s (?:fiction|books|graphic novels?|comics)|(?:graphic novels?|comics) for (?:children|kids|young readers)|middle grade|chapter books?|elementary school|primary school|kindergarten|preschool|grades?\s*(?:k|1|2|3|4|5|6|7|8)\b)\b/.test(value)
     || /\b(?:ages?|readers aged)\s*(?:[3-9]|1[0-2])\s*(?:to|-|\s+)\s*(?:[4-9]|1[0-5])\b/.test(value)
   );
   const descriptiveChildPreteenMarkers = descriptionValues.filter((value) =>
