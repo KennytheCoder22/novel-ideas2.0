@@ -5,7 +5,7 @@ import { buildComicVineIdentityReport } from "./comicVineIdentity";
 import { normalizeSourceResults } from "./normalize";
 import { buildSearchPlan } from "./searchPlan";
 import { ageSuitabilityScore, scoreCandidates } from "./score";
-import { kidsGoogleBooksPreScoringEligibility, selectRecommendations } from "./select";
+import { kidsGoogleBooksPreScoringEligibility, prioritizeAdultPeriodMysteries, selectRecommendations } from "./select";
 import { annotatePreteenGoogleBooksPublicationIdentity, preteenGoogleBooksPublicationIdentityAudit } from "./preteenGoogleBooksPublicationIdentity";
 import type { PreteenGoogleBooksPublicationIdentityAudit } from "./preteenGoogleBooksPublicationIdentity";
 import { sourceAdapters } from "./sources";
@@ -2065,7 +2065,7 @@ function adultRecoveryRejectedByReason(scored: ScoredCandidate[], selected: Scor
   return rejected;
 }
 
-function capAdultRecoverySelection(selected: ScoredCandidate[], capLimit: number): ScoredCandidate[] {
+function capAdultRecoverySelection(selected: ScoredCandidate[], capLimit: number, profile: TasteProfile): ScoredCandidate[] {
   const protectedInitial = selected.filter(
     (candidate) => candidate.source === "openLibrary" && !isAdultPostFinalRecoveryCandidate(candidate),
   );
@@ -2073,7 +2073,9 @@ function capAdultRecoverySelection(selected: ScoredCandidate[], capLimit: number
   const protectedIds = new Set(protectedInitial.map((c) => c.id));
   const remaining = selected.filter((candidate) => !protectedIds.has(candidate.id));
 
-  return [...protectedInitial, ...remaining].slice(0, capLimit);
+  const retained = [...protectedInitial, ...remaining].slice(0, capLimit);
+  // Source priority determines which books survive the cap. Restore the reader's period mystery order within that slate.
+  return prioritizeAdultPeriodMysteries(retained, profile);
 }
 
 function normalizedTokenText(value: unknown): string {
@@ -3063,7 +3065,7 @@ export async function runRecommenderV2(session: SwipeSessionV2): Promise<Recomme
         rejectedReasons = selection.rejectedReasons;
 
         // Cap Adult recovery selection to min(5, session.limit) after each merge/rescore/reselect iteration
-        const cappedSelected = capAdultRecoverySelection(selected, Math.min(5, session.limit || 10));
+        const cappedSelected = capAdultRecoverySelection(selected, adultPostFinalEligibilityTarget, tasteProfile);
         if (cappedSelected.length !== selected.length) {
           // Record Google Books titles removed by the Open Library priority cap so the stage-lineage
           // diagnostics correctly attribute the drop to this cap rather than showing a generic
