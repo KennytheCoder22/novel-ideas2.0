@@ -148,8 +148,8 @@ check("CSV summary aliases persist into recommendation records", () => {
 });
 
 check("why text uses the same actual swipes as the recommendation run", () => {
-  assert(swipeSource.includes("normalizeRecommenderV2Items(result, v2Signals)"), "presentation did not receive the engine's swipes");
-  assert(swipeSource.includes("recommendationReason(candidate, swipes)"), "card reasons were not generated from the swipes");
+  assert(swipeSource.includes("normalizeRecommenderV2Items(result, v2Signals, ageBand)"), "presentation did not receive the engine's swipes");
+  assert(swipeSource.includes("recommendationReason(candidate, swipes, ageBand)"), "card reasons were not generated from the swipes");
 });
 
 check("YVHS reason connects a specific Like to a detail in the catalog description", () => {
@@ -370,6 +370,32 @@ check("creative building Likes match documented inventions and physical builds",
   }
 });
 
+
+check("K–2 space Likes explain verified catalog subjects when the synopsis is sparse", () => {
+  const wallE = { title: "WALL·E", action: "like", genres: ["Science Fiction"], themes: ["space", "robots"] };
+  const candidate = {
+    title: "Astronauts", source: "openLibrary", displayDescription: '"--Cataloguer.',
+    raw: { rawOpenLibraryDoc: { subject: ["Juvenile fiction", "Astronauts", "Readers (Primary)"] } },
+  };
+  assert(recommendationReason(candidate, [wallE], "kids") ===
+    "You liked “WALL·E.” This book’s catalog lists “Astronauts” as a subject.", "actual catalog subject should support the K–2 reason");
+  assert(recommendationReason({
+    title: "Up and Away", source: "googleBooks",
+    raw: { volumeInfo: { categories: ["Juvenile Nonfiction / Science & Nature / Space Exploration"] } },
+  }, [wallE], "kids").includes("lists “Space Exploration”"), "a verified category should support another space book");
+  assert(!recommendationReason(candidate, [wallE], "teens").includes("You liked"), "catalog fallback should be scoped to Kids");
+  assert(!recommendationReason(candidate, [{ ...wallE, action: "skip" }, { ...wallE, action: "dislike" }], "kids").includes("You liked"),
+    "Skip or Dislike must never become positive evidence");
+  assert(!recommendationReason(candidate, [{ ...wallE, title: "Jurassic Park", themes: ["dinosaurs"] }], "kids").includes("You liked"),
+    "generic sci-fi must not supply a space Like");
+  for (const raw of [
+    { queryText: "astronauts", themes: ["space"], subject: ["Astronauts"] },
+    { rawOpenLibraryDoc: { subject: ["Science fiction", "Personal space", "Office space"] } },
+  ]) {
+    assert(!recommendationReason({ ...candidate, raw }, [wallE], "kids").includes("You liked"),
+      "title, query text, derived labels, and unrelated uses of space must not supply catalog evidence");
+  }
+});
 
 check("all enabled source adapters use existing description metadata", () => {
   assert(sourceFiles.googleBooks.includes("description: description || undefined"), "Google Books description is not forwarded");
