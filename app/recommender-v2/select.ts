@@ -2635,8 +2635,8 @@ function adultPeriodBookType(candidate: ScoredCandidate): "mystery" | "romance" 
   if (period && romance && !hasCase) return "romance";
 }
 
-function prioritizeAdultPeriodMysteries(candidates: ScoredCandidate[], preferPeriodMystery: boolean): ScoredCandidate[] {
-  if (!preferPeriodMystery) return candidates;
+export function prioritizeAdultPeriodMysteries(candidates: ScoredCandidate[], profile: TasteProfile): ScoredCandidate[] {
+  if (!adultPeriodMysteryPreference(profile)) return candidates;
   const types = candidates.map(adultPeriodBookType);
   const mysteries = candidates.filter((_, index) => types[index] === "mystery");
   const romances = candidates.filter((_, index) => types[index] === "romance");
@@ -9346,10 +9346,9 @@ export function selectRecommendations(candidates: ScoredCandidate[], profile: Ta
     ),
     profile,
   );
-  const preferAdultPeriodMystery = adultPeriodMysteryPreference(profile);
   const rankedCandidates = prioritizeAdultPeriodMysteries(
     prioritizeTeenMysteryPerspective(prioritizePreteenFantasyAgeFit(baseRanking, profile), profile),
-    preferAdultPeriodMystery,
+    profile,
   );
   const localLibraryRankedCount = rankedCandidates.filter((candidate) => candidate.source === "localLibrary").length;
   rejectedReasons.local_library_candidates_after_ranking = localLibraryRankedCount;
@@ -9766,7 +9765,7 @@ export function selectRecommendations(candidates: ScoredCandidate[], profile: Ta
   selected = prioritizePreteenFantasyAgeFit(selected, profile);
   selected = prioritizeMiddleGradesReadingLevel(selected, profile);
   selected = prioritizeTeenMysteryPerspective(selected, profile);
-  selected = prioritizeAdultPeriodMysteries(selected, preferAdultPeriodMystery);
+  selected = prioritizeAdultPeriodMysteries(selected, profile);
   addMiddleGradesSlateDiagnostics(selected, rejectedReasons, profile);
   addMiddleGradesSelectionObservability(rankedCandidates, selected, rejectedReasons, profile);
   addKidsSelectionObservability(rankedCandidates, selected, rejectedReasons, profile);
