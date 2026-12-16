@@ -185,6 +185,38 @@ const olderFallback = book("The Forest Circle",
 assert.equal(selectRecommendations(scoreCandidates([olderFallback, meadow], base), base, 1)
   .selected[0]?.title, meadow.title, "Prefer the catalog picture book for the K–2 reader");
 
+const magicReader = profile([ordinaryLike, {
+  action: "like", title: "A Magical Read-Aloud", themes: ["magic"], format: "book",
+}]);
+const laterAdventure = book("The Museum Key",
+  "In their third magical adventure, sixth graders rescue a friend after a museum exhibit comes to life.",
+  { genres: ["Juvenile Fiction", "Fantasy"] });
+const statedOlderAudience = book("The Moonlit Castle",
+  "Friends practice magic in this adventure for ages 8–12.",
+  { genres: ["Juvenile Fiction"] });
+const widerPictureBook = book("Maya's Big Visit",
+  "A picture book for ages 4–8. Maya uses magic to welcome a group of sixth graders to her school.");
+const schoolVisit = book("Milo's Museum Trip",
+  "In an illustrated picture book, a sixth grader shares a magic trick on a museum visit.");
+const fallbackPool = [
+  laterAdventure,
+  { ...laterAdventure, id: "museum-ol", title: "The Museum Door", source: "openLibrary",
+    raw: { subject: ["Juvenile Fiction"] } },
+  statedOlderAudience,
+  widerPictureBook,
+  schoolVisit,
+];
+const fallback = selectRecommendations(scoreCandidates(fallbackPool, magicReader), magicReader);
+assert.deepEqual(new Set(fallback.selected.map(row => row.title)), new Set([widerPictureBook.title, schoolVisit.title]));
+assert.equal(fallback.rejectedReasons.k2_older_middle_grade_fallback, 3,
+  "Older catalog records cannot fill an underfilled K–2 slate across sources.");
+assert.deepEqual(selectRecommendations(scoreCandidates([laterAdventure], magicReader), magicReader).selected, [],
+  "An older continuation cannot become the only fallback.");
+assert.ok(selectRecommendations(scoreCandidates([{ ...laterAdventure, source: "mock", maturityBand: undefined }], profile([
+  { action: "like", title: "Magic Show", themes: ["magic"] },
+], "preteens")), profile([{ action: "like", title: "Magic Show", themes: ["magic"] }], "preteens"))
+  .selected.some(row => row.title === laterAdventure.title), "The fallback age gate applies only to K–2.");
+
 const bathtub = book("Benny's Blocky Bathtub Blunder",
   "In this picture book, two animal friends build a bathtub. It leaks, so they turn their failed design into an invention, a water slide.");
 const gadget = book("The Awesome, Impossible, Unstoppable Gadget",

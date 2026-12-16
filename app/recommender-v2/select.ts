@@ -4325,12 +4325,45 @@ function isKidsCleanFinalCandidate(candidate: ScoredCandidate): boolean {
   return kidsCleanFinalCandidateWithEvidence(candidate).passed;
 }
 
+function kidsOlderMiddleGradeFallbackEvidence(candidate: ScoredCandidate): string[] {
+  // Focused-topic matches already prefer younger editions. This gate protects
+  // general fallback slots where topic or story overlap alone can look strong.
+  if (Number(candidate.scoreBreakdown.kidsFocusedTopicMatch || 0) > 0) return [];
+
+  const text = kidsNonTitleDocumentText(candidate);
+  const raw = (candidate.raw || {}) as Record<string, unknown>;
+  const volume = raw.volumeInfo as Record<string, unknown> | undefined;
+  const work = raw.rawOpenLibraryDoc as Record<string, unknown> | undefined;
+  const audience = normalized([text, raw.audience, raw.readingLevel, volume?.audience, volume?.readingLevel].filter(Boolean).join(" "));
+  if (/\b(?:middle grades?|grades? [3-8] (?:to )?[4-9]|(?:ages?|readers aged) (?:8|9|1[0-2]) (?:to )?(?:10|11|12|13|14|15))\b/.test(audience)) {
+    return ["older_middle_grade_audience"];
+  }
+
+  // A protagonist's grade is weak evidence by itself. Combine it with a long
+  // edition or a continuing series, and allow a clearly labeled younger format.
+  if (kidsHasStrongStoryReaderEvidence(candidate)) return [];
+  if (!/\b(?:fourth|fifth|sixth|seventh|eighth|[4-8]th) graders?\b/.test(text)) return [];
+  const pages = Number(volume?.pageCount || raw.pageCount || work?.number_of_pages_median || 0);
+  if (pages > 100) return ["older_grade_protagonists", "long_edition"];
+  if (/\b(?:second|third|fourth|fifth|sixth) (?:\w+ ){0,8}(?:adventure|novel|installment|volume|book)\b/.test(text)) {
+    return ["older_grade_protagonists", "continuing_series"];
+  }
+  return [];
+}
+
 function kidsCleanFinalCandidateWithEvidence(candidate: ScoredCandidate): {
   passed: boolean;
   reason: string;
   evidence: string[];
   failedCheck: string;
 } {
+  const olderFallbackEvidence = kidsOlderMiddleGradeFallbackEvidence(candidate);
+  if (olderFallbackEvidence.length) {
+    return {
+      passed: false, reason: "k2_older_middle_grade_fallback",
+      evidence: olderFallbackEvidence, failedCheck: "older_middle_grade_audience",
+    };
+  }
   const audienceEligibility = kidsGoogleBooksAudienceEligibility(candidate);
   if (!audienceEligibility.allowed) return { passed: false, reason: "k2_missing_story_picture_reader_relevance", evidence: ["failed_audience_format_gate"], failedCheck: "audience_format_gate" };
   const tasteScore = kidsTasteScore(candidate);
