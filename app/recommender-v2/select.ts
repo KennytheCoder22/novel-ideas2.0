@@ -2515,6 +2515,51 @@ function prioritizePreteenFantasyAgeFit(candidates: ScoredCandidate[], profile: 
   return candidates.map((candidate, index) => ageFits[index] ? ordered[next++] : candidate);
 }
 
+const PRETEEN_COMEDY_TASTE = /\b(?:comedy|humou?r(?:ous)?|funny)\b/;
+const PRETEEN_SUPERNATURAL_TASTE = /\b(?:fantasy|horror|supernatural|paranormal|spooky)\b/;
+const PRETEEN_COMEDY_DOCUMENT = /\b(?:comedy|humou?r(?:ous)?|stand ?up comed(?:y|ians?)|comic misadventures|school pranks|laugh out loud)\b/;
+const PRETEEN_SUPERNATURAL_DOCUMENT = /\b(?:fantasy|magic(?:al)? powers|sorcery|paranormal|supernatural|horror|witches|werewolves|vampires|haunted)\b/;
+const PRETEEN_SERIES_CONTINUATION = /\b(?:sequel to|(?:second|third|fourth|fifth) (?:book|installment|volume)|(?:book|volume|installment) (?:[2-9]|[1-9]\d)|returns? to [a-z0-9 ]{2,65} in (?:this|the) (?:new|latest|next))\b/;
+
+function prioritizePreteenComedyOverSupernaturalSequels(candidates: ScoredCandidate[], profile: TasteProfile): ScoredCandidate[] {
+  if (profile.ageBand !== "preteens") return candidates;
+  const likedSignals = [...profile.genreFamily, ...profile.themes, ...profile.tone];
+  const comedyLikes = new Set(likedSignals.filter((signal) =>
+    signal.weight > 0 && PRETEEN_COMEDY_TASTE.test(normalized(signal.value))).flatMap((signal) => signal.evidence));
+  const supernaturalDislikes = new Set(profile.avoidSignals.filter((signal) =>
+    signal.weight < 0 && PRETEEN_SUPERNATURAL_TASTE.test(normalized(signal.value))).flatMap((signal) => signal.evidence));
+  if (comedyLikes.size < 2 || supernaturalDislikes.size < 2 || likedSignals.some((signal) =>
+    signal.weight > 0 && PRETEEN_SUPERNATURAL_TASTE.test(normalized(signal.value)))) return candidates;
+
+  const classified = candidates.map((candidate) => {
+    if (candidate.source !== "googleBooks" && candidate.source !== "openLibrary") return;
+    const raw = (candidate.raw || {}) as Record<string, unknown>;
+    const volume = raw.volumeInfo as { description?: string } | undefined;
+    const originalWork = (raw.rawOpenLibraryDoc || raw) as Record<string, unknown>;
+    const synopsis = normalized(candidate.source === "googleBooks" ? volume?.description : rawOpenLibraryDescription(originalWork));
+    const subjects = middleGradesCatalogSubjects(candidate);
+    const document = subjects + " " + synopsis;
+    const supernatural = PRETEEN_SUPERNATURAL_DOCUMENT.test(document);
+    if (supernatural && (PRETEEN_SERIES_CONTINUATION.test(synopsis)
+      || /#\s*(?:[2-9]|[1-9]\d)\b/.test(candidate.title)
+      || PRETEEN_SERIES_CONTINUATION.test(normalized(candidate.subtitle)))) return "sequel";
+
+    const preteenAudience = MIDDLE_GRADE_FANTASY_AUDIENCE.test(document)
+      || /\b(?:juvenile fiction|children s fiction|middle school(?:er|ers)?|grades? [4-7])\b/.test(document);
+    if (preteenAudience && !supernatural && !ADULT_READER_METADATA.test(subjects)
+      && !/\b(?:young adult fiction|teen fiction)\b/.test(subjects)
+      && !isOutsideMiddleGradesReadingLevel(candidate) && Number(candidate.scoreBreakdown.avoidSignalPenalty || 0) >= 0
+      && PRETEEN_COMEDY_DOCUMENT.test(document)) return "comedy";
+  });
+
+  const comedy = candidates.filter((_, index) => classified[index] === "comedy");
+  const sequels = candidates.filter((_, index) => classified[index] === "sequel");
+  if (!comedy.length || !sequels.length) return candidates;
+  const ordered = comedy.concat(sequels);
+  let next = 0;
+  return candidates.map((candidate, index) => classified[index] ? ordered[next++] : candidate);
+}
+
 const TEEN_MYSTERY_INTEREST = /\b(?:myster(?:y|ies)|crime|detectives?|whodunits?)\b/;
 const MYSTERY_STORY = /\b(?:myster(?:y|ies)|crime|murder|whodunits?|detectives?|investigat(?:e|es|ing|ion|or)s?)\b/;
 const MYSTERY_GENRE = /\b(?:myster(?:y|ies)|detectives?|whodunits?|crime fiction)\b/;
@@ -9380,7 +9425,10 @@ export function selectRecommendations(candidates: ScoredCandidate[], profile: Ta
     profile,
   );
   const rankedCandidates = prioritizeAdultPeriodMysteries(
-    prioritizeTeenMysteryPerspective(prioritizePreteenFantasyAgeFit(baseRanking, profile), profile),
+    prioritizeTeenMysteryPerspective(
+      prioritizePreteenComedyOverSupernaturalSequels(prioritizePreteenFantasyAgeFit(baseRanking, profile), profile),
+      profile,
+    ),
     profile,
   );
   const localLibraryRankedCount = rankedCandidates.filter((candidate) => candidate.source === "localLibrary").length;
@@ -9796,6 +9844,7 @@ export function selectRecommendations(candidates: ScoredCandidate[], profile: Ta
 
   // Underfill and diversity passes can add fallback titles back to the slate.
   selected = prioritizePreteenFantasyAgeFit(selected, profile);
+  selected = prioritizePreteenComedyOverSupernaturalSequels(selected, profile);
   selected = prioritizeMiddleGradesReadingLevel(selected, profile);
   selected = prioritizeTeenMysteryPerspective(selected, profile);
   selected = prioritizeAdultPeriodMysteries(selected, profile);

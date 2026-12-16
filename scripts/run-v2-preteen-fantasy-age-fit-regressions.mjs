@@ -89,4 +89,56 @@ assert.deepEqual(ranked(fantasyReader, 3, [unrelatedRole, adultAudience, chapter
 const dislikedFantasy = { ...chapterBook, scoreBreakdown: { ...chapterBook.scoreBreakdown, avoidSignalPenalty: -3 } };
 assert.deepEqual(ranked(fantasyReader, 2, [adultLead, dislikedFantasy]), [adultLead.title, chapterBook.title],
   "A clear Dislike prevents fantasy promotion.");
-console.log("PASS: Pre-Teen fantasy age fit, scope, fallback, graphic novels, and dislike handling.");
+const comedyLikes = [
+  { action: "like", title: "Comic Detectives", genres: ["comedy"], format: "graphicNovel" },
+  { action: "like", title: "The Clumsy Team", genres: ["comedy adventure"], format: "movie" },
+];
+const fantasyDislikes = [
+  { action: "dislike", title: "Sorcerer School", genres: ["fantasy adventure friendship"] },
+  { action: "dislike", title: "Magic Island", genres: ["fantasy adventure friendship"] },
+];
+const readerWith = (signals) => buildTasteProfile({ ageBand: "preteens", signals });
+const documented = (text, options = {}) => ({
+  ...options, raw: { volumeInfo: { description: text } },
+});
+const sequelSynopsis = "Two friends return to their town in this new fantasy adventure. Witches and werewolves plan a takeover.";
+const sequel = candidate("A Wand for the Wolves", 30, sequelSynopsis, documented(sequelSynopsis));
+const harmless = candidate("The Clubhouse Caper", 25, "The friends investigate a neighborhood theft.");
+const comedySynopsis = "In this middle grade comedy, two friends put on a stand-up comedy show.";
+const chapterComedy = candidate("Detention with Jokes", 17, comedySynopsis, documented(comedySynopsis));
+const horrorComedy = candidate("Werewolf Jokes #2", 16, "A middle grade comedy about werewolves.",
+  documented("A middle grade comedy about werewolves."));
+const pictureComedy = candidate("Jokes at Naptime", 18, "A funny picture book.", {
+  ...documented("A middle grade comedy with cartoon animals."), genres: ["Picture Books"],
+});
+const queryComedy = candidate("A Very Funny Recess", 19, comedySynopsis, {
+  diagnostics: { queryText: "middle grade comedy" }, raw: { volumeInfo: {} },
+});
+const comedySlate = [sequel, harmless, queryComedy, chapterComedy, horrorComedy, pictureComedy];
+const beforeComedy = comedySlate.map((book) => book.title);
+const comedyAndDislikes = readerWith([...comedyLikes, ...fantasyDislikes]);
+assert.deepEqual(ranked(comedyAndDislikes, 6, comedySlate),
+  [chapterComedy.title, harmless.title, queryComedy.title, sequel.title, horrorComedy.title, pictureComedy.title]);
+assert.deepEqual(ranked(comedyAndDislikes, 2, [sequel, harmless, chapterComedy]), [chapterComedy.title, harmless.title],
+  "A documented age-fit comedy beats a supernatural sequel at the cutoff.");
+assert.equal(ranked(comedyAndDislikes, 1, [sequel])[0], sequel.title, "Keep the sequel when there is no comedy alternative.");
+for (const signals of [
+  comedyLikes,
+  [...comedyLikes, fantasyDislikes[0], { ...fantasyDislikes[1], action: "skip" }],
+  [comedyLikes[0], ...fantasyDislikes],
+  [...comedyLikes, ...fantasyDislikes, { action: "like", title: "Dragon Stories", genres: ["fantasy"] }],
+]) {
+  assert.deepEqual(ranked(readerWith(signals), 6, comedySlate), beforeComedy, "Require consistent positive and negative evidence.");
+}
+const openLibraryComedy = {
+  ...chapterComedy,
+  source: "openLibrary",
+  formats: ["graphicNovel"],
+  raw: { rawOpenLibraryDoc: { description: { value: comedySynopsis } } },
+};
+assert.deepEqual(ranked(comedyAndDislikes, 2, [sequel, openLibraryComedy]), [openLibraryComedy.title, sequel.title],
+  "Verified Open Library comic metadata can outrank a Google Books supernatural sequel.");
+const comedyOutsideAge = candidate("Adult Comedy Tour", 16, "A middle grade comedy featured in a retrospective.",
+  { ...documented("A middle grade comedy featured in a retrospective."), genres: ["Adult Fiction"] });
+assert.equal(ranked(comedyAndDislikes, 1, [sequel, comedyOutsideAge])[0], sequel.title);
+console.log("PASS: Pre-Teen age fit and evidence-backed fantasy and comedy ranking.");
