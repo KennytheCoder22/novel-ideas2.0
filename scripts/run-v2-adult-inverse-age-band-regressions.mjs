@@ -204,4 +204,41 @@ for (const ageBand of ["kids", "preteens", "teens"]) {
   assert.equal(result.rejectedReasons.adult_inverse_age_band_ya_without_adult_crossover_evidence || 0, 0);
 }
 
+
+const catalogChildrenComic = candidate("A Comic-Making Club", {
+  source: "openLibrary",
+  genres: ["Graphic novels", "Adventure"],
+  description: "Young frogs share the comics they draw in class, and their teacher helps them find their own creative voices.",
+  formats: ["graphicNovel"],
+  raw: { subject: ["Children's literature", "Graphic novels", "Humor", "Adventure"] },
+});
+const catalogComicAudit = adultInverseAgeBandEligibility(catalogChildrenComic, adultProfile);
+assert.equal(catalogComicAudit.reason, "adult_inverse_age_band_child_preteen_metadata");
+assert.ok(catalogComicAudit.youthEvidence.some(evidence => evidence.includes("children s literature")));
+
+const youngReaderComic = candidate("The Moonlight Workshop", {
+  genres: ["Comics & Graphic Novels for Children"],
+  formats: ["graphicNovel"],
+});
+assert.equal(adultInverseAgeBandEligibility(youngReaderComic, adultProfile).allowed, false);
+assert.equal(adultInverseAgeBandEligibility(catalogChildrenComic, profile("preteens")).allowed, true);
+
+const adultGraphicNovel = candidate("The Missing Manuscript", {
+  formats: ["graphicNovel"],
+  genres: ["Comics & Graphic Novels / Crime & Mystery"],
+  description: "A detective investigates a publisher's missing archive of children's literature.",
+  score: -0.5,
+});
+const underfilled = selectRecommendations([
+  { ...catalogChildrenComic, score: -0.25, rejectedReasons: [] },
+  adultGraphicNovel,
+], adultProfile, 5);
+assert.deepEqual(underfilled.selected.map(book => book.title), [adultGraphicNovel.title],
+  "Adult low-score fallback can return an eligible adult comic while the cataloged children's comic stays excluded.");
+assert.equal(underfilled.rejectedReasons.adult_inverse_age_band_child_preteen_metadata, 1);
+assert.equal(underfilled.rejectedReasons.accepted_low_score_rescue, 1);
+assert.deepEqual(selectRecommendations([
+  { ...catalogChildrenComic, score: -0.25, rejectedReasons: [] },
+], adultProfile, 5).selected, [], "A child-only pool should not fill an empty Adult slate.");
+
 console.log("PASS Adult inverse age-band regressions");
