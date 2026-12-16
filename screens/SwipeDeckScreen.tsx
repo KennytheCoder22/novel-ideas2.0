@@ -294,9 +294,27 @@ function swipeHistoryToV2Signals(entries: SwipeHistoryEntry[]): SwipeSignalV2[] 
   return entries.map((entry) => {
     const card: any = entry.card || {};
     const tags = Array.isArray(card.tags) ? card.tags.map((tag: unknown) => String(tag || "").trim()).filter(Boolean) : [];
-    const bareTags = tags.map((tag: string) => tag.replace(/^[a-zA-Z]+:/, "").replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase());
+    const toneTag = /^(tone|mood|vibe):/i;
+    const toneValues = [
+      ...tags.filter((tag: string) => toneTag.test(tag)).map((tag: string) => tag.replace(toneTag, "")),
+      ...(Array.isArray(card.output?.vibes) ? card.output.vibes : []),
+      ...(Array.isArray(card.semantic?.toneTraits) ? card.semantic.toneTraits : []),
+    ];
+    const tonesByKey = new Map<string, string>();
+    const normalizeTone = (value: string) =>
+      value.toLowerCase().replace(/[_\s]+/g, " ").trim();
+    const toneKey = (value: string) => value.replace(/[-\s]+/g, " ").trim();
+    for (const value of toneValues) {
+      if (typeof value !== "string") continue;
+      const tone = normalizeTone(value);
+      if (tone && !tonesByKey.has(toneKey(tone))) tonesByKey.set(toneKey(tone), tone);
+    }
+    // Do not also score a tone recorded as an unprefixed legacy tag as a theme.
+    const bareTags = tags
+      .filter((tag: string) => !toneTag.test(tag)
+        && (/^[a-zA-Z]+:/.test(tag) || !tonesByKey.has(toneKey(normalizeTone(tag)))))
+      .map((tag: string) => tag.replace(/^[a-zA-Z]+:/, "").replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase());
     const genres = [card.genre, ...tags.filter((tag: string) => /^genre:/i.test(tag)).map((tag: string) => tag.replace(/^genre:/i, ""))].map((value) => String(value || "").trim()).filter(Boolean);
-    const tones = tags.filter((tag: string) => /^(tone|mood):/i.test(tag)).map((tag: string) => tag.replace(/^(tone|mood):/i, ""));
     const themes = tags.filter((tag: string) => /^(theme|setting|stakes|graphicNovel):/i.test(tag)).map((tag: string) => tag.replace(/^(theme|setting|stakes|graphicNovel):/i, ""));
     const characterDynamics = tags.filter((tag: string) => /^(character|relationship|dynamic):/i.test(tag)).map((tag: string) => tag.replace(/^(character|relationship|dynamic):/i, ""));
     return {
@@ -311,7 +329,7 @@ function swipeHistoryToV2Signals(entries: SwipeHistoryEntry[]): SwipeSignalV2[] 
       format: formatFromTagsForV2(tags),
       tags: bareTags,
       genres,
-      tones,
+      tones: [...tonesByKey.values()],
       themes,
       characterDynamics,
       weight: entry.direction === "skip" ? 0 : 1,
