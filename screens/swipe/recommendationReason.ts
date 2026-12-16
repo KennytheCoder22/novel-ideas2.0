@@ -193,6 +193,27 @@ function kidsCatalogSpaceSubject(candidate: BookDetails): string | undefined {
     .find((value) => SPACE_CATALOG_SUBJECT.test(normalized(value)));
 }
 
+const SPACE_STORY = /\b(?:(?:travel(?:s|ed|led|ing|ling)?|journey(?:s|ed|ing)?|flies|fly(?:ing)?|flew|launch(?:es|ed|ing)?)(?: (?:to|into|through) (?:outer )?space| (?:to|into) (?:earth )?orbit)|(?:mission|voyage) (?:to|into|through) (?:outer )?space)\b/i;
+const OTHER_WORK_REFERENCE = /\b(?:(?:author|creator)s? of|(?:sequel|prequel|follow[- ]up|companion) to)\b[^,;:—]*$/i;
+
+function kidsCatalogSpaceStory(candidate: BookDetails, description: string, likedTitle: string): string | undefined {
+  const raw = candidate.raw as { rawOpenLibraryDoc?: { description?: string | { value?: string } } } | undefined;
+  const docDescription = raw?.rawOpenLibraryDoc?.description;
+  const synopsis = candidate.source === "googleBooks"
+    ? description // actualDescription reads the volume description and ignores search snippets.
+    : candidate.source === "openLibrary"
+      ? cleanRecommendationDescription(typeof docDescription === "string" ? docDescription : docDescription?.value)
+      : "";
+  if (!synopsis || REFERENCE_DESCRIPTION.test(synopsis)) return;
+  for (const sentence of descriptionSentences(synopsis)) {
+    if (isPromotional(sentence)) continue;
+    const match = SPACE_STORY.exec(sentence);
+    if (!match || isNegated(sentence, match.index)) continue;
+    if (OTHER_WORK_REFERENCE.test(sentence.slice(0, match.index))) continue;
+    return storyQuote(likedTitle, sentence, match);
+  }
+}
+
 export function recommendationReason(
   candidate: BookDetails,
   swipes: readonly SwipeSignalV2[],
@@ -248,6 +269,8 @@ export function recommendationReason(
     if (like) {
       const subject = kidsCatalogSpaceSubject(candidate);
       if (subject) return "You liked “" + like.title + ".” This book’s catalog lists “" + subject + "” as a subject.";
+      const story = kidsCatalogSpaceStory(candidate, description, like.title);
+      if (story) return story;
     }
   }
   return fallback;
