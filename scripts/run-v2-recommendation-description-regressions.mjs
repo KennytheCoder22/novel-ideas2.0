@@ -397,6 +397,41 @@ check("K–2 space Likes explain verified catalog subjects when the synopsis is 
   }
 });
 
+check("K–2 space Likes use documented story action when the catalog category is generic", () => {
+  const spaceLike = { title: "WALL·E", action: "like", genres: ["Science Fiction"], themes: ["space", "robots"] };
+  const description = "The author was an astronaut. A little mouse dreams of traveling to outer space.";
+  const candidate = { title: "A Tiny Space Adventure", source: "googleBooks",
+    raw: { volumeInfo: { description, categories: ["Juvenile Fiction"] } } };
+  const reason = recommendationReason(candidate, [spaceLike], "kids");
+  assert(reason === "You liked “WALL·E.” The description says, “A little mouse dreams of traveling to outer space.”",
+    "quote the story’s travel rather than the author’s background");
+  assert(recommendationReason({
+    title: "The Star Crew", source: "openLibrary",
+    raw: { rawOpenLibraryDoc: { description: { value: "The crew launches into orbit." } } },
+  }, [spaceLike], "kids").includes("The crew launches into orbit"), "original Open Library synopsis should support a match");
+  assert(!recommendationReason(candidate, [spaceLike], "teens").includes("You liked"), "the new fallback should be scoped to Kids");
+  for (const synopsis of [
+    "A book by a retired astronaut and space shuttle commander.",
+    "Perfect for fans of stories about mice who travel to outer space.",
+    "A follow-up to The Fly Who Flew to Space, this book follows a fly on an undersea adventure.",
+    "The children never travel to outer space.",
+    "They travel through an open workspace.",
+  ]) {
+    assert(!recommendationReason({ ...candidate, raw: { volumeInfo: { description: synopsis } } }, [spaceLike], "kids").includes("You liked"),
+      "unsupported space explanation for " + synopsis);
+  }
+  for (const source of ["googleBooks", "openLibrary"]) {
+    assert(!recommendationReason({ ...candidate, source, description, raw: { queryText: "travel to outer space" } }, [spaceLike], "kids").includes("You liked"),
+      "only the provider's catalog synopsis can supply new space evidence");
+  }
+  for (const swipe of [
+    { ...spaceLike, action: "skip" }, { ...spaceLike, action: "dislike" },
+    { ...spaceLike, title: "Jurassic Park", themes: ["dinosaurs"] },
+  ]) {
+    assert(!recommendationReason(candidate, [swipe], "kids").includes("You liked"), "a space reason requires a specific space Like");
+  }
+});
+
 check("all enabled source adapters use existing description metadata", () => {
   assert(sourceFiles.googleBooks.includes("description: description || undefined"), "Google Books description is not forwarded");
   assert(sourceFiles.openLibrary.includes("description,"), "Open Library description is not forwarded");
