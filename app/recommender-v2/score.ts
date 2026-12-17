@@ -1,23 +1,6 @@
 import { kidsBookMatchesFocusedTopic, likedKidsFocusedTopics } from "./kidsFocusedTopics";
 import type { NormalizedCandidate, ScoredCandidate, TasteProfile, WeightedSignalV2 } from "./types";
 
-function candidateText(candidate: NormalizedCandidate): string {
-  return [
-    candidate.title,
-    candidate.subtitle,
-    candidate.description,
-    ...candidate.creators,
-    ...candidate.genres,
-    ...candidate.themes,
-    ...candidate.tones,
-    ...candidate.characterDynamics,
-    ...candidate.formats,
-    String(candidate.diagnostics?.queryText || ""),
-    String(candidate.diagnostics?.queryFamily || ""),
-    ...(Array.isArray(candidate.diagnostics?.facets) ? candidate.diagnostics.facets.map(String) : []),
-  ].join(" ").toLowerCase();
-}
-
 function normalized(value: unknown): string {
   return String(value || "").toLowerCase().replace(/[^a-z0-9\s-]/g, " ").replace(/\s+/g, " ").trim();
 }
@@ -504,6 +487,13 @@ export function ageSuitabilityScore(candidate: NormalizedCandidate, profile: Tas
     if (/\b(juvenile fiction|children'?s books?|easy readers?|middle grade|rainbow magic)\b/.test(text)) return -2;
     return 0.5;
   }
+  if (profile.ageBand === "preteens" && candidate.source === "googleBooks") {
+    // Count explicit audience evidence only when the catalog and synopsis agree.
+    const raw = candidate.raw as { volumeInfo?: { categories?: string[]; description?: string } } | undefined;
+    const volume = raw?.volumeInfo;
+    if (Array.isArray(volume?.categories) && volume.categories.some(category => /\bjuvenile fiction\b/i.test(category))
+      && /\bmiddle[- ](?:grade|school) (?:graphic )?(?:novel|fiction|fantasy|adventure|series|mystery|story|comedy)\b/i.test(volume.description || "")) return 1.5;
+  }
   if (profile.ageBand !== "teens") return 0.25;
   const normalizedTitle = normalized(candidate.title);
   if (/\b(lolita|nabokov|erotic|erotica|pornography|incest|sexual abuse)\b/.test(text)) return -6;
@@ -513,21 +503,6 @@ export function ageSuitabilityScore(candidate: NormalizedCandidate, profile: Tas
   if (candidate.publicationYear && candidate.publicationYear >= 2000) return 0.8;
   if (candidate.publicationYear && candidate.publicationYear >= 1950) return 0.35;
   return -0.5;
-}
-
-function meaningfulTokens(value: string): string[] {
-  return normalized(value).split(" ").filter((token) => token.length >= 4 && !/^(young|adult|book|novel|story|fiction)$/.test(token));
-}
-
-function querySpecificityScore(candidate: NormalizedCandidate): number {
-  const query = String(candidate.diagnostics?.queryText || "");
-  const queryTokens = meaningfulTokens(query);
-  if (!queryTokens.length) return 0;
-  const itemTokens = new Set(meaningfulTokens([candidate.title, candidate.subtitle, candidate.description, ...candidate.genres, ...candidate.themes].join(" ")));
-  const matches = queryTokens.filter((token) => itemTokens.has(token));
-  let score = Math.min(1, matches.length * 0.25);
-  if (/^(young adult fantasy|fantasy|mystery novel)$/i.test(query.trim()) && matches.length <= 1) score -= 0.6;
-  return score;
 }
 
 function comicVineLowInformationQualityPenalty(candidate: NormalizedCandidate): number {
@@ -586,25 +561,16 @@ function genericLowInformationTitlePenalty(candidate: NormalizedCandidate): numb
 }
 
 function sourceQualityRelevanceScore(candidate: NormalizedCandidate, profile: TasteProfile, genreMatches: WeightedSignalV2[], positiveMatches: WeightedSignalV2[]): number {
-  const metadataText = candidateMetadataText(candidate);
-  const adultOpenLibrary = candidate.source === "openLibrary" && profile.ageBand === "adult";
-  const openLibraryMetadataOnlyEvidence = candidate.source === "openLibrary"
-    && (profile.ageBand === "preteens" || profile.ageBand === "teens" || profile.ageBand === "adult");
-  const adultGoogleBooksMetadataOnlyEvidence = candidate.source === "googleBooks" && profile.ageBand === "adult";
-  const adultKitsuMetadataOnlyEvidence = candidate.source === "kitsu" && profile.ageBand === "adult";
-  const adultComicVineMetadataOnlyEvidence = candidate.source === "comicVine" && profile.ageBand === "adult";
-  const text = openLibraryMetadataOnlyEvidence || adultGoogleBooksMetadataOnlyEvidence || adultKitsuMetadataOnlyEvidence || adultComicVineMetadataOnlyEvidence
-    ? metadataText
-    : candidateText(candidate);
+  const text = candidateMetadataText(candidate);
   const normalizedTitle = normalized(candidate.title);
   const raw = (candidate.raw || {}) as Record<string, unknown>;
   const metadataCount = candidate.genres.length + candidate.themes.length;
   const authorCount = candidate.creators.length;
   const uniqueSubjectCount = new Set([...candidate.genres, ...candidate.themes].map(normalized)).size;
   const titleWordCount = normalizedTitle.split(" ").filter(Boolean).length;
-  const strongTeenMetadata = hasStrongTeenMetadata(metadataText);
-  const strongGenreMetadata = hasStrongGenreMetadata(metadataText);
-  let score = adultOpenLibrary ? 0 : querySpecificityScore(candidate);
+  const strongTeenMetadata = hasStrongTeenMetadata(text);
+  const strongGenreMetadata = hasStrongGenreMetadata(text);
+  let score = 0;
   if (candidate.creators.length > 0) score += 0.4;
   else score -= 1;
   if (candidate.sourceUrl) score += 0.2;
@@ -676,7 +642,6 @@ export function scoreCandidates(candidates: NormalizedCandidate[], profile: Tast
   const repeatedRomancePenalty = adultRepeatedRomanceDislikePenalty(profile);
   const kidsFocusedTopics = likedKidsFocusedTopics(profile);
   return candidates.map((candidate) => {
-    const fullText = candidateText(candidate);
     const metadataText = candidateMetadataText(candidate);
     const matchedSignals: string[] = [];
     const scoreBreakdown: Record<string, number> = { base: 1 };
@@ -688,21 +653,9 @@ export function scoreCandidates(candidates: NormalizedCandidate[], profile: Tast
     const adultGoogleBooks = profile.ageBand === "adult" && candidate.source === "googleBooks";
     const adultKitsu = profile.ageBand === "adult" && candidate.source === "kitsu";
     const adultComicVine = profile.ageBand === "adult" && candidate.source === "comicVine";
-    const adultNyt = profile.ageBand === "adult" && candidate.source === "nyt";
     const localLibrary = candidate.source === "localLibrary";
-    const metadataOnlyEvidence = middleGradesOpenLibrary
-      || kidsOpenLibrary
-      || teenOpenLibrary
-      || adultOpenLibrary
-      || adultGoogleBooks
-      || adultKitsu
-      || adultComicVine
-      || adultNyt;
-    const text = localLibrary
-      ? localLibraryTasteText(candidate)
-      : metadataOnlyEvidence
-        ? metadataText
-        : fullText;
+    // Search provenance explains how the record arrived, never what the reader liked.
+    const text = localLibrary ? localLibraryTasteText(candidate) : metadataText;
     const adultGoogleBooksFields = adultGoogleBooks ? candidateMetadataFields(candidate) : [];
     const adultGoogleBooksSignalTrace: AdultGoogleBooksSignalMatchTrace[] = [];
     const matchSignals = (signals: WeightedSignalV2[], signalBucket: string): WeightedSignalV2[] => adultGoogleBooks
@@ -736,17 +689,19 @@ export function scoreCandidates(candidates: NormalizedCandidate[], profile: Tast
         value === "horror" ? intenseHorror || /\bhorror\b/.test(text) : signalPresentInText(text, value))
       : matchSignals(profile.avoidSignals, "avoidSignals");
     const positiveMatches = [...themeMatches, ...toneMatches, ...characterMatches, ...formatMatches];
-    const fullPositiveMatches = [...signalMatches(fullText, profile.themes), ...signalMatches(fullText, profile.tone), ...signalMatches(fullText, profile.characterDynamics), ...signalMatches(fullText, profile.formatPreference)];
     const rawTasteMatchCount = rawGenreMatches.length + rawThemeMatches.length + rawToneMatches.length + rawCharacterMatches.length + rawFormatMatches.length;
     const genericOnlyTasteMatch = (middleGradesOpenLibrary || kidsOpenLibrary) && rawTasteMatchCount > 0 && genreMatches.length + positiveMatches.length === 0;
-    const removedQueryTextSignals = metadataOnlyEvidence
-      ? [...signalMatches(fullText, profile.genreFamily), ...fullPositiveMatches]
-        .filter((signal) => ![...genreMatches, ...positiveMatches].some((kept) => normalized(kept.value) === normalized(signal.value)))
-        .filter((signal) => middleGradesOpenLibrary
-          ? !isMiddleGradesGenericTasteSignal(signal)
-          : kidsOpenLibrary
-            ? !isKidsGenericTasteSignal(signal)
-            : true)
+    // Audit excluded retrieval-only signals separately. Never feed these back into ranking.
+    const retrievalText = [
+      candidate.diagnostics?.queryText,
+      candidate.diagnostics?.queryFamily,
+      ...(Array.isArray(candidate.diagnostics?.facets) ? candidate.diagnostics.facets : []),
+    ].join(" ").toLowerCase().trim();
+    const removedQueryTextSignals = retrievalText
+      ? filterGenericMatches(signalMatches(retrievalText, [
+          ...profile.genreFamily, ...profile.themes, ...profile.tone,
+          ...profile.characterDynamics, ...profile.formatPreference,
+        ])).filter((signal) => !signalPresentInText(text, normalized(signal.value)))
         .map((signal) => signal.value)
       : [];
     const googleBooksNarrativeEvidence = adultGoogleBooks ? adultGoogleBooksNarrativeEvidence(candidate) : { score: 0, signals: [] };
