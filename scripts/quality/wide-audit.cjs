@@ -2,12 +2,13 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { read, digest } = require('./fixtures.cjs');
-const [input, prior, wide, destination] = process.argv.slice(2);
-assert(destination, 'Usage: node wide-audit.cjs INPUTS PRIOR_SEMANTIC WIDE_SEMANTIC NEW_CSV');
+const [input, prior, wide, destination, refill] = process.argv.slice(2);
+assert(destination, 'Usage: node wide-audit.cjs INPUTS PRIOR_SEMANTIC WIDE_SEMANTIC NEW_CSV [REFILL]');
 const { sourceHash, ...data } = read(input);
 assert.equal(digest(data), sourceHash);
-const old = read(prior), next = read(wide);
-for (const run of [old, next]) {
+const original = read(prior), expanded = read(wide);
+const old = refill ? expanded : original, next = refill ? read(refill) : expanded;
+for (const run of new Set([original, expanded, next])) {
   assert.equal(run.sourceHash, sourceHash);
   assert.equal(run.method, 'semantic');
   assert.deepEqual(Object.keys(run.study), Object.keys(data.sessions));
@@ -37,15 +38,34 @@ function apply(run, grades) {
 }
 const first = require('./semantic-grades.json');
 assert.equal(first.length, 16);
-apply(old, first);
-apply(next, require('./wide-grades.json'));
+apply(original, first);
+apply(expanded, require('./wide-grades.json'));
+if (refill) apply(next, require('./refill-grades.json'));
 
-const rows = [['scope','session','keyword @5','prior @5','expanded @5','lost strong titles','new weak titles',
-  'fewer strong','later first strong','shorter list','prior top five','expanded top five']];
+if (refill) {
+  for (const passes of [1, 2, 3, Infinity]) {
+    const totals = { books: 0, strong: 0, weak: 0, withStrong: 0 };
+    for (const [k, row] of Object.entries(next.study)) {
+      const retained = row.rounds.slice(0, passes).at(-1).kept;
+      const list = [...row.before.list, ...retained];
+      if (passes === Infinity) assert.deepEqual(list, row.filled.list);
+      const marks = list.slice(0, 5).map(t => labels.get(id(k, t)));
+      totals.books += list.length;
+      totals.strong += marks.filter(g => g === 'S').length;
+      totals.weak += marks.filter(g => g === 'W').length;
+      if (marks.includes('S')) totals.withStrong++;
+    }
+    console.log('passes', Number.isFinite(passes) ? passes : 'all', totals);
+  }
+}
+
+const rows = [['scope','session','keyword @5','prior @5','candidate @5','lost strong titles','new weak titles',
+  'fewer strong','later first strong','shorter list','prior top five','candidate top five']];
 for (const scope of ['study','provider']) {
   const totals = ['','',''], flags = {};
   for (const [k, r] of Object.entries(next[scope])) {
     const prev = old[scope][k];
+    if (refill) assert.equal(r.catalog, prev.catalog);
     assert.deepEqual(r.keyword, prev.keyword);
     assert.deepEqual(r.before, prev.before);
     for (const v of [r, prev]) assert.deepEqual(v.filled.list, [...v.before.list, ...v.added]);

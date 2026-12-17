@@ -1,6 +1,7 @@
 // Run only in a fresh Node process. All providers are local fixture transports.
 const assert = require('node:assert/strict');
 const { fillVacancies } = require('./expansion-policy.cjs');
+const { reserve, refill } = require('./refill.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 const { read, digest, loadStudy } = require('./fixtures.cjs');
@@ -81,12 +82,11 @@ for (const [id, responses] of Object.entries(google)) {
   }
 }
 
-async function run(key, scope, expanded) {
+async function run(key, scope, additions) {
   const id = key.split('/')[1];
   const [ageBand, deckKey] = scopeById[id[0]];
   const { band, votes } = data.sessions[key];
-  const { keyword, extra } = plan[scope][key];
-  const additions = expanded ? extra : [];
+  const { keyword } = plan[scope][key];
   const local = id.startsWith('Y');
   const used = new Set(), missing = new Set(), scored = new Map(), original = [], admitted = [];
   const source = local ? 'localLibrary' : 'googleBooks';
@@ -169,18 +169,30 @@ async function run(key, scope, expanded) {
 }
 
 async function compare(key, scope) {
-  const control = await run(key, scope, false);
-  const trial = await run(key, scope, true);
-  assert.deepEqual(trial.original, control.original, key + ' keyword retrieval changed');
-  for (const [title, value] of Object.entries(control.scores)) {
-    assert.equal(trial.scores[title], value, key + ' keyword score changed for ' + title);
+  const control = await run(key, scope, []);
+  const { keyword, queue, extra: initial } = plan[scope][key];
+  async function evaluate(titles) {
+    const result = await run(key, scope, titles);
+    assert.deepEqual(result.original, control.original, key + ' keyword retrieval changed');
+    for (const [title, value] of Object.entries(control.scores)) {
+      assert.equal(result.scores[title], value, key + ' keyword score changed for ' + title);
+    }
+    return result;
   }
-  const { keyword, extra } = plan[scope][key];
+  const { band, votes } = data.sessions[key];
+  const metadata = title => band === 'YVHS Teens' ? supplementSchool.get(title)
+    : (volumes.get(ref(band, title)) || publicRows.get(ref(band, title)))?.volumeInfo;
+  const rated = votes.filter(v => ['like', 'dislike'].includes(v.action)).map(v => v.title);
+  const pool = queue && reserve(queue, [...keyword, ...rated], metadata);
+  const { trial, extra, rounds, kept } = pool ? await refill(control.list, pool.titles, evaluate)
+    : { trial: await evaluate(initial), extra: initial };
   assert(extra.length <= 3 && extra.every(t => !keyword.includes(t)));
   if (scope === 'provider') {
     assert.deepEqual(keyword, google[key.split('/')[1]].flatMap(r => r.rows.map(x => x.volumeInfo.title).filter(Boolean)));
   }
-  const extended = fillVacancies(control.list, trial.list, new Set(trial.admitted));
+  const eligible = fillVacancies(control.list, trial.list, new Set(trial.admitted));
+  const extended = kept ? control.list.concat(kept) : eligible;
+  assert.deepEqual([...extended].sort(), [...eligible].sort());
   assert.deepEqual(extended.slice(0, control.list.length), control.list);
   const added = extended.slice(control.list.length);
   assert(added.every(t => extra.includes(t) && Number.isFinite(trial.scores[t])));
@@ -192,7 +204,7 @@ async function compare(key, scope) {
   }
   const before = summary(control.list), after = summary(trial.list);
   const filled = summary(extended);
-  return { before, after, filled, added, keyword, catalog: plan[scope][key].catalog,
+  return { before, after, filled, added, keyword, rounds, duplicates: pool?.duplicates, catalog: plan[scope][key].catalog,
     filledGained: filled.strong.filter(t => !before.strong.includes(t)),
     filledNewWeak: filled.weak.filter(t => !before.weak.includes(t)), keywordCount: keyword.length, admittedKeywords: control.original,
     unlocated: key.split('/')[1].startsWith('Y') ? [...keyword.filter(t => !school.has(t)), ...extra.filter(t => !supplementSchool.has(t))] : [],
