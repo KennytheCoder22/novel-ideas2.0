@@ -30,6 +30,7 @@ function rank({ band, signals, books }) {
   const ageBand = { 'K–2': 'kids', 'Pre-Teens': 'preteens', Teens: 'teens',
     Adults: 'adult', 'YVHS Teens': 'teens' }[band];
   assert(ageBand);
+  signals = require("./restoreTraits.cjs").restoreTraits(ageBand, signals);
   const profile = buildTasteProfile({ ageBand, signals, localLibraryCurationTrusted: local });
   // Only common fields available across every historical capture. Source is a proxy.
   const candidates = books.map(({ id, title, synopsis }) => ({

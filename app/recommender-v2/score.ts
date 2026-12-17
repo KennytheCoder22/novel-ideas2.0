@@ -1,4 +1,5 @@
-import { seriesEntryReason, seriesRankingScore } from "./seriesEntry";
+import { seriesEntryReason } from "./seriesEntry";
+import { rankingScore, storyMatch } from "./storyPreferences";
 import { kidsBookMatchesFocusedTopic, likedKidsFocusedTopics } from "./kidsFocusedTopics";
 import type { NormalizedCandidate, ScoredCandidate, TasteProfile, WeightedSignalV2 } from "./types";
 
@@ -757,6 +758,7 @@ export function scoreCandidates(candidates: NormalizedCandidate[], profile: Tast
       diagnostics: {
         ...candidate.diagnostics,
         seriesEntryReason: seriesEntryReason(candidate, profile),
+        storyMatch: storyMatch(profile.storyPreferences, candidate.description),
         localCollectionTieBreakOrder: candidate.diagnostics.localCollectionTieBreakOrder,
         queryTextSignalsRemovedFromTasteMatch: removedQueryTextSignals,
         localLibraryTitleExcludedFromTasteMatch: localLibrary || undefined,
@@ -803,7 +805,7 @@ export function scoreCandidates(candidates: NormalizedCandidate[], profile: Tast
       },
     };
   }).sort((a, b) => {
-    const delta = seriesRankingScore(b) - seriesRankingScore(a);
+    const delta = rankingScore(b) - rankingScore(a);
     if (delta) return delta;
     if (a.source === "localLibrary" && b.source === "localLibrary") {
       const aTieBreak = Number(a.diagnostics?.localCollectionTieBreakOrder);

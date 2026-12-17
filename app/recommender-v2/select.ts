@@ -1,4 +1,4 @@
-import { seriesRankingScore } from "./seriesEntry";
+import { rankingScore } from "./storyPreferences";
 import { kidsBookMatchesFocusedTopic, likedKidsFocusedTopics } from "./kidsFocusedTopics";
 import type { NormalizedCandidate, ScoredCandidate, TasteProfile } from "./types";
 import { semanticSignalMatchedFieldsByField, signalPresentInText } from "./score";
@@ -2694,7 +2694,7 @@ export function prioritizeAdultPeriodMysteries(candidates: ScoredCandidate[], pr
 
 function middleGradesSelectionScore(candidate: ScoredCandidate, profile: TasteProfile): number {
   if (profile.ageBand !== "preteens") return candidate.score;
-  return seriesRankingScore(candidate) + (middleGradesRouteAlignmentScore(candidate) * 1.2) - (middleGradesFallbackPenalty(candidate) * 1.4);
+  return rankingScore(candidate) + (middleGradesRouteAlignmentScore(candidate) * 1.2) - (middleGradesFallbackPenalty(candidate) * 1.4);
 }
 
 function middleGradesTasteAlignment(candidate: ScoredCandidate): number {
@@ -2713,16 +2713,16 @@ function compareForInitialSelection(a: ScoredCandidate, b: ScoredCandidate, prof
   if (profile.ageBand === "kids") {
     return compareKidsFinalSelectionCandidates(a, b, profile);
   }
-  if (profile.ageBand !== "preteens") return seriesRankingScore(b) - seriesRankingScore(a);
+  if (profile.ageBand !== "preteens") return rankingScore(b) - rankingScore(a);
   if (a.diagnostics?.meaningfulTasteRecovery || b.diagnostics?.meaningfulTasteRecovery
     || a.diagnostics?.scoringHandoffStage === "meaningful_taste_recovery"
     || b.diagnostics?.scoringHandoffStage === "meaningful_taste_recovery") {
-    return seriesRankingScore(b) - seriesRankingScore(a);
+    return rankingScore(b) - rankingScore(a);
   }
   if (isMiddleGradesContemporarySchoolCandidate(a) || isMiddleGradesContemporarySchoolCandidate(b)
     || isMiddleGradesFantasyHumorCandidate(a) || isMiddleGradesFantasyHumorCandidate(b)
     || isMiddleGradesHumorDefaultQueryFamily(a) || isMiddleGradesHumorDefaultQueryFamily(b)) {
-    return seriesRankingScore(b) - seriesRankingScore(a);
+    return rankingScore(b) - rankingScore(a);
   }
   return middleGradesSelectionScore(b, profile) - middleGradesSelectionScore(a, profile)
     || middleGradesEvidenceTierRank(middleGradesRouteAlignmentEvidence(b).tier) - middleGradesEvidenceTierRank(middleGradesRouteAlignmentEvidence(a).tier)
@@ -2822,7 +2822,7 @@ export function adultGoogleBooksNarrativeStrength(candidate: ScoredCandidate): A
 }
 
 function adultGoogleBooksNarrativeStrengthAdjustedSelectionScore(candidate: ScoredCandidate): number {
-  return adultOpenLibraryRoundWeight(seriesRankingScore(candidate) + Number(candidate.diagnostics?.adultGoogleBooksNarrativeStrengthScore || 0));
+  return adultOpenLibraryRoundWeight(rankingScore(candidate) + Number(candidate.diagnostics?.adultGoogleBooksNarrativeStrengthScore || 0));
 }
 
 function adultGoogleBooksApplyNarrativeStrengthRanking(rankedCandidates: ScoredCandidate[], profile: TasteProfile): ScoredCandidate[] {
