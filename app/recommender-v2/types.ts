@@ -38,6 +38,7 @@ export interface SwipeSignalV2 {
   bookAuthor?: string;
   // Curated content traits used to verify explanations, not to rank books.
   storyEvidence?: string[];
+  narrativeTraits?: string[];
   source?: string;
   format?: CandidateFormatV2;
   tags?: string[];
@@ -82,6 +83,7 @@ export interface TasteProfile {
   genreFamily: WeightedSignalV2[];
   themes: WeightedSignalV2[];
   characterDynamics: WeightedSignalV2[];
+  storyPreferences?: WeightedSignalV2[];
   formatPreference: WeightedSignalV2[];
   maturityBand: AgeBandV2;
   avoidSignals: WeightedSignalV2[];

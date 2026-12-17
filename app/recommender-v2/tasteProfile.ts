@@ -1,3 +1,4 @@
+import { storyPreferences } from "./storyPreferences";
 import type { SourceIdV2, SwipeSessionV2, SwipeSignalV2, TasteProfile, WeightedSignalV2 } from "./types";
 
 const SOURCE_HINTS = new Set<SourceIdV2>(["googleBooks", "openLibrary", "kitsu", "comicVine", "localLibrary", "nyt", "mock"]);
@@ -617,6 +618,7 @@ export function buildTasteProfile(session: SwipeSessionV2): TasteProfile {
     genreFamily: sortedSignals(genreFamily),
     themes: sortedSignals(themes),
     characterDynamics: sortedSignals(characterDynamics),
+    storyPreferences: storyPreferences(session.signals || []),
     formatPreference: sortedSignals(formatPreference),
     maturityBand: session.ageBand,
     avoidSignals: session.ageBand === "preteens"
