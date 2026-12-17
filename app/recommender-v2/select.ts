@@ -1,3 +1,4 @@
+import { seriesRankingScore } from "./seriesEntry";
 import { kidsBookMatchesFocusedTopic, likedKidsFocusedTopics } from "./kidsFocusedTopics";
 import type { NormalizedCandidate, ScoredCandidate, TasteProfile } from "./types";
 import { semanticSignalMatchedFieldsByField, signalPresentInText } from "./score";
@@ -2693,7 +2694,7 @@ export function prioritizeAdultPeriodMysteries(candidates: ScoredCandidate[], pr
 
 function middleGradesSelectionScore(candidate: ScoredCandidate, profile: TasteProfile): number {
   if (profile.ageBand !== "preteens") return candidate.score;
-  return candidate.score + (middleGradesRouteAlignmentScore(candidate) * 1.2) - (middleGradesFallbackPenalty(candidate) * 1.4);
+  return seriesRankingScore(candidate) + (middleGradesRouteAlignmentScore(candidate) * 1.2) - (middleGradesFallbackPenalty(candidate) * 1.4);
 }
 
 function middleGradesTasteAlignment(candidate: ScoredCandidate): number {
@@ -2712,16 +2713,16 @@ function compareForInitialSelection(a: ScoredCandidate, b: ScoredCandidate, prof
   if (profile.ageBand === "kids") {
     return compareKidsFinalSelectionCandidates(a, b, profile);
   }
-  if (profile.ageBand !== "preteens") return b.score - a.score;
+  if (profile.ageBand !== "preteens") return seriesRankingScore(b) - seriesRankingScore(a);
   if (a.diagnostics?.meaningfulTasteRecovery || b.diagnostics?.meaningfulTasteRecovery
     || a.diagnostics?.scoringHandoffStage === "meaningful_taste_recovery"
     || b.diagnostics?.scoringHandoffStage === "meaningful_taste_recovery") {
-    return b.score - a.score;
+    return seriesRankingScore(b) - seriesRankingScore(a);
   }
   if (isMiddleGradesContemporarySchoolCandidate(a) || isMiddleGradesContemporarySchoolCandidate(b)
     || isMiddleGradesFantasyHumorCandidate(a) || isMiddleGradesFantasyHumorCandidate(b)
     || isMiddleGradesHumorDefaultQueryFamily(a) || isMiddleGradesHumorDefaultQueryFamily(b)) {
-    return b.score - a.score;
+    return seriesRankingScore(b) - seriesRankingScore(a);
   }
   return middleGradesSelectionScore(b, profile) - middleGradesSelectionScore(a, profile)
     || middleGradesEvidenceTierRank(middleGradesRouteAlignmentEvidence(b).tier) - middleGradesEvidenceTierRank(middleGradesRouteAlignmentEvidence(a).tier)
@@ -2821,7 +2822,7 @@ export function adultGoogleBooksNarrativeStrength(candidate: ScoredCandidate): A
 }
 
 function adultGoogleBooksNarrativeStrengthAdjustedSelectionScore(candidate: ScoredCandidate): number {
-  return adultOpenLibraryRoundWeight(Number(candidate.score || 0) + Number(candidate.diagnostics?.adultGoogleBooksNarrativeStrengthScore || 0));
+  return adultOpenLibraryRoundWeight(seriesRankingScore(candidate) + Number(candidate.diagnostics?.adultGoogleBooksNarrativeStrengthScore || 0));
 }
 
 function adultGoogleBooksApplyNarrativeStrengthRanking(rankedCandidates: ScoredCandidate[], profile: TasteProfile): ScoredCandidate[] {
