@@ -4,8 +4,8 @@ const { fillVacancies } = require('./expansion-policy.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 const { read, digest, loadStudy } = require('./fixtures.cjs');
-const [dir, inputsFile, planFile, destination] = process.argv.slice(2);
-assert(destination, 'Usage: node expansion.cjs STUDY_DIR INPUTS PLAN NEW_REPORT');
+const [dir, inputsFile, planFile, destination, schoolFile] = process.argv.slice(2);
+assert(destination, 'Usage: node expansion.cjs STUDY_DIR INPUTS PLAN NEW_REPORT [SCHOOL]');
 const offline = () => { throw Error('Network disabled in expansion experiment'); };
 global.fetch = offline;
 require('node:net').Socket.prototype.connect = offline;
@@ -57,6 +57,18 @@ for (const { id, books } of read(path.join(dir, 'sessions.json'))) {
     }
   }
 }
+// Only supplemental retrieval sees the expanded inventory. Preserve every
+// keyword source response, including holes in the historical metadata.
+const supplementSchool = new Map(school);
+if (plan.schoolHash) {
+  assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(schoolFile)).digest('hex'), plan.schoolHash);
+  const saved = new Set(data.books.filter(b => b.band === 'YVHS Teens').map(b => b.title));
+  const unique = new Map();
+  for (const r of read(schoolFile)) {
+    if (!saved.has(r.title)) unique.set(r.title, unique.has(r.title) ? null : r);
+  }
+  for (const [title, r] of unique) if (r) supplementSchool.set(title, r);
+}
 const volumes = new Map();
 for (const [id, responses] of Object.entries(google)) {
   const { band } = data.sessions['post386/' + id];
@@ -79,18 +91,19 @@ async function run(key, scope, expanded) {
   const used = new Set(), missing = new Set(), scored = new Map(), original = [], admitted = [];
   const source = local ? 'localLibrary' : 'googleBooks';
   const adapter = local ? localLibrary : googleBooks;
-  function rows(titles) {
-    if (local) return titles.flatMap(t => school.has(t) ? [school.get(t)] : []);
+  function rows(titles, isKeyword) {
+    const inventory = isKeyword ? school : supplementSchool;
+    if (local) return titles.flatMap(t => inventory.has(t) ? [inventory.get(t)] : []);
     return titles.map(t => {
       const k = ref(band, t);
-      const row = volumes.get(k) || (scope === 'study' && publicRows.get(k));
+      const row = volumes.get(k) || ((scope === 'study' || (!isKeyword && plan.schoolHash)) && publicRows.get(k));
       assert(row, t);
       return row;
     });
   }
 
   async function retrieve(titles, isKeyword, args) {
-    const records = rows(titles);
+    const records = rows(titles, isKeyword);
     let served = false;
     storage.loadLocalCollectionRecommendationArtifact = async libraryId => {
       assert.equal(libraryId, 'yvhs');
@@ -182,7 +195,7 @@ async function compare(key, scope) {
   return { before, after, filled, added, keyword, catalog: plan[scope][key].catalog,
     filledGained: filled.strong.filter(t => !before.strong.includes(t)),
     filledNewWeak: filled.weak.filter(t => !before.weak.includes(t)), keywordCount: keyword.length, admittedKeywords: control.original,
-    unlocated: key.split('/')[1].startsWith('Y') ? [...keyword, ...extra].filter(t => !school.has(t)) : [],
+    unlocated: key.split('/')[1].startsWith('Y') ? [...keyword.filter(t => !school.has(t)), ...extra.filter(t => !supplementSchool.has(t))] : [],
     extras: extra.map(title => ({ title, admitted: trial.admitted.includes(title),
       score: trial.scores[title] ?? null, rank: trial.list.indexOf(title) + 1 || null })),
     lost: before.strong.filter(t => !after.strong.includes(t)),
