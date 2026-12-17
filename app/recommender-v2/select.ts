@@ -84,8 +84,6 @@ function teenGoogleBooksAudienceReconciliationAudit(candidate: ScoredCandidate, 
     candidate.description,
     raw.description,
     raw.subtitle,
-    queryText,
-    originalPlannedQuery,
     ...candidate.genres,
   ]
     .map((value) => String(value || "").toLowerCase())
@@ -203,7 +201,7 @@ function rootTitle(title: string): string {
 }
 
 function seriesKey(candidate: ScoredCandidate): string {
-  const text = normalized([candidate.title, candidate.subtitle, candidate.diagnostics?.queryText, candidate.diagnostics?.queryFamily].filter(Boolean).join(" "));
+  const text = normalized([candidate.title, candidate.subtitle].filter(Boolean).join(" "));
   if (/\b(hunger games|catching fire|mockingjay)\b/.test(text)) return "hunger games";
   const known = text.match(/\b(one piece|naruto|throne of glass|divergent|maze runner|twilight|grande ritorno|diadem|chosen|wild robot|ricky ricotta)\b/);
   if (known) return known[1];
@@ -273,7 +271,7 @@ function recurringOpenLibraryClusterKey(candidate: ScoredCandidate): string {
 
 function isContemporaryLowScoreAcceptable(candidate: ScoredCandidate, profile: TasteProfile): boolean {
   if (profile.ageBand !== "teens") return false;
-  const text = normalized([candidate.diagnostics?.queryFamily, candidate.diagnostics?.queryText, candidate.title, candidate.subtitle].filter(Boolean).join(" "));
+  const text = normalized([candidate.title, candidate.subtitle, candidate.description, ...candidate.genres, ...candidate.themes].filter(Boolean).join(" "));
   return candidate.score > -1.5 && /\b(contemporary|realistic|coming of age|teen realistic fiction|school|drama)\b/.test(text);
 }
 
@@ -459,6 +457,15 @@ function needsAdultWeakOpenLibraryEmptySlateFallback(candidate: ScoredCandidate,
 
 function adultQueryFamily(candidate: ScoredCandidate): string {
   const text = normalized([candidate.diagnostics?.queryText, candidate.diagnostics?.queryFamily].filter(Boolean).join(" "));
+  return classifyAdultFamily(text);
+}
+
+function adultDocumentFamily(candidate: ScoredCandidate): string {
+  const text = normalized([candidate.subtitle, candidate.description, ...candidate.genres, ...candidate.themes].join(" "));
+  return classifyAdultFamily(text);
+}
+
+function classifyAdultFamily(text: string): string {
   if (/\b(science fiction|sci fi|speculative|dystopia|dystopian|space)\b/.test(text)) return "speculative";
   if (/\b(cozy|cosy)\b/.test(text)) return "cozy_fantasy";
   if (/\bfantasy\b/.test(text)) return "fantasy";
@@ -1785,13 +1792,13 @@ function addAdultOpenLibrarySelectionObservability(rankedCandidates: ScoredCandi
 function applyAdultSpeculativeFamilyBalance(rankedCandidates: ScoredCandidate[], selected: ScoredCandidate[], rejectedReasons: Record<string, number>, profile: TasteProfile, limit: number): void {
   const reserveTarget = adultSpeculativeReserveTarget(rankedCandidates, profile);
   if (reserveTarget <= 0) return;
-  let selectedSpeculative = selected.filter((candidate) => adultQueryFamily(candidate) === "speculative").length;
+  let selectedSpeculative = selected.filter((candidate) => adultDocumentFamily(candidate) === "speculative").length;
   if (selectedSpeculative >= reserveTarget) return;
   const selectedSet = new Set(selected);
   const selectedTitles = new Set(selected.map((candidate) => normalized(candidate.title)));
   const speculativePool = rankedCandidates.filter((candidate) => {
     if (selectedSet.has(candidate) || selectedTitles.has(normalized(candidate.title))) return false;
-    if (adultQueryFamily(candidate) !== "speculative") return false;
+    if (adultDocumentFamily(candidate) !== "speculative") return false;
     if (rejectReason(candidate, profile)) return false;
     if (needsAdultWeakOpenLibraryEmptySlateFallback(candidate, profile)) return false;
     return candidate.score > 0;
@@ -1812,7 +1819,7 @@ function applyAdultSpeculativeFamilyBalance(rankedCandidates: ScoredCandidate[],
     if (selectedSet.has(candidate)) continue;
     const replacementIndex = selected
       .map((row, index) => ({ row, index }))
-      .filter(({ row }) => !["speculative", "historical"].includes(adultQueryFamily(row)))
+      .filter(({ row }) => !["speculative", "historical"].includes(adultDocumentFamily(row)))
       .sort((a, b) => a.row.score - b.row.score)[0]?.index;
     if (replacementIndex === undefined) break;
     const replaced = selected[replacementIndex];
@@ -1833,15 +1840,13 @@ function isMiddleGradesFantasyHumorCandidate(candidate: ScoredCandidate): boolea
 
 function isMiddleGradesFantasyHumorAlignedCandidate(candidate: ScoredCandidate): boolean {
   if (!isMiddleGradesFantasyHumorCandidate(candidate)) return false;
-  const queryText = normalized([candidate.diagnostics?.queryText, candidate.diagnostics?.queryFamily].filter(Boolean).join(" "));
-  const fallbackText = normalized([candidate.title, candidate.subtitle].filter(Boolean).join(" "));
-  if (/\b(adventure|fantasy adventure|friendship)\b/.test(queryText) && !/\b(humor|funny)\b/.test(queryText)) return true;
-  return !queryText && /\b(adventure|fantasy adventure|friendship)\b/.test(fallbackText) && !/\b(humor|funny)\b/.test(fallbackText);
+  const text = middleGradesRawText(candidate);
+  return /\b(adventure|fantasy adventure|friendship)\b/.test(text) && !/\b(humor|funny)\b/.test(text);
 }
 
 function isMiddleGradesFantasyHumorDefaultCandidate(candidate: ScoredCandidate): boolean {
   if (!isMiddleGradesFantasyHumorCandidate(candidate)) return false;
-  const text = normalized([candidate.diagnostics?.queryText, candidate.diagnostics?.queryFamily, candidate.title, candidate.subtitle].filter(Boolean).join(" "));
+  const text = middleGradesRawText(candidate);
   return /\b(humor|funny)\b/.test(text);
 }
 
@@ -2199,14 +2204,7 @@ function isMiddleGradesHumorDefaultQueryFamily(candidate: ScoredCandidate): bool
 function isMiddleGradesHumorCapAlternative(candidate: ScoredCandidate): boolean {
   if (candidate.source !== "openLibrary" || !/middle_grades_/i.test(String(candidate.diagnostics?.routingReason || ""))) return false;
   if (isMiddleGradesHumorDefaultQueryFamily(candidate)) return false;
-  const text = normalized([
-    candidate.diagnostics?.queryText,
-    candidate.diagnostics?.queryFamily,
-    candidate.title,
-    candidate.subtitle,
-    ...(candidate.genres || []),
-    ...(candidate.themes || []),
-  ].filter(Boolean).join(" "));
+  const text = middleGradesRawText(candidate);
   return /\b(adventure|fantasy adventure|friendship|school)\b/.test(text);
 }
 
@@ -2260,7 +2258,7 @@ function applyMiddleGradesHumorDefaultCap(rankedCandidates: ScoredCandidate[], s
 
 function isMiddleGradesContemporarySchoolDefaultCandidate(candidate: ScoredCandidate): boolean {
   if (!isMiddleGradesContemporarySchoolCandidate(candidate)) return false;
-  const text = normalized([candidate.diagnostics?.queryText, candidate.diagnostics?.queryFamily, candidate.title, candidate.subtitle].filter(Boolean).join(" "));
+  const text = middleGradesRawText(candidate);
   if (/\b(humor|humorous|funny)\b/.test(text)) return true;
   return /\bschool\b/.test(text) && !/\b(realistic|friendship|family|family life|classroom|contemporary)\b/.test(text);
 }
@@ -2268,7 +2266,7 @@ function isMiddleGradesContemporarySchoolDefaultCandidate(candidate: ScoredCandi
 function isMiddleGradesContemporarySchoolSaferAlignedCandidate(candidate: ScoredCandidate): boolean {
   if (!isMiddleGradesContemporarySchoolCandidate(candidate)) return false;
   if (isMiddleGradesContemporarySchoolDefaultCandidate(candidate)) return false;
-  const text = normalized([candidate.diagnostics?.queryText, candidate.diagnostics?.queryFamily, candidate.title, candidate.subtitle].filter(Boolean).join(" "));
+  const text = middleGradesRawText(candidate);
   return /\b(realistic|school|friendship|classroom|family|family life|contemporary)\b/.test(text);
 }
 
@@ -2359,13 +2357,13 @@ function isMiddleGradesContemporarySchoolCandidate(candidate: ScoredCandidate): 
 
 function isMiddleGradesContemporarySchoolAlignedCandidate(candidate: ScoredCandidate): boolean {
   if (!isMiddleGradesContemporarySchoolCandidate(candidate)) return false;
-  const text = normalized([candidate.diagnostics?.queryText, candidate.diagnostics?.queryFamily, candidate.title, candidate.subtitle].filter(Boolean).join(" "));
+  const text = middleGradesRawText(candidate);
   return /\b(realistic|school|friendship|classroom|family|family life|contemporary)\b/.test(text);
 }
 
 function isMiddleGradesContemporarySchoolAdventureFallback(candidate: ScoredCandidate): boolean {
   if (!isMiddleGradesContemporarySchoolCandidate(candidate)) return false;
-  const text = normalized([candidate.diagnostics?.queryText, candidate.diagnostics?.queryFamily, candidate.title, candidate.subtitle].filter(Boolean).join(" "));
+  const text = middleGradesRawText(candidate);
   return /\b(adventure|fantasy|magic|magical|quest)\b/.test(text) && !isMiddleGradesContemporarySchoolAlignedCandidate(candidate);
 }
 
@@ -2871,19 +2869,6 @@ function adultGoogleBooksApplyNarrativeStrengthRanking(rankedCandidates: ScoredC
   return reranked;
 }
 
-function middleGradesRepresentativeText(candidate: ScoredCandidate): string {
-  return normalized([
-    candidate.title,
-    candidate.subtitle,
-    candidate.description,
-    (candidate.creators || []).join(" "),
-    candidate.diagnostics?.queryText,
-    candidate.diagnostics?.queryFamily,
-    candidate.diagnostics?.routingReason,
-    middleGradesRawText(candidate),
-  ].filter(Boolean).join(" "));
-}
-
 function isMiddleGradesCanonicalFranchiseTitle(candidate: ScoredCandidate): boolean {
   const title = normalized(candidate.title);
   return /^the hidden oracle$/.test(title)
@@ -2895,7 +2880,7 @@ function isMiddleGradesCanonicalFranchiseTitle(candidate: ScoredCandidate): bool
 
 function middleGradesRepresentativePenalty(candidate: ScoredCandidate): number {
   if (!isMiddleGradesOpenLibraryCandidate(candidate)) return 0;
-  const text = middleGradesRepresentativeText(candidate);
+  const text = middleGradesRawText(candidate);
   const titleText = normalized(candidate.title);
   const rawTitle = String(candidate.title || "");
   let penalty = 0;
@@ -2914,7 +2899,7 @@ function middleGradesRepresentativePenalty(candidate: ScoredCandidate): number {
 
 function middleGradesFranchiseKey(candidate: ScoredCandidate): string {
   if (!isMiddleGradesOpenLibraryCandidate(candidate)) return "";
-  const text = middleGradesRepresentativeText(candidate);
+  const text = middleGradesRawText(candidate);
   const author = primaryAuthor(candidate);
   if (/\b(rick riordan|percy jackson|camp half blood|half blood|trials of apollo|hidden oracle|heroes of olympus|olympus|greek gods|apollo)\b/.test(`${author} ${text}`)) return "rick_riordan_mythology";
   if (/\bdork diaries\b/.test(text)) return "dork_diaries";
@@ -4086,7 +4071,7 @@ function profileExplicitlyRequestsNonfictionReference(profile: TasteProfile): bo
 }
 
 function kidsNonNarrativeInformationalArtifact(candidate: ScoredCandidate): boolean {
-  const text = normalized([candidate.title, candidate.subtitle, kidsNonTitleDocumentText(candidate), candidate.diagnostics?.queryText].filter(Boolean).join(" "));
+  const text = normalized([candidate.title, candidate.subtitle, kidsNonTitleDocumentText(candidate)].filter(Boolean).join(" "));
   const informational = /\b(atlas|atlases|picture dictionary|dictionary|encyclopedia|reference|field guide|identification guide|guide to|guidebook|handbook|manual|activity book|activities|puzzles?|coloring|colouring|workbook|worksheet|word book|wordbook|concept book|first words|look and find|search and find|i spy|spot the|facts?|nonfiction|non fiction|informational)\b/.test(text);
   const narrative = /\b(story|stories|tale|tales|fiction|novel|chapter book|early reader|easy reader|picture book|read aloud|adventure|journey|friendship|friends?|character|characters)\b/.test(text);
   return informational && !narrative;
@@ -4550,6 +4535,37 @@ function hasK2InventionStory(candidate: ScoredCandidate): boolean {
   return Array.isArray(topics) && topics.includes("invention")
     && kidsCatalogReadingLevelFit(kidsNonTitleDocumentText(candidate)) > 0
     && kidsBookMatchesFocusedTopic("invention", candidate.description || candidate.displayDescription || "");
+}
+
+// A picture-book search is not a reading-level label. When both interests
+// are explicit, prefer a compact juvenile animal story over a long edition
+// without early-reader evidence. Never add a book or bypass eligibility.
+function prioritizeKidsEditionEvidence(selected: ScoredCandidate[], profile: TasteProfile): ScoredCandidate[] {
+  if (profile.ageBand !== "kids") return selected;
+  const likes = [...profile.themes, ...profile.genreFamily].filter(signal =>
+    signal.weight > 0 && signal.evidence?.some(e => e.startsWith("like:")));
+  const supported = (pattern: RegExp) => likes.some(signal => pattern.test(signal.value))
+    && !profile.avoidSignals.some(signal => signal.weight < 0 && pattern.test(signal.value));
+  if (!supported(/^picture books?$/) || !supported(/^animals?$/)) return selected;
+
+  const result = [...selected];
+  let longIndex = -1;
+  for (const [index, candidate] of selected.entries()) {
+    const raw = candidate.raw as { volumeInfo?: { pageCount?: number; categories?: string[]; description?: string } } | undefined;
+    const volume = raw?.volumeInfo;
+    if (candidate.source !== "googleBooks" || !volume?.pageCount || volume.pageCount <= 0
+      || !Array.isArray(volume.categories) || !volume.categories.some(category => /\bjuvenile fiction\b/i.test(category))) continue;
+    if (longIndex < 0 && volume.pageCount > 100 && !kidsHasStrongStoryReaderEvidence(candidate)) longIndex = index;
+    if (longIndex < 0 || volume.pageCount > 64 || kidsCatalogReadingLevelFit(kidsNonTitleDocumentText(candidate)) < 0) continue;
+    // A passing animal mention is insufficient. Require the same animal in
+    // the title and publisher description, plus independent taste support.
+    const animal = normalized(candidate.title).match(/\b(?:dogs?|cats?|rabbits?|bears?|fox(?:es)?|ducks?|chickens?|mice|mouse|pigs?|penguins?|horses?|wolves|wolf|squirrels?)\b/);
+    if (!animal || !normalized(volume.description).split(" ").includes(animal[0]) || kidsTasteScore(candidate) <= 0) continue;
+    if (Number(candidate.scoreBreakdown.avoidSignalPenalty || 0) < Number(selected[longIndex].scoreBreakdown.avoidSignalPenalty || 0)) continue;
+    [result[longIndex], result[index]] = [candidate, selected[longIndex]];
+    break;
+  }
+  return result;
 }
 
 function prioritizeKidsFocusedTopicCoverage(
@@ -9840,6 +9856,7 @@ export function selectRecommendations(candidates: ScoredCandidate[], profile: Ta
   applyMiddleGradesCleanFinalTopUp(rankedCandidates, selected, rejectedReasons, profile, limit);
   applyKidsCleanFinalTopUp(rankedCandidates, selected, rejectedReasons, profile, limit);
   applyKidsProfileCoverageDiversification(rankedCandidates, selected, rejectedReasons, profile, limit);
+  selected = prioritizeKidsEditionEvidence(selected, profile);
   selected = prioritizeKidsFocusedTopicCoverage(rankedCandidates, selected, profile, limit);
 
   // Underfill and diversity passes can add fallback titles back to the slate.
