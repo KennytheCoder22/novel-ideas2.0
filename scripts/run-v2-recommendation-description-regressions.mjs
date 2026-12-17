@@ -432,6 +432,69 @@ check("K–2 space Likes use documented story action when the catalog category i
   }
 });
 
+check("a verified space mission outranks incidental animal and author references in either Like order", () => {
+  const book = { title: "A Little Explorer", source: "googleBooks", raw: { volumeInfo: {
+    description: "Astronaut Jane Smith flew with mice. A mouse wants to travel to outer space.",
+  } } };
+  const animals = { action: "like", title: "Animal Club", genres: ["Animals"] };
+  const space = { action: "like", title: "Orbital Crew", tags: ["space"] };
+  for (const likes of [[animals, space], [space, animals]]) {
+    const reason = recommendationReason(book, likes, "kids");
+    assert(reason.includes("Orbital Crew") && reason.includes("A mouse wants") && !reason.includes("Jane Smith"), reason);
+  }
+});
+
+check("a matching story detail beats a broad genre and never borrows a Dislike", () => {
+  const book = { title: "The Search", source: "localLibrary", displayDescription:
+    '"A student begins an investigation into missing paintings"--Provided by publisher.' };
+  const broad = { action: "like", title: "A Puzzle", genres: ["Mystery"] };
+  const focused = { action: "like", title: "Tracing Steps", genres: ["Mystery"], storyEvidence: ["investigation"] };
+  for (const likes of [[broad, focused], [focused, broad]]) {
+    assert(recommendationReason(book, likes).includes("Tracing Steps"), "lost the direct anchor");
+  }
+  for (const action of ["dislike", "skip"]) {
+    assert(recommendationReason(book, [broad, { ...focused, action }]).includes("A Puzzle"), "ineligible anchor");
+  }
+});
+
+check("sales keywords cannot supply book evidence, including unlabelled lists or series claims", () => {
+  const likes = [{ title: "Winter Moon", genres: ["Fantasy"], action: "like" }];
+  for (const description of [
+    "A child goes home. Keywords: A.B. Writer, YA, magic, fantasy, romance",
+    "They leave town. academy romance, young adult magic fantasy, teen paranormal romance ebooks, fantasy, angels, demons, magic",
+    "YA, magic, fantasy", "Tags: A sequel to Winter Moon.", "Series awards: Magic Castle was shortlisted.",
+    "What readers are saying: This book is magical!", "Fans of Magic Castle will love it.",
+    "The author was a wizard at telling stories.", "She doesn't have magic.",
+  ]) {
+    const reason = recommendationReason({ title: "A Long Journey", source: "googleBooks", raw: { volumeInfo: { description } } }, likes);
+    assert(!reason.startsWith("You liked"), description);
+  }
+});
+
+check("keep real plot evidence before a keyword footer or after an endorsement", () => {
+  const likes = [{ title: "Art Club", action: "like", tags: ["building"] }];
+  const reason = recommendationReason({ title: "The Workshop", source: "googleBooks", raw: { volumeInfo: {
+    description: '“They build a bridge!” —Reviewer. Two friends build a robot. Search terms: robots, bridges, machines',
+  } } }, likes);
+  assert(reason.includes("build a robot") && !reason.includes("bridge"), reason);
+});
+
+check("catalog credits preserve plot passages and a team-up needs both sides", () => {
+  const like = { title: "Crew", action: "like", narrativeTraits: ["team_formation"] };
+  for (const credit of ["OCLC", "Back cover", "Provided by publisher"]) {
+    const book = { title: "Partners", source: "localLibrary", displayDescription: '"Two strangers join forces to escape"--' + credit + '.' };
+    assert(recommendationReason(book, [like]).includes("join forces"), credit);
+    assert(!recommendationReason(book, [{ ...like, narrativeTraits: [] }]).includes("You liked"), "missing Like evidence");
+  }
+});
+
+check("an incidental clue does not establish a mystery plot", () => {
+  const like = { title: "Secret Files", action: "like", genres: ["Mystery"] };
+  const book = { title: "Letters", source: "localLibrary", description: "She passes along clues in her drawings." };
+  assert(!recommendationReason(book, [like]).includes("You liked"), "missing investigation");
+  assert(recommendationReason({ ...book, description: "She follows the clues to solve a murder." }, [like]).includes("Secret Files"), "missed explicit investigation");
+});
+
 check("all enabled source adapters use existing description metadata", () => {
   assert(sourceFiles.googleBooks.includes("description: description || undefined"), "Google Books description is not forwarded");
   assert(sourceFiles.openLibrary.includes("description,"), "Open Library description is not forwarded");
