@@ -10,6 +10,7 @@ type Feature = {
   like: RegExp;
   book: RegExp;
   useStoryEvidence?: boolean;
+  specificity?: "broad" | "specific";
   likeTag?: string;
 };
 
@@ -18,30 +19,31 @@ const SPACE_LIKE = /\b(?:outer space|space (?:travel|flight|exploration|survival
 // The book patterns are intentionally narrower than the swipe tags. A generic
 // label such as "adventure" is not enough to make a claim about a book.
 const FEATURES: readonly Feature[] = [
-  { label: "racial injustice", like: /\b(?:systemic injustice|racial injustice|racism|social justice|race and justice)\b/, book: /\b(?:justice system differently|racial injustice|racial discrimination|racism|police (?:brutality|shooting))\b/i },
+  { label: "racial injustice", specificity: "specific", like: /\b(?:systemic injustice|racial injustice|racism|social justice|race and justice)\b/, book: /\b(?:justice system differently|racial injustice|racial discrimination|racism|police (?:brutality|shooting))\b/i },
   { label: "competitive sports", like: /\b(?:sports?|football|soccer|basketball|baseball|volleyball|team competition)\b/, book: /\b(?:basketball players?|(?:basketball|football|soccer|baseball|volleyball) team|(?:plays?|playing|play|try out for|go out for) (?:the )?(?:basketball|football|soccer|baseball|volleyball)|(?:varsity|wrestling) team|teen wrestlers|(?:canoe|canoeing) race|go(?:es)? out for the sport)\b/i },
   { label: "young people facing danger", like: /\b(?:survival|high stakes|dystopian)\b/, book: /\b(?:teens?|teenagers?|young \w+)[^.!?]{0,85}\b(?:desperate battle|deadly threat|fight(?:s|ing)? to survive)\b/i },
-  { label: "space travel or life in space", like: SPACE_LIKE, book: /\b(?:space ?ships?|spacecraft|space station|astronauts?|outer space|interstellar)\b/i, useStoryEvidence: true },
+  { label: "space travel or life in space", specificity: "specific", like: SPACE_LIKE, book: /\b(?:space ?ships?|starships?|spacecraft|space station|astronauts?|outer space|interstellar)\b/i, useStoryEvidence: true },
 
   {
-    label: "inventions or building things",
+    label: "inventions or building things", specificity: "specific",
     like: /\b(?:inventions?|inventing|inventors?|engineering|construction|building things)\b/,
     likeTag: "building",
     book: /\b(?:invent(?:s|ed|ing)? (?:whatever|something)|(?:invent(?:s|ed|ing)?|build(?:s|ing)?|built|design(?:s|ed|ing)?) (?:an? |their |his |her )?(?:robots?|rockets?|machines?|vehicles?|cars?|bridges?|contraptions?|gadgets?|airplanes?|bathtubs?))\b/i,
     useStoryEvidence: true,
   },
-  { label: "scientific experiments or discoveries", like: /\b(?:science|science fiction|experiments?|scientific discovery|science problem solving|technology)\b/, book: /\b(?:scientific (?:experiment|discovery)|science experiment|laboratory experiment|unexplained fossil|mysterious fossil)\b/i },
-  { label: "a mystery to solve", like: /\b(?:myster(?:y|ies)|detective|crime solving|investigation|whodunit|clues?)\b/, book: /\b(?:detectives?|investigat(?:es?|ing|ion)|clues?|solv(?:e|es|ing) (?:a|the|this) (?:mystery|case|murder)|find out who|new mystery|unsolved (?:case|crime|murder))\b/i },
-  { label: "crime and its consequences", like: /\b(?:crime|murder|heist|criminal|detective|legal drama)\b/, book: /\b(?:murder(?:ed|er)?|criminals?|committing a crime|stolen (?:money|jewels)|heist)\b/i },
-  { label: "a fight for survival", like: /\b(?:surviv(?:al|e)|dystopian|post apocalypse|survival game)\b/, book: /\b(?:survival|(?:must|to|can) survive|fight(?:s|ing)? (?:for survival|to survive)|fight(?:s|ing)? for (?:their|his|her) li(?:fe|ves)|stay alive)\b/i },
+  { label: "scientific experiments or discoveries", specificity: "specific", like: /\b(?:science|science fiction|experiments?|scientific discovery|science problem solving|technology)\b/, book: /\b(?:scientific (?:experiment|discovery)|science experiment|laboratory experiment|unexplained fossil|mysterious fossil)\b/i },
+  { label: "a mystery to solve", useStoryEvidence: true, like: /\b(?:myster(?:y|ies)|detective|crime solving|investigation|case solving|whodunn?it|clues?)\b/, book: /\b(?:detectives?(?! agency\b)|investigat(?:es?|ing|ion)|(?:follow|follows|piece together|look for) (?:the )?clues|trail of clues|solv(?:e|es|ing) (?:a|the|this) (?:mystery|case|murder)|find out who|new mystery|unsolved (?:case|crime|murder))\b/i },
+  { label: "crime and its consequences", like: /\b(?:crime|murder|heist|criminal|detective|legal drama)\b/, book: /\b(?:murder(?:ed|er)?|criminals|criminal (?:organization|gang|tycoon|mastermind)|committing a crime|stolen (?:money|jewels)|heist)\b/i },
+  { label: "a fight for survival", useStoryEvidence: true, like: /\b(?:surviv(?:al|e)|dystopian|post apocalypse|survival game)\b/, book: /\b(?:survival|(?:must|to|can) survive|fight(?:s|ing)? (?:for survival|to survive)|fight(?:s|ing)? for (?:their|his|her) li(?:fe|ves)|stay alive)\b/i },
   { label: "a competition", like: /\b(?:competition|contest|tournament|arena|survival game|sports)\b/, book: /\b(?:competition|contest|tournament|compete(?:s|d)? (?:in|against|for)|entered in the race)\b/i },
-  { label: "magic", like: /\b(?:fantasy|magical?|witch(?:es)?|wizards?|fairy tale|mythology)\b/, book: /\b(?:magic(?:al)?|witch(?:es)?|wizards?|enchanted|casts? a spell)\b/i },
+  { label: "magic", useStoryEvidence: true, like: /\b(?:fantasy|magic(?:al)?|witch(?:es)?|wizards?|fairy tale|mythology)\b/, book: /\b(?:magic(?:al)?|sorcerers?|witch(?:es)?|wizards?|enchanted|casts? a spell)\b/i },
   { label: "ghosts or hauntings", like: /\b(?:paranormal|supernatural|ghosts?|haunted|gothic|spooky)\b/, book: /\b(?:ghosts?|haunted|haunting|spirits of the dead)\b/i },
   { label: "a game world", like: /\b(?:video games?|gaming|sandbox|game world|virtual reality)\b/, book: /\b(?:video games?|videogames?|game world|virtual reality|minecraft villager)\b/i },
-  { label: "a friendship", like: /\b(?:friends?|friendship|found family|loyal friends)\b/, book: /\b(?:friendship|best friends?|childhood friends?|unlikely friends?|becomes? friends?|befriends?)\b/i },
-  { label: "school life", like: /\b(?:school|school life|school story|classmates|middle school)\b/, book: /\b(?:classmates?|school class|new school|middle school|high school|first day of school|at school)\b/i },
-  { label: "a humorous story", like: /\b(?:comedy|comic humor|humou?r(?:ous)?|silly|funny|playful)\b/, book: /\b(?:humou?rous|hilarious|school pranks?|hypnotiz(?:e|es) their principal|laugh[- ]out[- ]loud|comic misadventures?)\b/i },
-  { label: "animals in the story", like: /\b(?:animals?|animal friends|animal companionship|talking animals?)\b/, book: /\b(?:talking animals?|animals? (?:who|that) (?:talk|speak)|hippos?|hippopotamuses|ducks?|ducklings?|bears?|cats?|dogs?|mice|rabbits?|penguins?)\b/i },
+  { label: "people teaming up", like: /\b(?:teamwork|team up|team formation|team building|found family team|loyal crew|unlikely allies)\b/, book: /\b(?:join(?:s|ing)? forces|team(?:s|ing)? up|band together|work together|unlikely allies)\b/i, useStoryEvidence: true },
+  { label: "a friendship", specificity: "broad", like: /\b(?:friends?|friendship|found family|loyal friends)\b/, book: /\b(?:friendship|best friends?|childhood friends?|unlikely friends?|becomes? friends?|befriends?)\b/i },
+  { label: "school life", specificity: "broad", like: /\b(?:school|school life|school story|classmates|middle school)\b/, book: /\b(?:classmates?|school class|new school|middle school|high school|first day of school|at school)\b/i },
+  { label: "a humorous story", specificity: "broad", like: /\b(?:comedy|comic humor|humou?r(?:ous)?|silly|funny|playful)\b/, book: /\b(?:humou?rous|hilarious|very funny|practical jokes?|pranks|hypnotiz(?:e|es) their principal|laugh[- ]out[- ]loud|comic misadventures?)\b/i },
+  { label: "animals in the story", specificity: "broad", like: /\b(?:animals?|animal friends|animal companionship|talking animals?)\b/, book: /\b(?:talking animals?|animals? (?:who|that) (?:talk|speak)|hippos?|hippopotamuses|ducks?|ducklings?|bears?|cats?|dogs?|mice|rabbits?|penguins?)\b/i },
   { label: "a historical setting", like: /\b(?:historical|period drama|historical fiction|history)\b/, book: /\b(?:set in (?:the )?(?:1[5-9]\d{2}|19[0-8]\d)s?|revolutionary war|civil war|world war (?:i{1,2}|one|two)|postwar hollywood)\b/i },
   { label: "a romance", like: /\b(?:romance|romantic|love story|love triangle)\b/, book: /\b(?:falls? in love|first love|love story|love triangle|romantic relationship|a romance)\b/i },
 ];
@@ -68,7 +70,7 @@ function actualDescription(candidate: BookDetails): string {
   return cleanRecommendationDescription(candidate.displayDescription || candidate.description);
 }
 
-const COMPARISON_OR_PROMOTION = /\b(?:for fans of|if you (?:like[ds]?|love[ds]?)|perfect for (?:readers|fans) of|reminiscent of|compared (?:to|with)|readers of|bestselling author of)\b/i;
+const COMPARISON_OR_PROMOTION = /\b(?:fans of|for [^.!?]{1,55} readers who|praise for|from the author of|if you (?:like[ds]?|love[ds]?)|perfect for (?:readers|fans) of|reminiscent of|compared (?:to|with)|readers of|bestselling author of)\b/i;
 const CROSSOVER_ACTION = /\b(?:adventures? with|alongside|teams? up with|team(?:s|ing)? up to fight with|teaming up with|join(?:s|ing)? forces with|cross(?:es|ing)? paths with|guest[- ]stars?|guest[- ]starring)\b/gi;
 const CROSSOVER_ENTITIES = [
   { like: /^(?:the )?avengers(?: |$)/, mention: /\b(?:new |young |mighty )?avengers\b/i },
@@ -83,14 +85,36 @@ function isPromotional(sentence: string): boolean {
 
 function isNegated(sentence: string, index: number): boolean {
   const beforeMatch = sentence.slice(Math.max(0, index - 32), index);
-  return /\b(?:no|not|never|without)\s+(?:\w+\s+){0,3}$/i.test(beforeMatch);
+  return /\b(?:no|not|never|without|(?:do|does|did)n['’]t)\s+(?:\w+\s+){0,3}$/i.test(beforeMatch);
 }
 
 function descriptionSentences(description: string): string[] {
-  // Keep common name abbreviations within their sentence.
-  const sentenceText = description.replace(/\b(Mr|Mrs|Ms|Dr|Prof|St|Jr|Sr)\.(?=\s+[A-Z])/g, "$1\u0000");
+  // Discard trailing sales copy before splitting. Initials in keyword lists
+  // can otherwise make a fragment look like a new sentence.
+  const prose = description.split(/\b(?:(?:key\s*words?|search terms|tags|also by|series order|reviews?)\s*[:：–—-]|what readers are saying\b|about the author\b|series awards\b)/i)[0];
+  // Remove attributed praise, but keep the following synopsis.
+  const sentenceText = prose
+    .replace(/(["”])\s*--\s*(?:provided by (?:the )?publisher|publisher|catalog(?:ue)?r|OCLC|back cover|book jacket)\.?\s*$/i, "$1")
+    .replace(/["“][^"”]{1,700}["”]\s*(?:[—–]|--?)\s*(?=[A-Z])/g, " ")
+    .replace(/^from the (?:bestselling )?author of [^.!?]{1,140} comes (?=\w)/i, "")
+    .replace(/\s+(?:that[’']s |is )?perfect for [“"]?fans of\b.*?(?:[.!?](?=\s|$)|$)/gi, ".")
+    .replace(/\b(Mr|Mrs|Ms|Dr|Prof|St|Jr|Sr)\.(?=\s+[A-Z])/g, "$1\u0000");
   return (sentenceText.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g) ?? [sentenceText])
-    .slice(0, 12).map((sentence) => sentence.replace(/\u0000/g, "."));
+    .slice(0, 12).map((sentence) => sentence.replace(/\u0000/g, ".").trim())
+    .filter(isStoryPassage);
+}
+
+function isStoryPassage(sentence: string): boolean {
+  if (!sentence || isPromotional(sentence)) return false;
+  if (/\b(?:the author (?:is|was|has)|(?:author|illustrator) bio|(?:astronaut|author) [\w-]+ [\w-]+ (?:flew|was|has))\b/i.test(sentence)) return false;
+
+  const lengths = sentence.split(/[,;|•]/).map(part => part.trim().split(/\s+/).length);
+  // Unlabelled search terms are dense runs of short phrases, unlike
+  // narrative sentences with multiple clauses.
+  if (lengths.length >= 3 && lengths.every(length => length <= 5)
+      && !/\b(?:a|an|the|is|was|are|were|but|with|to|who)\b/i.test(sentence)) return false;
+  if (lengths.length >= 7 && lengths.filter(length => length <= 5).length >= lengths.length * 0.75) return false;
+  return true;
 }
 
 function storyQuote(likedTitle: string, sentence: string, match: RegExpExecArray): string {
@@ -106,7 +130,6 @@ function seriesReason(sentences: string[], likedTitle: string): string | undefin
       + "\\s+(?:series|trilogy|saga|universe|world)\\b", "i",
   ) : undefined;
   for (const sentence of sentences) {
-    if (isPromotional(sentence)) continue;
     const direct = /\b(?:sequel|prequel|follow[- ]up|companion) to\b\s+(.+)/i.exec(sentence);
     if (direct && !isNegated(sentence, direct.index) && title.split(" ").length >= 2) {
       const reference = normalized(direct[1]);
@@ -118,7 +141,7 @@ function seriesReason(sentences: string[], likedTitle: string): string | undefin
 
   // A possessive title can name a character. Require two distinctive names.
   const characters = /^((?:Miss|Mrs\.?|Ms\.?|Mr\.?|Dr\.?|Professor) [\p{Lu}][\p{L}-]+)[’']s .+ ([\p{Lu}][\p{L}-]+ [\p{Lu}][\p{L}-]+)$/u.exec(likedTitle);
-  const synopsis = sentences.filter((sentence) => !isPromotional(sentence)).join(" ");
+  const synopsis = sentences.join(" ");
   if (characters && hasPhrase(synopsis, characters[1]) && hasPhrase(synopsis, characters[2])) {
     return "You liked “" + likedTitle + ".” This book’s description features " + characters[1] + " and the " + characters[2] + ".";
   }
@@ -129,7 +152,6 @@ function crossoverReason(sentences: string[], likedTitle: string): string | unde
   const entity = CROSSOVER_ENTITIES.find((entry) => entry.like.test(title));
   if (!entity) return;
   for (const sentence of sentences) {
-    if (isPromotional(sentence)) continue;
     for (const action of sentence.matchAll(CROSSOVER_ACTION)) {
       if (isNegated(sentence, action.index)) continue;
       const start = action.index + action[0].length;
@@ -206,7 +228,6 @@ function kidsCatalogSpaceStory(candidate: BookDetails, description: string, like
       : "";
   if (!synopsis || REFERENCE_DESCRIPTION.test(synopsis)) return;
   for (const sentence of descriptionSentences(synopsis)) {
-    if (isPromotional(sentence)) continue;
     const match = SPACE_STORY.exec(sentence);
     if (!match || isNegated(sentence, match.index)) continue;
     if (OTHER_WORK_REFERENCE.test(sentence.slice(0, match.index))) continue;
@@ -234,6 +255,7 @@ export function recommendationReason(
     title: swipe.title!.trim(),
     genre: normalized((swipe.genres ?? []).join(" ")),
     story: normalized((swipe.storyEvidence ?? []).join(" ")),
+    traits: normalized((swipe.narrativeTraits ?? []).join(" ")),
     tags: [...(swipe.tags ?? []), ...(swipe.themes ?? [])].map(normalized),
     text: normalized([...(swipe.tags ?? []), ...(swipe.themes ?? []),
       ...(swipe.tones ?? []), ...(swipe.characterDynamics ?? [])].join(" ")),
@@ -248,30 +270,43 @@ export function recommendationReason(
     if (crossover) return crossover;
   }
 
+  // Rank the passage and its anchor together. A specific story action
+  // outranks a broad resemblance even when the latter appears first.
+  const options: { strength: number; reason: string }[] = [];
   for (const feature of FEATURES) {
-    const like = likedFeatures.find(({ genre }) => feature.like.test(genre))
-      ?? likedFeatures.find(({ text, story, tags }) => feature.like.test(text)
-        || (feature.useStoryEvidence && feature.like.test(story))
-        || (feature.likeTag && tags.includes(feature.likeTag)));
-    if (!like) continue;
+    // Anchor evidence breaks ties within a tier. The strongest specific
+    // match can score nine, below a verified Kids space action.
+    const specificity = feature.specificity === "specific" ? 6 : feature.specificity === "broad" ? 0 : 3;
     for (const sentence of sentences) {
-      if (isPromotional(sentence)) continue;
       const match = feature.book.exec(sentence);
-      if (!match || isNegated(sentence, match.index)) continue;
-      return "You liked “" + like.title + ".” This book features " + feature.label
-        + ". Its description says, “" + quotedExcerpt(sentence, match) + "”";
+      if (!match || isNegated(sentence, match.index) || OTHER_WORK_REFERENCE.test(sentence.slice(0, match.index))) continue;
+      for (const like of likedFeatures) {
+        const story = feature.useStoryEvidence && feature.like.test(like.story);
+        const trait = feature.useStoryEvidence && feature.like.test(like.traits);
+        const tag = feature.likeTag && like.tags.includes(feature.likeTag);
+        if (!story && !trait && !tag && !feature.like.test(like.genre) && !feature.like.test(like.text)) continue;
+        const shared = hasPhrase([like.genre, like.text, story ? like.story : ""].join(" "), match[0]);
+        const strength = specificity + (story || tag ? 1 : trait ? 0.5 : 0) + (shared ? 1 : 0) + (feature.like.test(like.genre) ? 1 : 0);
+        options.push({
+          strength,
+          reason: "You liked “" + like.title + ".” This book features " + feature.label
+            + ". Its description says, “" + quotedExcerpt(sentence, match) + "”",
+        });
+      }
     }
   }
 
   if (ageBand === "kids") {
-    const like = likedFeatures.find(({ tags, story, genre }) =>
-      tags.includes("space") || tags.some((tag) => SPACE_LIKE.test(tag)) || SPACE_LIKE.test(story) || SPACE_LIKE.test(genre));
-    if (like) {
-      const subject = kidsCatalogSpaceSubject(candidate);
-      if (subject) return "You liked “" + like.title + ".” This book’s catalog lists “" + subject + "” as a subject.";
-      const story = kidsCatalogSpaceStory(candidate, description, like.title);
-      if (story) return story;
+    const subject = kidsCatalogSpaceSubject(candidate);
+    for (const { title, tags, story, genre } of likedFeatures) {
+      if (!tags.includes("space") && !tags.some(tag => SPACE_LIKE.test(tag)) && !SPACE_LIKE.test(story) && !SPACE_LIKE.test(genre)) continue;
+      const passage = kidsCatalogSpaceStory(candidate, description, title);
+      if (passage) options.push({ strength: 10, reason: passage });
+      if (subject) options.push({
+        strength: 5,
+        reason: "You liked “" + title + ".” This book’s catalog lists “" + subject + "” as a subject.",
+      });
     }
   }
-  return fallback;
+  return options.sort((a, b) => b.strength - a.strength)[0]?.reason ?? fallback;
 }
