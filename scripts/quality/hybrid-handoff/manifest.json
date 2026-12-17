@@ -1,0 +1,147 @@
+{
+  "archive": {
+    "discovery-v1.json": {
+      "sha256": "7bc94f15ca2618842f8c89b420e9437bdd6e28eef9d692b32c5f9cb571051f2a",
+      "entry": "discovery-v1.json"
+    },
+    "discovery-v2.json": {
+      "sha256": "d756939b30c6baeb773992d2f6321e4dd7be9be5f09592d1210d4d2bb032aa39",
+      "entry": "discovery-v2.json"
+    },
+    "discovery-check.json": {
+      "sha256": "d756939b30c6baeb773992d2f6321e4dd7be9be5f09592d1210d4d2bb032aa39",
+      "entry": "discovery-v2.json"
+    },
+    "hybrid-readers.csv": {
+      "sha256": "c47818862890a64d7819f5755dc6d891ef3f94a8fba726cf8243e9e3cd7ab0ff",
+      "entry": "hybrid-readers.csv"
+    },
+    "expansion-first.json": {
+      "sha256": "d391df5e471500e45c3b57b97f198c3c20db0380da583bfdcc5c7596659f1499",
+      "entry": "expansion-first.json"
+    },
+    "expansion-final.json": {
+      "sha256": "ea74a904f6124d0355cdfa3cae09f72d8b9f62b0b2bbda8ff317ce2704d3d9fa",
+      "entry": "expansion-final.json"
+    },
+    "expansion-semantic.json": {
+      "sha256": "fe8dff2062ac98f349b128bb83f0f01a5ecc8922af64be56858f88620aa93879",
+      "entry": "expansion-semantic.json"
+    },
+    "expansion-keyword.json": {
+      "sha256": "038bbd12e5b079ae593bbb6964de8cef9b6b664070c40707fb077963d247b1af",
+      "entry": "expansion-keyword.json"
+    },
+    "expansion-audit.csv": {
+      "sha256": "9add59b3d7e9b9b34455882f6ca4a1bf06c34849553a835aba2130b774ba60c2",
+      "entry": "expansion-audit.csv"
+    },
+    "wide-semantic.json": {
+      "sha256": "0c98e0ae3c99ee178eba3e851817605e28ea3ba9f2bd59b8b8aac7b89433e5dd",
+      "entry": "wide-semantic.json"
+    },
+    "wide-keyword.json": {
+      "sha256": "91016b984b38a9e55c59721703b51ddabe77fdf5f15c65eb3c1666c0efa11ec0",
+      "entry": "wide-keyword.json"
+    },
+    "wide-audit.csv": {
+      "sha256": "151c162651a11d1bcf60fdb187e504d20d4bfabbe554c24d6b437c137696110c",
+      "entry": "wide-audit.csv"
+    },
+    "wide-ungraded.csv": {
+      "sha256": "4352e77111b0e1a924509167fe5bc88fd8c608b463a5ec5ffd518ca0152df250",
+      "entry": "wide-ungraded.csv"
+    },
+    "refill-1.json": {
+      "sha256": "13715a9fb7f4a02e881d71edbb9fd86aa45f01ab22d375b84768f16dccf1b24f",
+      "entry": "refill-1.json"
+    },
+    "refill-2.json": {
+      "sha256": "4154ceb9e2474a2c67392e7b04ec0cb3d82e7c1f68383a649aebc321bfc8ccff",
+      "entry": "refill-2.json"
+    },
+    "refill-comparison.csv": {
+      "sha256": "199e334f25d87977fba7afaf478acea2464687ddb6efc939eacb482983040114",
+      "entry": "refill-comparison.csv"
+    },
+    "refill-audit.csv": {
+      "sha256": "199e334f25d87977fba7afaf478acea2464687ddb6efc939eacb482983040114",
+      "entry": "refill-comparison.csv"
+    },
+    "picker-provider.json": {
+      "sha256": "97974d4c49b06d4e4ca901c11835d112e806fb7c664df5e7a228bcd806c83904",
+      "entry": "picker-provider.json"
+    },
+    "story-provider.json": {
+      "sha256": "97974d4c49b06d4e4ca901c11835d112e806fb7c664df5e7a228bcd806c83904",
+      "entry": "picker-provider.json"
+    },
+    "reasons6-provider.json": {
+      "sha256": "97974d4c49b06d4e4ca901c11835d112e806fb7c664df5e7a228bcd806c83904",
+      "entry": "picker-provider.json"
+    },
+    "verifiedMerge-trial.json": {
+      "sha256": "6b215313deae605ad985658f8b0449ef1061200c8ce0213b539e2ba5e990eba5",
+      "entry": "verifiedMerge-trial.json"
+    },
+    "offline.cjs": {
+      "sha256": "1899fcd45a24cfe9af5f131facdf9b1cc18cb62b5fb3538d0d086a79923889d2",
+      "entry": "offline.cjs.txt"
+    },
+    "picker-provider.cjs": {
+      "sha256": "d43a6d7179a35325e501883d3ff67b9efa2bbdb028cb75179a51ba00dd346eda",
+      "entry": "picker-provider.cjs.txt"
+    },
+    "quietQ.cjs": {
+      "sha256": "3885d951405b282bcaa637b9ecb682e1aecc56bc3eb0a95f7e6d759f9778f7bf",
+      "entry": "quietQ.cjs.txt"
+    },
+    "hybridControl-trial.json": {
+      "sha256": "6b215313deae605ad985658f8b0449ef1061200c8ce0213b539e2ba5e990eba5",
+      "entry": "verifiedMerge-trial.json"
+    },
+    "hybridControl-review.json": {
+      "sha256": "7dadf69f54926959138b5a8887b358cf9acc54ca9c474e89068104a2ec5e728e",
+      "entry": "hybridControl-review.json"
+    },
+    "expansionControl-trial.json": {
+      "sha256": "6b215313deae605ad985658f8b0449ef1061200c8ce0213b539e2ba5e990eba5",
+      "entry": "verifiedMerge-trial.json"
+    },
+    "expansionControl-review.json": {
+      "sha256": "7dadf69f54926959138b5a8887b358cf9acc54ca9c474e89068104a2ec5e728e",
+      "entry": "hybridControl-review.json"
+    },
+    "wideControl-trial.json": {
+      "sha256": "6b215313deae605ad985658f8b0449ef1061200c8ce0213b539e2ba5e990eba5",
+      "entry": "verifiedMerge-trial.json"
+    },
+    "wideControl-review.json": {
+      "sha256": "7dadf69f54926959138b5a8887b358cf9acc54ca9c474e89068104a2ec5e728e",
+      "entry": "hybridControl-review.json"
+    },
+    "refillControl-trial.json": {
+      "sha256": "6b215313deae605ad985658f8b0449ef1061200c8ce0213b539e2ba5e990eba5",
+      "entry": "verifiedMerge-trial.json"
+    },
+    "refillControl-review.json": {
+      "sha256": "7dadf69f54926959138b5a8887b358cf9acc54ca9c474e89068104a2ec5e728e",
+      "entry": "hybridControl-review.json"
+    }
+  },
+  "localOnly": {
+    "sessions.json": "7457c554601f7d01859ca5805d2600c1a5f838c781c10d17f80ecda1abfc73d2",
+    "archive.json": "02867ba1dcfff4b184a67409ca858f385530f90a7825dac01cd4d7a5443083df",
+    "google.json": "f622ef7324f884828b9a2fc1e33a809cb0bce22d5f5d39e9a162ba1cd3e8b5e3",
+    "discovery-inputs.json": "123cf2962018927d018834a2f62d740de3feadd4f88d9ab74d75ac611762153c",
+    "school-private.json": "2e45f05e0fc8858f4d13044df0aa61792e4a096fbcda5f5ed7a2a7cf43fac79d",
+    "refill-semantic-plan.json": "25cd1d90eb8bb1b9d00464987a06a0e2931fa5dda194c75f41c82f6033c4944f",
+    "expansion-final-plan.json": "80c8d2561bb8b1237c8a0980d9ea9561ea50b415c99223e04d849f1aab4e3bed",
+    "expansion-plan.json": "80c8d2561bb8b1237c8a0980d9ea9561ea50b415c99223e04d849f1aab4e3bed",
+    "expansion-semantic-plan.json": "4027c1e35e97432e14eb0b4dca8cb3a73919872ac143eff41fb25e86a1e523d8",
+    "expansion-keyword-plan.json": "ff6326459339f16c81faa98d8a5b270f3934f553c775ef6826b20d3d084ab69b",
+    "wide-semantic-plan.json": "4abb05e4d04068d4f929d347de0cfca1ed03526562e4722cabe108156aaaf15e",
+    "wide-keyword-plan.json": "ce5a2e1ad42bcfda342f5ef652ebf7536c28d0b16ffc68081722d71b26887a29"
+  },
+  "zipSha256": "eeb0798d55b9166125a83334b5de91e3f028eb436aa49e689e81ab1fe013fd94"
+}
