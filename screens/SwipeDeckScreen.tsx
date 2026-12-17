@@ -69,6 +69,8 @@ import { cardIdentityKey, selectAdaptiveCard } from "./swipe/adaptiveCardQueue";
 import { selectRecognizableTeenCard } from "./swipe/teenRecognitionQueue";
 import { selectK2DiscoveryCard } from "./swipe/k2DiscoveryQueue";
 import { selectPreteenBasketballCard } from "./swipe/preteenBasketballQueue";
+import { FamiliarCardPicker } from "./swipe/FamiliarCardPicker";
+import { canFindFamiliarCard } from "./swipe/familiarCards";
 import { shouldOfferEarlyRecommendations } from "./swipe/earlyRecommendations";
 import {
   FINE_HOVER_POINTER_QUERY,
@@ -1616,6 +1618,7 @@ export default function SwipeDeckScreen(props: Props) {
   const decisionSwipes = rightSwipes + leftSwipes;
 
   const [tagCounts, setTagCounts] = useState<TagCounts>({});
+  const [pickedCard, setPickedCard] = useState<SwipeDeckCard | null>(null);
   const [swipeHistory, setSwipeHistory] = useState<SwipeHistoryEntry[]>([]);
 
   const [recQuery, setRecQuery] = useState<string>("");
@@ -2107,6 +2110,7 @@ export default function SwipeDeckScreen(props: Props) {
     setLeftSwipes(0);
     setDownSwipes(0);
     setTagCounts({});
+    setPickedCard(null);
     setSwipeHistory([]);
     setRecQuery("");
     setLastEngineActuallyUsed("");
@@ -2186,6 +2190,7 @@ export default function SwipeDeckScreen(props: Props) {
   );
   const currentCard: SwipeDeckCard | null = useMemo(() => {
     if (shouldRunRecommendations) return null;
+    if (pickedCard && remainingCards.includes(pickedCard)) return pickedCard;
     return selectTwentyQCard({
       deckKey,
       cards: remainingCards,
@@ -2195,7 +2200,7 @@ export default function SwipeDeckScreen(props: Props) {
       swipeHistory,
       objective: activeTwentyQObjective,
     });
-  }, [shouldRunRecommendations, deckKey, remainingCards, tagCounts, recentCardKeys, recentCards, swipeHistory, activeTwentyQObjective]);
+  }, [shouldRunRecommendations, pickedCard, deckKey, remainingCards, tagCounts, recentCardKeys, recentCards, swipeHistory, activeTwentyQObjective]);
   // Always keep the ref in sync so the panResponder closure never reads a stale card.
   currentCardRef.current = currentCard;
 
@@ -2327,6 +2332,7 @@ export default function SwipeDeckScreen(props: Props) {
   }
 
   function nextCard(card?: SwipeDeckCard | null) {
+    setPickedCard(null);
     if (!card) return;
     const key = cardIdentityKey(card);
     setSeenCardKeys((prev) => (prev.includes(key) ? prev : [...prev, key]));
@@ -3847,6 +3853,7 @@ function handleLeft(card?: SwipeDeckCard | null) {
     const seenKeys = entries.map((entry) => cardIdentityKey(entry.card));
     const decisions = likeCount + dislikeCount;
 
+    setPickedCard(null);
     setSwipeHistory(entries);
     setTagCounts(nextTagCounts);
     setRightSwipes(likeCount);
@@ -3938,6 +3945,7 @@ function handleLeft(card?: SwipeDeckCard | null) {
     setLeftSwipes(0);
     setDownSwipes(0);
     setTagCounts({});
+    setPickedCard(null);
     setSwipeHistory([]);
     setFeedback([]);
     setRecQuery("");
@@ -6256,6 +6264,9 @@ function handleLeft(card?: SwipeDeckCard | null) {
             <Text style={styles.ratingProgress} accessibilityLiveRegion="polite">
               {decisionSwipes}/{SWIPE_RATING_TARGET} ratings
             </Text>
+          ) : null}
+          {!showRecommendationsView && currentCard && !pickedCard && canFindFamiliarCard(swipeHistory) ? (
+            <FamiliarCardPicker remaining={remainingCards} current={currentCard} onPick={setPickedCard} />
           ) : null}
           {offerEarlyRecommendations && currentCard ? (
             <Pressable
