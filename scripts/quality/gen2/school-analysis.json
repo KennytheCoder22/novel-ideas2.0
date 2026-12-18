@@ -1,0 +1,465 @@
+{
+  "base": {
+    "main": {
+      "n": 68,
+      "available": 68,
+      "pool": 45,
+      "scored": 45,
+      "first": 0,
+      "top5": 4,
+      "top10": 11,
+      "ms": 170
+    },
+    "other": {
+      "n": 68,
+      "available": 68,
+      "pool": 57,
+      "scored": 57,
+      "first": 0,
+      "top5": 5,
+      "top10": 12,
+      "ms": 162
+    },
+    "overlap5": 18,
+    "changedFirst": 20,
+    "byReader": {
+      "Y1": {
+        "n": 11,
+        "available": 11,
+        "pool": 10,
+        "scored": 10,
+        "first": 0,
+        "top5": 0,
+        "top10": 2,
+        "ms": 163
+      },
+      "Y2": {
+        "n": 24,
+        "available": 24,
+        "pool": 21,
+        "scored": 21,
+        "first": 0,
+        "top5": 2,
+        "top10": 6,
+        "ms": 183
+      },
+      "Y3": {
+        "n": 18,
+        "available": 18,
+        "pool": 11,
+        "scored": 11,
+        "first": 0,
+        "top5": 2,
+        "top10": 2,
+        "ms": 166
+      },
+      "Y4": {
+        "n": 15,
+        "available": 15,
+        "pool": 3,
+        "scored": 3,
+        "first": 0,
+        "top5": 0,
+        "top10": 1,
+        "ms": 164
+      }
+    },
+    "qualitative": {
+      "post386/Y1": "SPPPP",
+      "post386/Y2": "PSSPP",
+      "post386/Y3": "PPSSP",
+      "post386/Y4": "WWPWW"
+    },
+    "counts": {
+      "S": 5,
+      "P": 11,
+      "W": 4
+    }
+  },
+  "subjects": {
+    "main": {
+      "n": 68,
+      "available": 68,
+      "pool": 30,
+      "scored": 30,
+      "first": 1,
+      "top5": 6,
+      "top10": 8,
+      "ms": 187
+    },
+    "other": {
+      "n": 68,
+      "available": 68,
+      "pool": 37,
+      "scored": 37,
+      "first": 0,
+      "top5": 3,
+      "top10": 9,
+      "ms": 173
+    },
+    "overlap5": 29,
+    "changedFirst": 18,
+    "byReader": {
+      "Y1": {
+        "n": 11,
+        "available": 11,
+        "pool": 5,
+        "scored": 5,
+        "first": 0,
+        "top5": 0,
+        "top10": 0,
+        "ms": 178
+      },
+      "Y2": {
+        "n": 24,
+        "available": 24,
+        "pool": 9,
+        "scored": 9,
+        "first": 1,
+        "top5": 4,
+        "top10": 6,
+        "ms": 202
+      },
+      "Y3": {
+        "n": 18,
+        "available": 18,
+        "pool": 12,
+        "scored": 12,
+        "first": 0,
+        "top5": 2,
+        "top10": 2,
+        "ms": 197
+      },
+      "Y4": {
+        "n": 15,
+        "available": 15,
+        "pool": 4,
+        "scored": 4,
+        "first": 0,
+        "top5": 0,
+        "top10": 0,
+        "ms": 179
+      }
+    },
+    "qualitative": {
+      "post386/Y1": "WPPSP",
+      "post386/Y2": "PSPSP",
+      "post386/Y3": "PSSPP",
+      "post386/Y4": "WPWWP"
+    },
+    "counts": {
+      "W": 4,
+      "P": 11,
+      "S": 5
+    }
+  },
+  "description": {
+    "main": {
+      "n": 68,
+      "available": 68,
+      "pool": 33,
+      "scored": 33,
+      "first": 0,
+      "top5": 4,
+      "top10": 6,
+      "ms": 208
+    },
+    "other": {
+      "n": 68,
+      "available": 68,
+      "pool": 36,
+      "scored": 36,
+      "first": 0,
+      "top5": 4,
+      "top10": 10,
+      "ms": 192
+    },
+    "overlap5": 32,
+    "changedFirst": 20,
+    "byReader": {
+      "Y1": {
+        "n": 11,
+        "available": 11,
+        "pool": 0,
+        "scored": 0,
+        "first": 0,
+        "top5": 0,
+        "top10": 0,
+        "ms": 198
+      },
+      "Y2": {
+        "n": 24,
+        "available": 24,
+        "pool": 14,
+        "scored": 14,
+        "first": 0,
+        "top5": 2,
+        "top10": 4,
+        "ms": 230
+      },
+      "Y3": {
+        "n": 18,
+        "available": 18,
+        "pool": 15,
+        "scored": 15,
+        "first": 0,
+        "top5": 2,
+        "top10": 2,
+        "ms": 217
+      },
+      "Y4": {
+        "n": 15,
+        "available": 15,
+        "pool": 4,
+        "scored": 4,
+        "first": 0,
+        "top5": 0,
+        "top10": 0,
+        "ms": 206
+      }
+    },
+    "qualitative": {
+      "post386/Y1": "PWPPP",
+      "post386/Y2": "PSSPP",
+      "post386/Y3": "PSSPP",
+      "post386/Y4": "WPWWP"
+    },
+    "counts": {
+      "P": 12,
+      "W": 4,
+      "S": 4
+    }
+  },
+  "source": {
+    "main": {
+      "n": 68,
+      "available": 68,
+      "pool": 34,
+      "scored": 34,
+      "first": 1,
+      "top5": 5,
+      "top10": 10,
+      "ms": 210
+    },
+    "other": {
+      "n": 68,
+      "available": 68,
+      "pool": 37,
+      "scored": 37,
+      "first": 0,
+      "top5": 5,
+      "top10": 10,
+      "ms": 220
+    },
+    "overlap5": 37,
+    "changedFirst": 18,
+    "byReader": {
+      "Y1": {
+        "n": 11,
+        "available": 11,
+        "pool": 5,
+        "scored": 5,
+        "first": 0,
+        "top5": 0,
+        "top10": 0,
+        "ms": 203
+      },
+      "Y2": {
+        "n": 24,
+        "available": 24,
+        "pool": 11,
+        "scored": 11,
+        "first": 0,
+        "top5": 3,
+        "top10": 6,
+        "ms": 230
+      },
+      "Y3": {
+        "n": 18,
+        "available": 18,
+        "pool": 13,
+        "scored": 13,
+        "first": 1,
+        "top5": 2,
+        "top10": 4,
+        "ms": 211
+      },
+      "Y4": {
+        "n": 15,
+        "available": 15,
+        "pool": 5,
+        "scored": 5,
+        "first": 0,
+        "top5": 0,
+        "top10": 0,
+        "ms": 204
+      }
+    },
+    "qualitative": {
+      "post386/Y1": "PSPPP",
+      "post386/Y2": "PSSSP",
+      "post386/Y3": "SSPPP",
+      "post386/Y4": "PWWSP"
+    },
+    "counts": {
+      "P": 11,
+      "S": 7,
+      "W": 2
+    }
+  },
+  "score": {
+    "main": {
+      "n": 68,
+      "available": 68,
+      "pool": 45,
+      "scored": 45,
+      "first": 2,
+      "top5": 5,
+      "top10": 12,
+      "ms": 261
+    },
+    "other": {
+      "n": 68,
+      "available": 68,
+      "pool": 57,
+      "scored": 57,
+      "first": 2,
+      "top5": 5,
+      "top10": 12,
+      "ms": 261
+    },
+    "overlap5": 66,
+    "changedFirst": 9,
+    "byReader": {
+      "Y1": {
+        "n": 11,
+        "available": 11,
+        "pool": 10,
+        "scored": 10,
+        "first": 0,
+        "top5": 0,
+        "top10": 0,
+        "ms": 249
+      },
+      "Y2": {
+        "n": 24,
+        "available": 24,
+        "pool": 21,
+        "scored": 21,
+        "first": 2,
+        "top5": 5,
+        "top10": 11,
+        "ms": 259
+      },
+      "Y3": {
+        "n": 18,
+        "available": 18,
+        "pool": 11,
+        "scored": 11,
+        "first": 0,
+        "top5": 0,
+        "top10": 1,
+        "ms": 268
+      },
+      "Y4": {
+        "n": 15,
+        "available": 15,
+        "pool": 3,
+        "scored": 3,
+        "first": 0,
+        "top5": 0,
+        "top10": 0,
+        "ms": 271
+      }
+    },
+    "qualitative": {
+      "post386/Y1": "PPSPS",
+      "post386/Y2": "PSSUS",
+      "post386/Y3": "UPPSS",
+      "post386/Y4": "PPPSP"
+    },
+    "counts": {
+      "P": 10,
+      "S": 8,
+      "U": 2
+    }
+  },
+  "both": {
+    "main": {
+      "n": 68,
+      "available": 68,
+      "pool": 34,
+      "scored": 34,
+      "first": 0,
+      "top5": 3,
+      "top10": 5,
+      "ms": 296
+    },
+    "other": {
+      "n": 68,
+      "available": 68,
+      "pool": 37,
+      "scored": 37,
+      "first": 0,
+      "top5": 4,
+      "top10": 7,
+      "ms": 292
+    },
+    "overlap5": 110,
+    "changedFirst": 2,
+    "byReader": {
+      "Y1": {
+        "n": 11,
+        "available": 11,
+        "pool": 5,
+        "scored": 5,
+        "first": 0,
+        "top5": 0,
+        "top10": 0,
+        "ms": 281
+      },
+      "Y2": {
+        "n": 24,
+        "available": 24,
+        "pool": 11,
+        "scored": 11,
+        "first": 0,
+        "top5": 3,
+        "top10": 5,
+        "ms": 326
+      },
+      "Y3": {
+        "n": 18,
+        "available": 18,
+        "pool": 13,
+        "scored": 13,
+        "first": 0,
+        "top5": 0,
+        "top10": 0,
+        "ms": 308
+      },
+      "Y4": {
+        "n": 15,
+        "available": 15,
+        "pool": 5,
+        "scored": 5,
+        "first": 0,
+        "top5": 0,
+        "top10": 0,
+        "ms": 295
+      }
+    },
+    "qualitative": {
+      "post386/Y1": "SWWWW",
+      "post386/Y2": "PPSSP",
+      "post386/Y3": "UPPSS",
+      "post386/Y4": "SSSSS"
+    },
+    "counts": {
+      "S": 10,
+      "W": 4,
+      "P": 5,
+      "U": 1
+    }
+  }
+}

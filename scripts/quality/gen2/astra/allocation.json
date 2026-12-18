@@ -1,0 +1,602 @@
+{
+  "A01": {
+    "fold": "validation",
+    "category": "narrow",
+    "panel": ".--.--..---.--.--.-+--+."
+  },
+  "A02": {
+    "fold": "final",
+    "category": "mixed",
+    "panel": "...++-+-.+..--+-.----.--"
+  },
+  "A03": {
+    "fold": "validation",
+    "category": "low",
+    "panel": ".-.....--.-..-..+.-..+.."
+  },
+  "A04": {
+    "fold": "final",
+    "category": "elusive",
+    "panel": "-+.-..-+--++.-.+--+.--.."
+  },
+  "A05": {
+    "fold": "dev",
+    "category": "mainstream",
+    "panel": ".+--.-++--+-..----..--.."
+  },
+  "A06": {
+    "fold": "validation",
+    "category": "broad",
+    "panel": "--+-+-.-....-+.++.-+--+."
+  },
+  "A07": {
+    "fold": "final",
+    "category": "averse",
+    "panel": "---.---.-.+---..+.-.---."
+  },
+  "A08": {
+    "fold": "final",
+    "category": "narrow",
+    "panel": "-.-++-.-....+--+--+.---."
+  },
+  "A09": {
+    "fold": "validation",
+    "category": "mixed",
+    "panel": "---.-++.+---.-.-+..-.+-."
+  },
+  "A10": {
+    "fold": "final",
+    "category": "elusive",
+    "panel": "..-+.-+--..+-+.-+--.--.-"
+  },
+  "A11": {
+    "fold": "dev",
+    "category": "low",
+    "panel": ".-.--.-.-...-.+..-......"
+  },
+  "A12": {
+    "fold": "validation",
+    "category": "broad",
+    "panel": "..-++-+--..+-..--.---.-+"
+  },
+  "A13": {
+    "fold": "final",
+    "category": "mainstream",
+    "panel": "---..+.---.+.-+-+.-.-+-."
+  },
+  "A14": {
+    "fold": "dev",
+    "category": "averse",
+    "panel": "++--.-.-+..--...--.-----"
+  },
+  "A15": {
+    "fold": "dev",
+    "category": "mixed",
+    "panel": "-..--..-++--+.-..-----.+"
+  },
+  "A16": {
+    "fold": "dev",
+    "category": "narrow",
+    "panel": "-..-..---..+-+-++..+--+-"
+  },
+  "A17": {
+    "fold": "final",
+    "category": "broad",
+    "panel": ".+----.+.-.-+--..+..---+"
+  },
+  "A18": {
+    "fold": "final",
+    "category": "elusive",
+    "panel": "++-+.-.-+-..+-+---.-..+."
+  },
+  "A19": {
+    "fold": "final",
+    "category": "low",
+    "panel": "--..-...-.-.....+..-..+."
+  },
+  "A20": {
+    "fold": "final",
+    "category": "averse",
+    "panel": "..-++-+.--+-..+---.-.--."
+  },
+  "A21": {
+    "fold": "final",
+    "category": "mainstream",
+    "panel": "--+--..+++---.-+.--..-.."
+  },
+  "A22": {
+    "fold": "final",
+    "category": "mixed",
+    "panel": "-.-.+----.-+-.-+....--++"
+  },
+  "A23": {
+    "fold": "dev",
+    "category": "elusive",
+    "panel": ".-+-+.---.-..-+-.+---.-."
+  },
+  "A24": {
+    "fold": "validation",
+    "category": "averse",
+    "panel": "+---+-...---+....-+---.-"
+  },
+  "K01": {
+    "fold": "final",
+    "category": "narrow",
+    "panel": "--.-+.+-++-...----...-++"
+  },
+  "K02": {
+    "fold": "dev",
+    "category": "mainstream",
+    "panel": "..+.-.+.+-..-++--+-+-+.+"
+  },
+  "K03": {
+    "fold": "final",
+    "category": "averse",
+    "panel": "+--+-.--+-.-+...+-..+.+-"
+  },
+  "K04": {
+    "fold": "dev",
+    "category": "mixed",
+    "panel": "+--.+--.+-.-...++-.++++."
+  },
+  "K05": {
+    "fold": "dev",
+    "category": "broad",
+    "panel": "++-.+--++.+--..++++....-"
+  },
+  "K06": {
+    "fold": "validation",
+    "category": "elusive",
+    "panel": ".++.-++-.---.+---.+-.-.."
+  },
+  "K07": {
+    "fold": "validation",
+    "category": "low",
+    "panel": "...-......+-...-...---+."
+  },
+  "K08": {
+    "fold": "final",
+    "category": "mixed",
+    "panel": ".---..-.---..--..+-+--+-"
+  },
+  "K09": {
+    "fold": "validation",
+    "category": "averse",
+    "panel": "-.+.-..----..+-+--.+-.-+"
+  },
+  "K10": {
+    "fold": "final",
+    "category": "broad",
+    "panel": "+.+.-+--+..++.--+-+.-..+"
+  },
+  "K11": {
+    "fold": "final",
+    "category": "narrow",
+    "panel": "+.-.-.-.--.---..-+----+."
+  },
+  "K12": {
+    "fold": "dev",
+    "category": "elusive",
+    "panel": "+.--+.-.+-.---.+..-++-+."
+  },
+  "K13": {
+    "fold": "final",
+    "category": "low",
+    "panel": "+..+.-...-..+..+..-....-"
+  },
+  "K14": {
+    "fold": "final",
+    "category": "mainstream",
+    "panel": "-+---+..-.+.-++.-.+.-.--"
+  },
+  "K15": {
+    "fold": "final",
+    "category": "mixed",
+    "panel": "+-.+.---.-...++++.--+--."
+  },
+  "K16": {
+    "fold": "final",
+    "category": "narrow",
+    "panel": ".-+-.-.--.--.--...-+-++-"
+  },
+  "K17": {
+    "fold": "validation",
+    "category": "averse",
+    "panel": "-..----+-.+.+.--..-.-+--"
+  },
+  "K18": {
+    "fold": "final",
+    "category": "elusive",
+    "panel": "--+.-++-+-..+-..---..--."
+  },
+  "K19": {
+    "fold": "validation",
+    "category": "mainstream",
+    "panel": "..-.+-.--+-+-+++-.+...--"
+  },
+  "K20": {
+    "fold": "dev",
+    "category": "low",
+    "panel": ".--.+.-...-.........+-+."
+  },
+  "K21": {
+    "fold": "dev",
+    "category": "broad",
+    "panel": "--+.-+.-++.-.+.+.+--.-.+"
+  },
+  "K22": {
+    "fold": "final",
+    "category": "averse",
+    "panel": "-.-++.-+.---++..+-.-.-.-"
+  },
+  "K23": {
+    "fold": "final",
+    "category": "mixed",
+    "panel": "--.+.-.-+.+.-.++.+.++++-"
+  },
+  "K24": {
+    "fold": "validation",
+    "category": "elusive",
+    "panel": "+...+-+.--+-+.-+.+..--+-"
+  },
+  "P01": {
+    "fold": "final",
+    "category": "narrow",
+    "panel": "..--++...+---.-+---.+.--"
+  },
+  "P02": {
+    "fold": "final",
+    "category": "broad",
+    "panel": "+--+.-+++.....--.-+-.-+-"
+  },
+  "P03": {
+    "fold": "final",
+    "category": "mixed",
+    "panel": "-++..-...--+.-+-+.-.++-+"
+  },
+  "P04": {
+    "fold": "validation",
+    "category": "mainstream",
+    "panel": "+..--.-.++.-+..+++--.---"
+  },
+  "P05": {
+    "fold": "final",
+    "category": "low",
+    "panel": "....-.-.......-..--..++-"
+  },
+  "P06": {
+    "fold": "validation",
+    "category": "averse",
+    "panel": "---....--+--.-.-.-+-.--+"
+  },
+  "P07": {
+    "fold": "dev",
+    "category": "elusive",
+    "panel": "+.-.+--.+.--+.-.-..-+---"
+  },
+  "P08": {
+    "fold": "validation",
+    "category": "narrow",
+    "panel": "--.---.------.-.---...-."
+  },
+  "P09": {
+    "fold": "final",
+    "category": "mixed",
+    "panel": "---++-..-+-..---.--+..-."
+  },
+  "P10": {
+    "fold": "final",
+    "category": "averse",
+    "panel": "---.-..-.---.+-..+-----."
+  },
+  "P11": {
+    "fold": "dev",
+    "category": "broad",
+    "panel": ".+...-.-+.++-++++.-+-+.+"
+  },
+  "P12": {
+    "fold": "final",
+    "category": "elusive",
+    "panel": "-++---+-.-.--++..---...."
+  },
+  "P13": {
+    "fold": "final",
+    "category": "mainstream",
+    "panel": "-.-.+.-+--+-...++.---.+-"
+  },
+  "P14": {
+    "fold": "dev",
+    "category": "low",
+    "panel": "....-.+.-..---..-..-...."
+  },
+  "P15": {
+    "fold": "dev",
+    "category": "mixed",
+    "panel": "-----.-.-.+-..---++.-..-"
+  },
+  "P16": {
+    "fold": "final",
+    "category": "narrow",
+    "panel": "-------.+-.-.+..+.-.-++."
+  },
+  "P17": {
+    "fold": "final",
+    "category": "averse",
+    "panel": "+--+..+-+.--.--.-.-.--.-"
+  },
+  "P18": {
+    "fold": "dev",
+    "category": "mainstream",
+    "panel": "+-..++--+--.-+-+..--..-."
+  },
+  "P19": {
+    "fold": "validation",
+    "category": "broad",
+    "panel": "---++..--..-+.-.-.+---.-"
+  },
+  "P20": {
+    "fold": "validation",
+    "category": "elusive",
+    "panel": ".--+.-+++..-++--..+-.--."
+  },
+  "P21": {
+    "fold": "validation",
+    "category": "low",
+    "panel": "-.+.-.--.-....+.......-."
+  },
+  "P22": {
+    "fold": "final",
+    "category": "mixed",
+    "panel": ".--.+-..++.+-.+-.-+.---+"
+  },
+  "P23": {
+    "fold": "final",
+    "category": "averse",
+    "panel": "+--.+-+-+..-...+.--.++-+"
+  },
+  "P24": {
+    "fold": "dev",
+    "category": "elusive",
+    "panel": ".--..--+-++-+--..-+..-+."
+  },
+  "T01": {
+    "fold": "final",
+    "category": "elusive",
+    "panel": ".++..+--..-..-+.+---++--"
+  },
+  "T02": {
+    "fold": "final",
+    "category": "mainstream",
+    "panel": ".-.+-.-+.-.+++---+.--..-"
+  },
+  "T03": {
+    "fold": "final",
+    "category": "mixed",
+    "panel": ".++----.-..-...-+.-+-+-+"
+  },
+  "T04": {
+    "fold": "validation",
+    "category": "narrow",
+    "panel": "---...+--..----.--.-.-+-"
+  },
+  "T05": {
+    "fold": "final",
+    "category": "averse",
+    "panel": "-.-+.+.+-+-+..+--++-..-."
+  },
+  "T06": {
+    "fold": "dev",
+    "category": "low",
+    "panel": ".+.-.......+..-....--.-+"
+  },
+  "T07": {
+    "fold": "dev",
+    "category": "broad",
+    "panel": "..+---..++++++-..-++.+.+"
+  },
+  "T08": {
+    "fold": "dev",
+    "category": "mixed",
+    "panel": "-..+---.+-+.-.+.-.+-+.--"
+  },
+  "T09": {
+    "fold": "final",
+    "category": "averse",
+    "panel": ".-----+.++----.-+..-...-"
+  },
+  "T10": {
+    "fold": "validation",
+    "category": "elusive",
+    "panel": "..-...------.-+..---+-+-"
+  },
+  "T11": {
+    "fold": "final",
+    "category": "low",
+    "panel": ".-...-..-..+.+..--.....+"
+  },
+  "T12": {
+    "fold": "final",
+    "category": "narrow",
+    "panel": "+-..-.+--.-+-+-..-+--.-."
+  },
+  "T13": {
+    "fold": "final",
+    "category": "mainstream",
+    "panel": "..+---.+++.-.+----+..--."
+  },
+  "T14": {
+    "fold": "validation",
+    "category": "broad",
+    "panel": "+.+.++....-.+-.-+----+--"
+  },
+  "T15": {
+    "fold": "final",
+    "category": "mixed",
+    "panel": "--.+++...--.-.+-.+-++.++"
+  },
+  "T16": {
+    "fold": "validation",
+    "category": "averse",
+    "panel": ".-..--.+--.+++.--++-.-+."
+  },
+  "T17": {
+    "fold": "final",
+    "category": "elusive",
+    "panel": "--+-+-..--+.-..+++-.+-.."
+  },
+  "T18": {
+    "fold": "validation",
+    "category": "low",
+    "panel": "..-...-.--...+--...+...."
+  },
+  "T19": {
+    "fold": "validation",
+    "category": "narrow",
+    "panel": ".---.-.-+-.-----+.-..+.-"
+  },
+  "T20": {
+    "fold": "dev",
+    "category": "mainstream",
+    "panel": "-.-+..-.-+---.-.++--++.."
+  },
+  "T21": {
+    "fold": "final",
+    "category": "broad",
+    "panel": "--+---+..+...-+.-..-++--"
+  },
+  "T22": {
+    "fold": "dev",
+    "category": "mixed",
+    "panel": "-++-.---++.-.+...-++.-.-"
+  },
+  "T23": {
+    "fold": "dev",
+    "category": "averse",
+    "panel": "...+..---.-+--+--+--.-.-"
+  },
+  "T24": {
+    "fold": "final",
+    "category": "elusive",
+    "panel": "...-.+----+-+.++..+-.-+-"
+  },
+  "Y01": {
+    "fold": "final",
+    "category": "low",
+    "panel": ".-..+.-+..-+..........--"
+  },
+  "Y02": {
+    "fold": "dev",
+    "category": "mainstream",
+    "panel": "++.--.--++.-.+..--+.-+.-"
+  },
+  "Y03": {
+    "fold": "dev",
+    "category": "mixed",
+    "panel": "..-+-.-.+--+++---+..++.."
+  },
+  "Y04": {
+    "fold": "validation",
+    "category": "elusive",
+    "panel": "-+--+-+-..+-..++.-...-+-"
+  },
+  "Y05": {
+    "fold": "final",
+    "category": "narrow",
+    "panel": "-.--+.---.-+-.---..--.-."
+  },
+  "Y06": {
+    "fold": "final",
+    "category": "averse",
+    "panel": "-+..-+-.--.++++.-++..-.-"
+  },
+  "Y07": {
+    "fold": "dev",
+    "category": "broad",
+    "panel": ".-.++.-.-+---+--...-++.-"
+  },
+  "Y08": {
+    "fold": "final",
+    "category": "mixed",
+    "panel": "--.-----++.--+...-++...-"
+  },
+  "Y09": {
+    "fold": "dev",
+    "category": "mainstream",
+    "panel": "---.--+-+-+-.-.+...-+-.."
+  },
+  "Y10": {
+    "fold": "final",
+    "category": "narrow",
+    "panel": "+-----...-...---.--+.++-"
+  },
+  "Y11": {
+    "fold": "final",
+    "category": "elusive",
+    "panel": ".+-.+----+.-+-+-.-...+.-"
+  },
+  "Y12": {
+    "fold": "dev",
+    "category": "low",
+    "panel": "---....+...--....-+....."
+  },
+  "Y13": {
+    "fold": "validation",
+    "category": "averse",
+    "panel": ".+-.-.+-.+----+++...+.--"
+  },
+  "Y14": {
+    "fold": "final",
+    "category": "broad",
+    "panel": "+-+.-+..++--.++-+.+.+..-"
+  },
+  "Y15": {
+    "fold": "final",
+    "category": "mixed",
+    "panel": ".--+--.+---+--+.-...--.."
+  },
+  "Y16": {
+    "fold": "final",
+    "category": "elusive",
+    "panel": "---++.-+-..--.--..--+-.."
+  },
+  "Y17": {
+    "fold": "final",
+    "category": "narrow",
+    "panel": "-.-+---+.+--..--+.--+..."
+  },
+  "Y18": {
+    "fold": "validation",
+    "category": "mainstream",
+    "panel": "+-+-.--.+.-.++.+--+.-..+"
+  },
+  "Y19": {
+    "fold": "validation",
+    "category": "averse",
+    "panel": "--.-++--.--...+.-+.---.-"
+  },
+  "Y20": {
+    "fold": "validation",
+    "category": "low",
+    "panel": "-..-.......+.....-+.-.++"
+  },
+  "Y21": {
+    "fold": "dev",
+    "category": "mixed",
+    "panel": "..+-.-+.-++.--.+---+.+-."
+  },
+  "Y22": {
+    "fold": "final",
+    "category": "broad",
+    "panel": "-..++-.-.-+--.++++.-+.-."
+  },
+  "Y23": {
+    "fold": "final",
+    "category": "averse",
+    "panel": "-.--.-..--.++---.-.+--.-"
+  },
+  "Y24": {
+    "fold": "validation",
+    "category": "elusive",
+    "panel": "-.--+..-.-..+-++----..+-"
+  }
+}

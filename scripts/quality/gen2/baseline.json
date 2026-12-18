@@ -1,0 +1,2394 @@
+{
+  "44568221": {
+    "K1": {
+      "list": [
+        "The Magical Garden Adventure",
+        "The Adventures of Pinocchio",
+        "Louise, The Adventures of a Chicken",
+        "Lily's Little Garden: A Whimsical Kids Bedtime Story Picture Book",
+        "The Secret Door of the Enchanted Forest",
+        "The Cornfield Dragon",
+        "Dragon Keepers #1: The Dragon in the Sock Drawer",
+        "After the Fall (How Humpty Dumpty Got Back Up Again)",
+        "Bradley's Dragons",
+        "Dragon Keepers #4: The Dragon in the Volcano"
+      ],
+      "grades": "PWSPP",
+      "lost": [],
+      "reasons": 6,
+      "ms": 216,
+      "raw": 60,
+      "scored": 22,
+      "queryCount": 3,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "K2": {
+      "list": [
+        "Mousetronaut",
+        "Benny's Blocky Bathtub Blunder",
+        "Lily's Little Garden: A Whimsical Kids Bedtime Story Picture Book",
+        "The Adventures of Pinocchio",
+        "The Awesome, Impossible, Unstoppable Gadget",
+        "Tom Weekly 5: My Life and Other Weaponised Muffins",
+        "Happy Paws: A Branches Book (Layla and the Bots #1)",
+        "After the Fall (How Humpty Dumpty Got Back Up Again)",
+        "Alex Can't Sleep",
+        "The Cornfield Dragon"
+      ],
+      "grades": "SSPWS",
+      "lost": [
+        [
+          "Happy Paws: A Branches Book (Layla and the Bots #1)",
+          "below5"
+        ]
+      ],
+      "reasons": 6,
+      "ms": 79,
+      "raw": 56,
+      "scored": 12,
+      "queryCount": 3,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "P1": {
+      "list": [
+        "A Magical Odyssey",
+        "Island of Fog",
+        "Kerry and the Knight of the Forest",
+        "The Time Fetch",
+        "The Monsters of Rookhaven",
+        "The Hawks Trilogy 2-Book Box Set (The God Sword & The White Wolf)",
+        "Healer and Witch",
+        "Dragon Storm #5: Kai and Boneshadow",
+        "A Way between Worlds",
+        "When You Had Power (Nothing is Promised 1)"
+      ],
+      "grades": "PSSPP",
+      "lost": [
+        [
+          "The Accidental Apprentice",
+          "scored_unselected"
+        ]
+      ],
+      "reasons": 5,
+      "ms": 122,
+      "raw": 36,
+      "scored": 28,
+      "queryCount": 2,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "P2": {
+      "list": [
+        "Caveboy Dave: Not So Faboo",
+        "Dudes Take Over",
+        "Grandpa Is a Secret Supervillain: Old Habits Die Hard (and Explode)",
+        "How Lamar's Bad Prank Won a Bubba-Sized Trophy",
+        "I Funny",
+        "Mort Ziff Is Not Dead",
+        "Skinnybones",
+        "A Bedtime for Bear",
+        "Lucy & Andy Neanderthal: The Stone Cold Age",
+        "Funny Kid Fast Lane (Funny Kid, #15)"
+      ],
+      "grades": "S??SS",
+      "lost": [
+        [
+          "The Pudding Problem",
+          "scored_unselected"
+        ],
+        [
+          "Timmy Failure Prequel Novel",
+          "scored_unselected"
+        ]
+      ],
+      "reasons": 6,
+      "ms": 98,
+      "raw": 28,
+      "scored": 22,
+      "queryCount": 2,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "T1": {
+      "list": [
+        "The Comet's Curse",
+        "The Star Challengers Trilogy",
+        "Kingdom from Ashes",
+        "Fractured Sentinel",
+        "Space Drifters",
+        "Sky's End",
+        "Open Minds (Mindjack Book One)",
+        "The Guardian and The Queen",
+        "Whispers of Betrayal",
+        "Heir (A Good Morning America YA Book Club Pick)"
+      ],
+      "grades": "SSW??",
+      "lost": [
+        [
+          "Sky's End",
+          "below5"
+        ]
+      ],
+      "reasons": 7,
+      "ms": 222,
+      "raw": 37,
+      "scored": 21,
+      "queryCount": 2,
+      "changed": true,
+      "added": [],
+      "out": []
+    },
+    "T2": {
+      "list": [
+        "Trust Me, I'm Lying",
+        "Man With The Golden Falcons: A Young Adult Spy Thriller Adventure",
+        "Dead Shot",
+        "Between Shades of Gray",
+        "Valiant Ladies",
+        "Light Parade",
+        "The Hog Murders",
+        "Chaser",
+        "Escaping Toward Freedom",
+        "High Crimes: A totally gripping unputdownable crime thriller (August High Book 1)"
+      ],
+      "grades": "SPW??",
+      "lost": [
+        [
+          "Nightwalker",
+          "absent"
+        ],
+        [
+          "A Good Girl's Guide to Murder",
+          "absent"
+        ],
+        [
+          "The oracle code",
+          "absent"
+        ]
+      ],
+      "reasons": 9,
+      "ms": 292,
+      "raw": 39,
+      "scored": 32,
+      "queryCount": 2,
+      "changed": true,
+      "added": [],
+      "out": []
+    },
+    "A1": {
+      "list": [
+        "Talcon Star City",
+        "Blood, Faith, and Steel",
+        "When You Had Power (Nothing is Promised 1)",
+        "World Without Chance: Classic Pulp Science Fiction Stories in the Vein of Stanley G. Weinbaum",
+        "The Icarus Hunt"
+      ],
+      "grades": "PWPP?",
+      "lost": [],
+      "reasons": 2,
+      "ms": 522,
+      "raw": 40,
+      "scored": 25,
+      "queryCount": 2,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "A2": {
+      "list": [
+        "Her SEAL, Her Savior",
+        "The Room That Grows Hair",
+        "Plus Size Romance: Multi-Book Age Gap Enemies To Lovers Billionaire Romance",
+        "Stolen by Truths",
+        "Children of Idols"
+      ],
+      "grades": "WW?W?",
+      "lost": [
+        [
+          "His bloody project",
+          "absent"
+        ],
+        [
+          "Child 44",
+          "absent"
+        ]
+      ],
+      "reasons": 0,
+      "ms": 832,
+      "raw": 40,
+      "scored": 27,
+      "queryCount": 2,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "Y1": {
+      "list": [
+        "The ballad of songbirds and snakes /",
+        "The final warning /",
+        "Under this forgetful sky /",
+        "Hollowgirl : a Twinmaker novel /",
+        "The Scorch trials /",
+        "The knife of never letting go /",
+        "A song of salvation /",
+        "At the end of everything /",
+        "The tattooed heart /",
+        "Through the dark : a Darkest Minds collection /"
+      ],
+      "grades": "?P???",
+      "lost": [
+        [
+          "Ender's game /",
+          "scored_unselected"
+        ],
+        [
+          "The eye of minds /",
+          "scored_unselected"
+        ],
+        [
+          "The 5th Wave / BOOK 1",
+          "scored_unselected"
+        ]
+      ],
+      "reasons": 2,
+      "ms": 195,
+      "raw": 0,
+      "scored": 191,
+      "queryCount": 0,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "Y2": {
+      "list": [
+        "Last shot : a final four mystery /",
+        "Slam! /",
+        "In the same boat /",
+        "High heat /",
+        "Iceman /",
+        "Dirtbike daredevils /",
+        "Rez ball /",
+        "Coach Carter /",
+        "Straight punch /",
+        "Under the lights /"
+      ],
+      "grades": "P?S??",
+      "lost": [
+        [
+          "Alondra /",
+          "scored_unselected"
+        ],
+        [
+          "Rez ball /",
+          "below5"
+        ],
+        [
+          "Dairy queen /",
+          "scored_unselected"
+        ],
+        [
+          "Out of his league /",
+          "scored_unselected"
+        ],
+        [
+          "Curveball : the year I lost my grip /",
+          "scored_unselected"
+        ],
+        [
+          "After the shot drops /",
+          "scored_unselected"
+        ]
+      ],
+      "reasons": 4,
+      "ms": 227,
+      "raw": 0,
+      "scored": 194,
+      "queryCount": 0,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "Y3": {
+      "list": [
+        "The power of Six /",
+        "The illustrated man /",
+        "Victories greater than death /",
+        "Devil's pocket /",
+        "The fever code /",
+        "The final warning /",
+        "Mirror's edge /",
+        "Singing the Dogstar blues /",
+        "The final six /",
+        "The black key /"
+      ],
+      "grades": "??S??",
+      "lost": [
+        [
+          "The eye of minds /",
+          "scored_unselected"
+        ],
+        [
+          "Shade's children /",
+          "scored_unselected"
+        ],
+        [
+          "Survive the Dome /",
+          "check_export"
+        ],
+        [
+          "Any sign of life /",
+          "scored_unselected"
+        ]
+      ],
+      "reasons": 3,
+      "ms": 196,
+      "raw": 0,
+      "scored": 188,
+      "queryCount": 0,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "Y4": {
+      "list": [
+        "The Scarlet Pimpernel /",
+        "Ironhead : or, Once a young lady /",
+        "Catfishing on CatNet /",
+        "Code of honor /",
+        "On the road /",
+        "The Maltese falcon /",
+        "We all fall down /",
+        "Miss Peregrine's Home for Peculiar Children /",
+        "Me, the missing, and the dead /",
+        "Gulliver's travels /"
+      ],
+      "grades": "?W???",
+      "lost": [
+        [
+          "The body in the woods /",
+          "check_export"
+        ],
+        [
+          "City of saints & thieves /",
+          "check_export"
+        ],
+        [
+          "Warrior girl unearthed /",
+          "scored_unselected"
+        ],
+        [
+          "By the time you read this I'll be gone /",
+          "check_export"
+        ]
+      ],
+      "reasons": 3,
+      "ms": 207,
+      "raw": 0,
+      "scored": 198,
+      "queryCount": 0,
+      "changed": false,
+      "added": [],
+      "out": []
+    }
+  },
+  "aa47c54a": {
+    "K1": {
+      "list": [
+        "The Magical Garden Adventure",
+        "The Adventures of Pinocchio",
+        "After the Fall (How Humpty Dumpty Got Back Up Again)",
+        "Louise, The Adventures of a Chicken",
+        "The Secret Door of the Enchanted Forest",
+        "Lily's Little Garden: A Whimsical Kids Bedtime Story Picture Book",
+        "The Cornfield Dragon",
+        "Alex Can't Sleep",
+        "Bradley's Dragons",
+        "Dragon Keepers #1: The Dragon in the Sock Drawer"
+      ],
+      "grades": "PWPSP",
+      "lost": [],
+      "reasons": 6,
+      "ms": 187,
+      "raw": 60,
+      "scored": 22,
+      "queryCount": 3,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "K2": {
+      "list": [
+        "Mousetronaut",
+        "Benny's Blocky Bathtub Blunder",
+        "Lily's Little Garden: A Whimsical Kids Bedtime Story Picture Book",
+        "The Adventures of Pinocchio",
+        "The Awesome, Impossible, Unstoppable Gadget",
+        "Alex Can't Sleep",
+        "After the Fall (How Humpty Dumpty Got Back Up Again)",
+        "The Cornfield Dragon",
+        "Tom Weekly 5: My Life and Other Weaponised Muffins",
+        "Happy Paws: A Branches Book (Layla and the Bots #1)"
+      ],
+      "grades": "SSPWS",
+      "lost": [
+        [
+          "Happy Paws: A Branches Book (Layla and the Bots #1)",
+          "below5"
+        ]
+      ],
+      "reasons": 6,
+      "ms": 72,
+      "raw": 56,
+      "scored": 12,
+      "queryCount": 3,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "P1": {
+      "list": [
+        "A Magical Odyssey",
+        "Island of Fog",
+        "The Monsters of Rookhaven",
+        "Kerry and the Knight of the Forest",
+        "The Hero's Tomb",
+        "Healer and Witch",
+        "Dragon Storm #5: Kai and Boneshadow",
+        "The Hawks Trilogy 2-Book Box Set (The God Sword & The White Wolf)",
+        "The Time Fetch",
+        "The Accidental Apprentice"
+      ],
+      "grades": "PSPSP",
+      "lost": [
+        [
+          "The Accidental Apprentice",
+          "below5"
+        ]
+      ],
+      "reasons": 4,
+      "ms": 95,
+      "raw": 36,
+      "scored": 28,
+      "queryCount": 2,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "P2": {
+      "list": [
+        "Mort Ziff Is Not Dead",
+        "Caveboy Dave: Not So Faboo",
+        "Maxi's Secrets",
+        "I Funny",
+        "How Lamar's Bad Prank Won a Bubba-Sized Trophy",
+        "The Pudding Problem",
+        "Thonn!",
+        "The Secret Identity of Devon Delaney",
+        "Timmy Failure Prequel Novel",
+        "Ruby and Olivia"
+      ],
+      "grades": "PSPSS",
+      "lost": [
+        [
+          "The Pudding Problem",
+          "below5"
+        ],
+        [
+          "Timmy Failure Prequel Novel",
+          "below5"
+        ]
+      ],
+      "reasons": 7,
+      "ms": 72,
+      "raw": 28,
+      "scored": 22,
+      "queryCount": 2,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "T1": {
+      "list": [
+        "Kingdom from Ashes",
+        "Sky's End",
+        "The Guardian and The Queen",
+        "Whispers of Betrayal",
+        "The Dark Lands",
+        "Heir (A Good Morning America YA Book Club Pick)",
+        "Wired",
+        "The Star Challengers Trilogy",
+        "Bad Bloods: November Snow",
+        "The Comet's Curse"
+      ],
+      "grades": "WSPWW",
+      "lost": [
+        [
+          "The Star Challengers Trilogy",
+          "below5"
+        ],
+        [
+          "The Comet's Curse",
+          "below5"
+        ]
+      ],
+      "reasons": 6,
+      "ms": 145,
+      "raw": 37,
+      "scored": 21,
+      "queryCount": 2,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "T2": {
+      "list": [
+        "Trust Me, I'm Lying",
+        "High Crimes: A totally gripping unputdownable crime thriller (August High Book 1)",
+        "Man With The Golden Falcons: A Young Adult Spy Thriller Adventure",
+        "Dead Shot",
+        "Chaser",
+        "The Hog Murders",
+        "Light Parade",
+        "Bleed for Me",
+        "A Tap on the Window",
+        "Murder in Honolulu"
+      ],
+      "grades": "SWPWW",
+      "lost": [
+        [
+          "Nightwalker",
+          "absent"
+        ],
+        [
+          "A Good Girl's Guide to Murder",
+          "absent"
+        ],
+        [
+          "The oracle code",
+          "absent"
+        ]
+      ],
+      "reasons": 9,
+      "ms": 207,
+      "raw": 39,
+      "scored": 32,
+      "queryCount": 2,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "A1": {
+      "list": [
+        "Talcon Star City",
+        "Blood, Faith, and Steel",
+        "When You Had Power (Nothing is Promised 1)",
+        "Gryphon in Glory",
+        "World Without Chance: Classic Pulp Science Fiction Stories in the Vein of Stanley G. Weinbaum"
+      ],
+      "grades": "PWPWP",
+      "lost": [],
+      "reasons": 1,
+      "ms": 504,
+      "raw": 40,
+      "scored": 25,
+      "queryCount": 2,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "A2": {
+      "list": [
+        "Her SEAL, Her Savior",
+        "Stolen by Truths",
+        "The Room That Grows Hair",
+        "Plus Size Romance: Multi-Book Age Gap Enemies To Lovers Billionaire Romance",
+        "Children of Idols"
+      ],
+      "grades": "WWW??",
+      "lost": [
+        [
+          "His bloody project",
+          "absent"
+        ],
+        [
+          "Child 44",
+          "absent"
+        ]
+      ],
+      "reasons": 0,
+      "ms": 898,
+      "raw": 40,
+      "scored": 27,
+      "queryCount": 2,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "Y1": {
+      "list": [
+        "Through the dark : a Darkest Minds collection /",
+        "The illustrated man /",
+        "The ballad of songbirds and snakes /",
+        "The final warning /",
+        "Under this forgetful sky /",
+        "Hollowgirl : a Twinmaker novel /",
+        "The Scorch trials /",
+        "The knife of never letting go /",
+        "A song of salvation /",
+        "At the end of everything /"
+      ],
+      "grades": "???P?",
+      "lost": [
+        [
+          "Ender's game /",
+          "scored_unselected"
+        ],
+        [
+          "The eye of minds /",
+          "scored_unselected"
+        ],
+        [
+          "The 5th Wave / BOOK 1",
+          "scored_unselected"
+        ]
+      ],
+      "reasons": 2,
+      "ms": 206,
+      "raw": 0,
+      "scored": 191,
+      "queryCount": 0,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "Y2": {
+      "list": [
+        "Last shot : a final four mystery /",
+        "Slam! /",
+        "In the same boat /",
+        "High heat /",
+        "Iceman /",
+        "Dirtbike daredevils /",
+        "Rez ball /",
+        "Coach Carter /",
+        "Straight punch /",
+        "Under the lights /"
+      ],
+      "grades": "P?S??",
+      "lost": [
+        [
+          "Alondra /",
+          "scored_unselected"
+        ],
+        [
+          "Rez ball /",
+          "below5"
+        ],
+        [
+          "Dairy queen /",
+          "scored_unselected"
+        ],
+        [
+          "Out of his league /",
+          "scored_unselected"
+        ],
+        [
+          "Curveball : the year I lost my grip /",
+          "scored_unselected"
+        ],
+        [
+          "After the shot drops /",
+          "scored_unselected"
+        ]
+      ],
+      "reasons": 4,
+      "ms": 235,
+      "raw": 0,
+      "scored": 194,
+      "queryCount": 0,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "Y3": {
+      "list": [
+        "The power of Six /",
+        "The illustrated man /",
+        "Victories greater than death /",
+        "Devil's pocket /",
+        "The fever code /",
+        "The final warning /",
+        "Mirror's edge /",
+        "Singing the Dogstar blues /",
+        "The final six /",
+        "The black key /"
+      ],
+      "grades": "??S??",
+      "lost": [
+        [
+          "The eye of minds /",
+          "scored_unselected"
+        ],
+        [
+          "Shade's children /",
+          "scored_unselected"
+        ],
+        [
+          "Survive the Dome /",
+          "check_export"
+        ],
+        [
+          "Any sign of life /",
+          "scored_unselected"
+        ]
+      ],
+      "reasons": 3,
+      "ms": 192,
+      "raw": 0,
+      "scored": 188,
+      "queryCount": 0,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "Y4": {
+      "list": [
+        "The Scarlet Pimpernel /",
+        "Ironhead : or, Once a young lady /",
+        "Catfishing on CatNet /",
+        "Code of honor /",
+        "On the road /",
+        "The Maltese falcon /",
+        "We all fall down /",
+        "Miss Peregrine's Home for Peculiar Children /",
+        "Me, the missing, and the dead /",
+        "Gulliver's travels /"
+      ],
+      "grades": "?W???",
+      "lost": [
+        [
+          "The body in the woods /",
+          "check_export"
+        ],
+        [
+          "City of saints & thieves /",
+          "check_export"
+        ],
+        [
+          "Warrior girl unearthed /",
+          "scored_unselected"
+        ],
+        [
+          "By the time you read this I'll be gone /",
+          "check_export"
+        ]
+      ],
+      "reasons": 3,
+      "ms": 190,
+      "raw": 0,
+      "scored": 198,
+      "queryCount": 0,
+      "changed": false,
+      "added": [],
+      "out": []
+    }
+  },
+  "b6e5bd35": {
+    "K1": {
+      "list": [
+        "The Magical Garden Adventure",
+        "The Adventures of Pinocchio",
+        "Louise, The Adventures of a Chicken",
+        "Lily's Little Garden: A Whimsical Kids Bedtime Story Picture Book",
+        "The Secret Door of the Enchanted Forest",
+        "The Cornfield Dragon",
+        "Dragon Keepers #1: The Dragon in the Sock Drawer",
+        "After the Fall (How Humpty Dumpty Got Back Up Again)",
+        "Bradley's Dragons",
+        "Dragon Keepers #4: The Dragon in the Volcano"
+      ],
+      "grades": "PWSPP",
+      "lost": [],
+      "reasons": 6,
+      "ms": 187,
+      "raw": 60,
+      "scored": 22,
+      "queryCount": 3,
+      "changed": true,
+      "added": [
+        "Lily's Little Garden: A Whimsical Kids Bedtime Story Picture Book"
+      ],
+      "out": [
+        "After the Fall (How Humpty Dumpty Got Back Up Again)"
+      ]
+    },
+    "K2": {
+      "list": [
+        "Mousetronaut",
+        "Benny's Blocky Bathtub Blunder",
+        "Lily's Little Garden: A Whimsical Kids Bedtime Story Picture Book",
+        "The Adventures of Pinocchio",
+        "The Awesome, Impossible, Unstoppable Gadget",
+        "Tom Weekly 5: My Life and Other Weaponised Muffins",
+        "Happy Paws: A Branches Book (Layla and the Bots #1)",
+        "After the Fall (How Humpty Dumpty Got Back Up Again)",
+        "Alex Can't Sleep",
+        "The Cornfield Dragon"
+      ],
+      "grades": "SSPWS",
+      "lost": [
+        [
+          "Happy Paws: A Branches Book (Layla and the Bots #1)",
+          "below5"
+        ]
+      ],
+      "reasons": 6,
+      "ms": 71,
+      "raw": 56,
+      "scored": 12,
+      "queryCount": 3,
+      "changed": true,
+      "added": [],
+      "out": []
+    },
+    "P1": {
+      "list": [
+        "A Magical Odyssey",
+        "Island of Fog",
+        "The Hawks Trilogy 2-Book Box Set (The God Sword & The White Wolf)",
+        "Kerry and the Knight of the Forest",
+        "The Time Fetch",
+        "Dragon Storm #5: Kai and Boneshadow",
+        "The Monsters of Rookhaven",
+        "A Way between Worlds",
+        "Healer and Witch",
+        "When You Had Power (Nothing is Promised 1)"
+      ],
+      "grades": "PSWSP",
+      "lost": [
+        [
+          "The Accidental Apprentice",
+          "scored_unselected"
+        ]
+      ],
+      "reasons": 5,
+      "ms": 101,
+      "raw": 36,
+      "scored": 28,
+      "queryCount": 2,
+      "changed": true,
+      "added": [
+        "The Hawks Trilogy 2-Book Box Set (The God Sword & The White Wolf)",
+        "The Time Fetch"
+      ],
+      "out": [
+        "The Monsters of Rookhaven",
+        "The Hero's Tomb"
+      ]
+    },
+    "P2": {
+      "list": [
+        "Caveboy Dave: Not So Faboo",
+        "Dudes Take Over",
+        "Grandpa Is a Secret Supervillain: Old Habits Die Hard (and Explode)",
+        "How Lamar's Bad Prank Won a Bubba-Sized Trophy",
+        "I Funny",
+        "Mort Ziff Is Not Dead",
+        "Lucy & Andy Neanderthal: The Stone Cold Age",
+        "Funny Kid Fast Lane (Funny Kid, #15)",
+        "Skinnybones",
+        "A Bedtime for Bear"
+      ],
+      "grades": "S??SS",
+      "lost": [
+        [
+          "The Pudding Problem",
+          "scored_unselected"
+        ],
+        [
+          "Timmy Failure Prequel Novel",
+          "scored_unselected"
+        ]
+      ],
+      "reasons": 6,
+      "ms": 79,
+      "raw": 28,
+      "scored": 22,
+      "queryCount": 2,
+      "changed": true,
+      "added": [
+        "Dudes Take Over",
+        "Grandpa Is a Secret Supervillain: Old Habits Die Hard (and Explode)"
+      ],
+      "out": [
+        "Mort Ziff Is Not Dead",
+        "Maxi's Secrets"
+      ]
+    },
+    "T1": {
+      "list": [
+        "The Comet's Curse",
+        "Kingdom from Ashes",
+        "The Star Challengers Trilogy",
+        "Wired",
+        "Fractured Sentinel",
+        "Space Drifters",
+        "Sky's End",
+        "Open Minds (Mindjack Book One)",
+        "The Guardian and The Queen",
+        "Whispers of Betrayal"
+      ],
+      "grades": "SWSW?",
+      "lost": [
+        [
+          "Sky's End",
+          "below5"
+        ]
+      ],
+      "reasons": 6,
+      "ms": 199,
+      "raw": 37,
+      "scored": 21,
+      "queryCount": 2,
+      "changed": true,
+      "added": [
+        "The Comet's Curse",
+        "The Star Challengers Trilogy",
+        "Wired",
+        "Fractured Sentinel"
+      ],
+      "out": [
+        "Sky's End",
+        "The Guardian and The Queen",
+        "Whispers of Betrayal",
+        "The Dark Lands"
+      ]
+    },
+    "T2": {
+      "list": [
+        "Trust Me, I'm Lying",
+        "Man With The Golden Falcons: A Young Adult Spy Thriller Adventure",
+        "Dead Shot",
+        "Between Shades of Gray",
+        "Light Parade",
+        "Valiant Ladies",
+        "Soul Catcher",
+        "Chaser",
+        "Escaping Toward Freedom",
+        "The Hog Murders"
+      ],
+      "grades": "SPW??",
+      "lost": [
+        [
+          "Nightwalker",
+          "absent"
+        ],
+        [
+          "A Good Girl's Guide to Murder",
+          "absent"
+        ],
+        [
+          "The oracle code",
+          "absent"
+        ]
+      ],
+      "reasons": 9,
+      "ms": 279,
+      "raw": 39,
+      "scored": 32,
+      "queryCount": 2,
+      "changed": true,
+      "added": [
+        "Between Shades of Gray",
+        "Light Parade"
+      ],
+      "out": [
+        "High Crimes: A totally gripping unputdownable crime thriller (August High Book 1)",
+        "Chaser"
+      ]
+    },
+    "A1": {
+      "list": [
+        "Talcon Star City",
+        "Blood, Faith, and Steel",
+        "When You Had Power (Nothing is Promised 1)",
+        "Gryphon in Glory",
+        "The Central Intelligence: The Golden Amazon Saga, Book Seven"
+      ],
+      "grades": "PWPW?",
+      "lost": [],
+      "reasons": 1,
+      "ms": 493,
+      "raw": 40,
+      "scored": 25,
+      "queryCount": 2,
+      "changed": true,
+      "added": [
+        "The Central Intelligence: The Golden Amazon Saga, Book Seven"
+      ],
+      "out": [
+        "World Without Chance: Classic Pulp Science Fiction Stories in the Vein of Stanley G. Weinbaum"
+      ]
+    },
+    "A2": {
+      "list": [
+        "Her SEAL, Her Savior",
+        "Stolen by Truths",
+        "The Room That Grows Hair",
+        "Plus Size Romance: Multi-Book Age Gap Enemies To Lovers Billionaire Romance",
+        "Children of Idols"
+      ],
+      "grades": "WWW??",
+      "lost": [
+        [
+          "His bloody project",
+          "absent"
+        ],
+        [
+          "Child 44",
+          "absent"
+        ]
+      ],
+      "reasons": 0,
+      "ms": 886,
+      "raw": 40,
+      "scored": 27,
+      "queryCount": 2,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "Y1": {
+      "list": [
+        "The ballad of songbirds and snakes /",
+        "The final warning /",
+        "Under this forgetful sky /",
+        "Hollowgirl : a Twinmaker novel /",
+        "The Scorch trials /",
+        "The knife of never letting go /",
+        "A song of salvation /",
+        "At the end of everything /",
+        "The tattooed heart /",
+        "Through the dark : a Darkest Minds collection /"
+      ],
+      "grades": "?P???",
+      "lost": [
+        [
+          "Ender's game /",
+          "scored_unselected"
+        ],
+        [
+          "The eye of minds /",
+          "scored_unselected"
+        ],
+        [
+          "The 5th Wave / BOOK 1",
+          "scored_unselected"
+        ]
+      ],
+      "reasons": 2,
+      "ms": 196,
+      "raw": 0,
+      "scored": 191,
+      "queryCount": 0,
+      "changed": true,
+      "added": [
+        "Hollowgirl : a Twinmaker novel /",
+        "The Scorch trials /"
+      ],
+      "out": [
+        "Through the dark : a Darkest Minds collection /",
+        "The illustrated man /"
+      ]
+    },
+    "Y2": {
+      "list": [
+        "Last shot : a final four mystery /",
+        "Slam! /",
+        "In the same boat /",
+        "High heat /",
+        "Iceman /",
+        "Dirtbike daredevils /",
+        "Rez ball /",
+        "Coach Carter /",
+        "Straight punch /",
+        "Under the lights /"
+      ],
+      "grades": "P?S??",
+      "lost": [
+        [
+          "Alondra /",
+          "scored_unselected"
+        ],
+        [
+          "Rez ball /",
+          "below5"
+        ],
+        [
+          "Dairy queen /",
+          "scored_unselected"
+        ],
+        [
+          "Out of his league /",
+          "scored_unselected"
+        ],
+        [
+          "Curveball : the year I lost my grip /",
+          "scored_unselected"
+        ],
+        [
+          "After the shot drops /",
+          "scored_unselected"
+        ]
+      ],
+      "reasons": 4,
+      "ms": 204,
+      "raw": 0,
+      "scored": 194,
+      "queryCount": 0,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "Y3": {
+      "list": [
+        "The power of Six /",
+        "The illustrated man /",
+        "Victories greater than death /",
+        "Devil's pocket /",
+        "The fever code /",
+        "The final warning /",
+        "Mirror's edge /",
+        "Singing the Dogstar blues /",
+        "The final six /",
+        "The black key /"
+      ],
+      "grades": "??S??",
+      "lost": [
+        [
+          "The eye of minds /",
+          "scored_unselected"
+        ],
+        [
+          "Shade's children /",
+          "scored_unselected"
+        ],
+        [
+          "Survive the Dome /",
+          "check_export"
+        ],
+        [
+          "Any sign of life /",
+          "scored_unselected"
+        ]
+      ],
+      "reasons": 3,
+      "ms": 173,
+      "raw": 0,
+      "scored": 188,
+      "queryCount": 0,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "Y4": {
+      "list": [
+        "The Scarlet Pimpernel /",
+        "Ironhead : or, Once a young lady /",
+        "Catfishing on CatNet /",
+        "Code of honor /",
+        "On the road /",
+        "The Maltese falcon /",
+        "We all fall down /",
+        "Miss Peregrine's Home for Peculiar Children /",
+        "Me, the missing, and the dead /",
+        "Gulliver's travels /"
+      ],
+      "grades": "?W???",
+      "lost": [
+        [
+          "The body in the woods /",
+          "check_export"
+        ],
+        [
+          "City of saints & thieves /",
+          "check_export"
+        ],
+        [
+          "Warrior girl unearthed /",
+          "scored_unselected"
+        ],
+        [
+          "By the time you read this I'll be gone /",
+          "check_export"
+        ]
+      ],
+      "reasons": 3,
+      "ms": 186,
+      "raw": 0,
+      "scored": 198,
+      "queryCount": 0,
+      "changed": false,
+      "added": [],
+      "out": []
+    }
+  },
+  "3e85179c": {
+    "K1": {
+      "list": [
+        "The Magical Garden Adventure",
+        "The Adventures of Pinocchio",
+        "Louise, The Adventures of a Chicken",
+        "Lily's Little Garden: A Whimsical Kids Bedtime Story Picture Book",
+        "The Secret Door of the Enchanted Forest",
+        "The Cornfield Dragon",
+        "Dragon Keepers #1: The Dragon in the Sock Drawer",
+        "After the Fall (How Humpty Dumpty Got Back Up Again)",
+        "Bradley's Dragons",
+        "Dragon Keepers #4: The Dragon in the Volcano"
+      ],
+      "grades": "PWSPP",
+      "lost": [],
+      "reasons": 6,
+      "ms": 185,
+      "raw": 60,
+      "scored": 22,
+      "queryCount": 3,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "K2": {
+      "list": [
+        "Mousetronaut",
+        "Benny's Blocky Bathtub Blunder",
+        "Lily's Little Garden: A Whimsical Kids Bedtime Story Picture Book",
+        "The Adventures of Pinocchio",
+        "The Awesome, Impossible, Unstoppable Gadget",
+        "Tom Weekly 5: My Life and Other Weaponised Muffins",
+        "Happy Paws: A Branches Book (Layla and the Bots #1)",
+        "After the Fall (How Humpty Dumpty Got Back Up Again)",
+        "Alex Can't Sleep",
+        "The Cornfield Dragon"
+      ],
+      "grades": "SSPWS",
+      "lost": [
+        [
+          "Happy Paws: A Branches Book (Layla and the Bots #1)",
+          "below5"
+        ]
+      ],
+      "reasons": 6,
+      "ms": 73,
+      "raw": 56,
+      "scored": 12,
+      "queryCount": 3,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "P1": {
+      "list": [
+        "A Magical Odyssey",
+        "Island of Fog",
+        "Kerry and the Knight of the Forest",
+        "The Time Fetch",
+        "The Monsters of Rookhaven",
+        "The Hawks Trilogy 2-Book Box Set (The God Sword & The White Wolf)",
+        "Healer and Witch",
+        "Dragon Storm #5: Kai and Boneshadow",
+        "A Way between Worlds",
+        "When You Had Power (Nothing is Promised 1)"
+      ],
+      "grades": "PSSPP",
+      "lost": [
+        [
+          "The Accidental Apprentice",
+          "scored_unselected"
+        ]
+      ],
+      "reasons": 5,
+      "ms": 102,
+      "raw": 36,
+      "scored": 28,
+      "queryCount": 2,
+      "changed": true,
+      "added": [
+        "The Monsters of Rookhaven"
+      ],
+      "out": [
+        "The Hawks Trilogy 2-Book Box Set (The God Sword & The White Wolf)"
+      ]
+    },
+    "P2": {
+      "list": [
+        "Caveboy Dave: Not So Faboo",
+        "Dudes Take Over",
+        "Grandpa Is a Secret Supervillain: Old Habits Die Hard (and Explode)",
+        "How Lamar's Bad Prank Won a Bubba-Sized Trophy",
+        "I Funny",
+        "Mort Ziff Is Not Dead",
+        "Skinnybones",
+        "A Bedtime for Bear",
+        "Lucy & Andy Neanderthal: The Stone Cold Age",
+        "Funny Kid Fast Lane (Funny Kid, #15)"
+      ],
+      "grades": "S??SS",
+      "lost": [
+        [
+          "The Pudding Problem",
+          "scored_unselected"
+        ],
+        [
+          "Timmy Failure Prequel Novel",
+          "scored_unselected"
+        ]
+      ],
+      "reasons": 6,
+      "ms": 83,
+      "raw": 28,
+      "scored": 22,
+      "queryCount": 2,
+      "changed": true,
+      "added": [],
+      "out": []
+    },
+    "T1": {
+      "list": [
+        "The Comet's Curse",
+        "Kingdom from Ashes",
+        "The Star Challengers Trilogy",
+        "Fractured Sentinel",
+        "Space Drifters",
+        "Sky's End",
+        "Open Minds (Mindjack Book One)",
+        "The Guardian and The Queen",
+        "Whispers of Betrayal",
+        "Heir (A Good Morning America YA Book Club Pick)"
+      ],
+      "grades": "SWS??",
+      "lost": [
+        [
+          "Sky's End",
+          "below5"
+        ]
+      ],
+      "reasons": 7,
+      "ms": 203,
+      "raw": 37,
+      "scored": 21,
+      "queryCount": 2,
+      "changed": true,
+      "added": [
+        "Space Drifters"
+      ],
+      "out": [
+        "Wired"
+      ]
+    },
+    "T2": {
+      "list": [
+        "Trust Me, I'm Lying",
+        "Man With The Golden Falcons: A Young Adult Spy Thriller Adventure",
+        "Dead Shot",
+        "Between Shades of Gray",
+        "Valiant Ladies",
+        "Light Parade",
+        "Chaser",
+        "Escaping Toward Freedom",
+        "The Hog Murders",
+        "High Crimes: A totally gripping unputdownable crime thriller (August High Book 1)"
+      ],
+      "grades": "SPW??",
+      "lost": [
+        [
+          "Nightwalker",
+          "absent"
+        ],
+        [
+          "A Good Girl's Guide to Murder",
+          "absent"
+        ],
+        [
+          "The oracle code",
+          "absent"
+        ]
+      ],
+      "reasons": 9,
+      "ms": 270,
+      "raw": 39,
+      "scored": 32,
+      "queryCount": 2,
+      "changed": true,
+      "added": [
+        "Valiant Ladies"
+      ],
+      "out": [
+        "Light Parade"
+      ]
+    },
+    "A1": {
+      "list": [
+        "Talcon Star City",
+        "Blood, Faith, and Steel",
+        "When You Had Power (Nothing is Promised 1)",
+        "World Without Chance: Classic Pulp Science Fiction Stories in the Vein of Stanley G. Weinbaum",
+        "The Icarus Hunt"
+      ],
+      "grades": "PWPP?",
+      "lost": [],
+      "reasons": 2,
+      "ms": 449,
+      "raw": 40,
+      "scored": 25,
+      "queryCount": 2,
+      "changed": true,
+      "added": [
+        "World Without Chance: Classic Pulp Science Fiction Stories in the Vein of Stanley G. Weinbaum",
+        "The Icarus Hunt"
+      ],
+      "out": [
+        "Gryphon in Glory",
+        "The Central Intelligence: The Golden Amazon Saga, Book Seven"
+      ]
+    },
+    "A2": {
+      "list": [
+        "Her SEAL, Her Savior",
+        "The Room That Grows Hair",
+        "Plus Size Romance: Multi-Book Age Gap Enemies To Lovers Billionaire Romance",
+        "Stolen by Truths",
+        "Children of Idols"
+      ],
+      "grades": "WW?W?",
+      "lost": [
+        [
+          "His bloody project",
+          "absent"
+        ],
+        [
+          "Child 44",
+          "absent"
+        ]
+      ],
+      "reasons": 0,
+      "ms": 871,
+      "raw": 40,
+      "scored": 27,
+      "queryCount": 2,
+      "changed": true,
+      "added": [],
+      "out": []
+    },
+    "Y1": {
+      "list": [
+        "The ballad of songbirds and snakes /",
+        "The final warning /",
+        "Under this forgetful sky /",
+        "Hollowgirl : a Twinmaker novel /",
+        "The Scorch trials /",
+        "The knife of never letting go /",
+        "A song of salvation /",
+        "At the end of everything /",
+        "The tattooed heart /",
+        "Through the dark : a Darkest Minds collection /"
+      ],
+      "grades": "?P???",
+      "lost": [
+        [
+          "Ender's game /",
+          "scored_unselected"
+        ],
+        [
+          "The eye of minds /",
+          "scored_unselected"
+        ],
+        [
+          "The 5th Wave / BOOK 1",
+          "scored_unselected"
+        ]
+      ],
+      "reasons": 2,
+      "ms": 203,
+      "raw": 0,
+      "scored": 191,
+      "queryCount": 0,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "Y2": {
+      "list": [
+        "Last shot : a final four mystery /",
+        "Slam! /",
+        "In the same boat /",
+        "High heat /",
+        "Iceman /",
+        "Dirtbike daredevils /",
+        "Rez ball /",
+        "Coach Carter /",
+        "Straight punch /",
+        "Under the lights /"
+      ],
+      "grades": "P?S??",
+      "lost": [
+        [
+          "Alondra /",
+          "scored_unselected"
+        ],
+        [
+          "Rez ball /",
+          "below5"
+        ],
+        [
+          "Dairy queen /",
+          "scored_unselected"
+        ],
+        [
+          "Out of his league /",
+          "scored_unselected"
+        ],
+        [
+          "Curveball : the year I lost my grip /",
+          "scored_unselected"
+        ],
+        [
+          "After the shot drops /",
+          "scored_unselected"
+        ]
+      ],
+      "reasons": 4,
+      "ms": 226,
+      "raw": 0,
+      "scored": 194,
+      "queryCount": 0,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "Y3": {
+      "list": [
+        "The power of Six /",
+        "The illustrated man /",
+        "Victories greater than death /",
+        "Devil's pocket /",
+        "The fever code /",
+        "The final warning /",
+        "Mirror's edge /",
+        "Singing the Dogstar blues /",
+        "The final six /",
+        "The black key /"
+      ],
+      "grades": "??S??",
+      "lost": [
+        [
+          "The eye of minds /",
+          "scored_unselected"
+        ],
+        [
+          "Shade's children /",
+          "scored_unselected"
+        ],
+        [
+          "Survive the Dome /",
+          "check_export"
+        ],
+        [
+          "Any sign of life /",
+          "scored_unselected"
+        ]
+      ],
+      "reasons": 3,
+      "ms": 196,
+      "raw": 0,
+      "scored": 188,
+      "queryCount": 0,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "Y4": {
+      "list": [
+        "The Scarlet Pimpernel /",
+        "Ironhead : or, Once a young lady /",
+        "Catfishing on CatNet /",
+        "Code of honor /",
+        "On the road /",
+        "The Maltese falcon /",
+        "We all fall down /",
+        "Miss Peregrine's Home for Peculiar Children /",
+        "Me, the missing, and the dead /",
+        "Gulliver's travels /"
+      ],
+      "grades": "?W???",
+      "lost": [
+        [
+          "The body in the woods /",
+          "check_export"
+        ],
+        [
+          "City of saints & thieves /",
+          "check_export"
+        ],
+        [
+          "Warrior girl unearthed /",
+          "scored_unselected"
+        ],
+        [
+          "By the time you read this I'll be gone /",
+          "check_export"
+        ]
+      ],
+      "reasons": 3,
+      "ms": 205,
+      "raw": 0,
+      "scored": 198,
+      "queryCount": 0,
+      "changed": false,
+      "added": [],
+      "out": []
+    }
+  },
+  "8d5228cc": {
+    "K1": {
+      "list": [
+        "The Magical Garden Adventure",
+        "The Adventures of Pinocchio",
+        "Louise, The Adventures of a Chicken",
+        "Lily's Little Garden: A Whimsical Kids Bedtime Story Picture Book",
+        "The Secret Door of the Enchanted Forest",
+        "The Cornfield Dragon",
+        "Dragon Keepers #1: The Dragon in the Sock Drawer",
+        "After the Fall (How Humpty Dumpty Got Back Up Again)",
+        "Bradley's Dragons",
+        "Dragon Keepers #4: The Dragon in the Volcano"
+      ],
+      "grades": "PWSPP",
+      "lost": [],
+      "reasons": 6,
+      "ms": 192,
+      "raw": 60,
+      "scored": 22,
+      "queryCount": 3,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "K2": {
+      "list": [
+        "Mousetronaut",
+        "Benny's Blocky Bathtub Blunder",
+        "Lily's Little Garden: A Whimsical Kids Bedtime Story Picture Book",
+        "The Adventures of Pinocchio",
+        "The Awesome, Impossible, Unstoppable Gadget",
+        "Tom Weekly 5: My Life and Other Weaponised Muffins",
+        "Happy Paws: A Branches Book (Layla and the Bots #1)",
+        "After the Fall (How Humpty Dumpty Got Back Up Again)",
+        "Alex Can't Sleep",
+        "The Cornfield Dragon"
+      ],
+      "grades": "SSPWS",
+      "lost": [
+        [
+          "Happy Paws: A Branches Book (Layla and the Bots #1)",
+          "below5"
+        ]
+      ],
+      "reasons": 6,
+      "ms": 68,
+      "raw": 56,
+      "scored": 12,
+      "queryCount": 3,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "P1": {
+      "list": [
+        "A Magical Odyssey",
+        "Island of Fog",
+        "Kerry and the Knight of the Forest",
+        "The Time Fetch",
+        "The Monsters of Rookhaven",
+        "The Hawks Trilogy 2-Book Box Set (The God Sword & The White Wolf)",
+        "Healer and Witch",
+        "Dragon Storm #5: Kai and Boneshadow",
+        "A Way between Worlds",
+        "When You Had Power (Nothing is Promised 1)"
+      ],
+      "grades": "PSSPP",
+      "lost": [
+        [
+          "The Accidental Apprentice",
+          "scored_unselected"
+        ]
+      ],
+      "reasons": 6,
+      "ms": 108,
+      "raw": 36,
+      "scored": 28,
+      "queryCount": 2,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "P2": {
+      "list": [
+        "Caveboy Dave: Not So Faboo",
+        "Dudes Take Over",
+        "Grandpa Is a Secret Supervillain: Old Habits Die Hard (and Explode)",
+        "How Lamar's Bad Prank Won a Bubba-Sized Trophy",
+        "I Funny",
+        "Mort Ziff Is Not Dead",
+        "Skinnybones",
+        "A Bedtime for Bear",
+        "Lucy & Andy Neanderthal: The Stone Cold Age",
+        "Funny Kid Fast Lane (Funny Kid, #15)"
+      ],
+      "grades": "S??SS",
+      "lost": [
+        [
+          "The Pudding Problem",
+          "scored_unselected"
+        ],
+        [
+          "Timmy Failure Prequel Novel",
+          "scored_unselected"
+        ]
+      ],
+      "reasons": 6,
+      "ms": 83,
+      "raw": 28,
+      "scored": 22,
+      "queryCount": 2,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "T1": {
+      "list": [
+        "The Comet's Curse",
+        "The Star Challengers Trilogy",
+        "Kingdom from Ashes",
+        "Fractured Sentinel",
+        "Space Drifters",
+        "Sky's End",
+        "Open Minds (Mindjack Book One)",
+        "The Guardian and The Queen",
+        "Whispers of Betrayal",
+        "Heir (A Good Morning America YA Book Club Pick)"
+      ],
+      "grades": "SSW??",
+      "lost": [
+        [
+          "Sky's End",
+          "below5"
+        ]
+      ],
+      "reasons": 6,
+      "ms": 206,
+      "raw": 37,
+      "scored": 21,
+      "queryCount": 2,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "T2": {
+      "list": [
+        "Trust Me, I'm Lying",
+        "Man With The Golden Falcons: A Young Adult Spy Thriller Adventure",
+        "Dead Shot",
+        "Between Shades of Gray",
+        "Valiant Ladies",
+        "Light Parade",
+        "The Hog Murders",
+        "Chaser",
+        "Escaping Toward Freedom",
+        "High Crimes: A totally gripping unputdownable crime thriller (August High Book 1)"
+      ],
+      "grades": "SPW??",
+      "lost": [
+        [
+          "Nightwalker",
+          "absent"
+        ],
+        [
+          "A Good Girl's Guide to Murder",
+          "absent"
+        ],
+        [
+          "The oracle code",
+          "absent"
+        ]
+      ],
+      "reasons": 7,
+      "ms": 304,
+      "raw": 39,
+      "scored": 32,
+      "queryCount": 2,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "A1": {
+      "list": [
+        "Talcon Star City",
+        "Blood, Faith, and Steel",
+        "When You Had Power (Nothing is Promised 1)",
+        "World Without Chance: Classic Pulp Science Fiction Stories in the Vein of Stanley G. Weinbaum",
+        "The Icarus Hunt"
+      ],
+      "grades": "PWPP?",
+      "lost": [],
+      "reasons": 2,
+      "ms": 492,
+      "raw": 40,
+      "scored": 25,
+      "queryCount": 2,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "A2": {
+      "list": [
+        "Her SEAL, Her Savior",
+        "The Room That Grows Hair",
+        "Plus Size Romance: Multi-Book Age Gap Enemies To Lovers Billionaire Romance",
+        "Stolen by Truths",
+        "Children of Idols"
+      ],
+      "grades": "WW?W?",
+      "lost": [
+        [
+          "His bloody project",
+          "absent"
+        ],
+        [
+          "Child 44",
+          "absent"
+        ]
+      ],
+      "reasons": 0,
+      "ms": 850,
+      "raw": 40,
+      "scored": 27,
+      "queryCount": 2,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "Y1": {
+      "list": [
+        "The ballad of songbirds and snakes /",
+        "The final warning /",
+        "Under this forgetful sky /",
+        "Hollowgirl : a Twinmaker novel /",
+        "The Scorch trials /",
+        "The knife of never letting go /",
+        "A song of salvation /",
+        "At the end of everything /",
+        "The tattooed heart /",
+        "Through the dark : a Darkest Minds collection /"
+      ],
+      "grades": "?P???",
+      "lost": [
+        [
+          "Ender's game /",
+          "scored_unselected"
+        ],
+        [
+          "The eye of minds /",
+          "scored_unselected"
+        ],
+        [
+          "The 5th Wave / BOOK 1",
+          "scored_unselected"
+        ]
+      ],
+      "reasons": 2,
+      "ms": 180,
+      "raw": 0,
+      "scored": 191,
+      "queryCount": 0,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "Y2": {
+      "list": [
+        "Last shot : a final four mystery /",
+        "Slam! /",
+        "In the same boat /",
+        "High heat /",
+        "Iceman /",
+        "Dirtbike daredevils /",
+        "Rez ball /",
+        "Coach Carter /",
+        "Straight punch /",
+        "Under the lights /"
+      ],
+      "grades": "P?S??",
+      "lost": [
+        [
+          "Alondra /",
+          "scored_unselected"
+        ],
+        [
+          "Rez ball /",
+          "below5"
+        ],
+        [
+          "Dairy queen /",
+          "scored_unselected"
+        ],
+        [
+          "Out of his league /",
+          "scored_unselected"
+        ],
+        [
+          "Curveball : the year I lost my grip /",
+          "scored_unselected"
+        ],
+        [
+          "After the shot drops /",
+          "scored_unselected"
+        ]
+      ],
+      "reasons": 4,
+      "ms": 222,
+      "raw": 0,
+      "scored": 194,
+      "queryCount": 0,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "Y3": {
+      "list": [
+        "The power of Six /",
+        "The illustrated man /",
+        "Victories greater than death /",
+        "Devil's pocket /",
+        "The fever code /",
+        "The final warning /",
+        "Mirror's edge /",
+        "Singing the Dogstar blues /",
+        "The final six /",
+        "The black key /"
+      ],
+      "grades": "??S??",
+      "lost": [
+        [
+          "The eye of minds /",
+          "scored_unselected"
+        ],
+        [
+          "Shade's children /",
+          "scored_unselected"
+        ],
+        [
+          "Survive the Dome /",
+          "check_export"
+        ],
+        [
+          "Any sign of life /",
+          "scored_unselected"
+        ]
+      ],
+      "reasons": 4,
+      "ms": 204,
+      "raw": 0,
+      "scored": 188,
+      "queryCount": 0,
+      "changed": false,
+      "added": [],
+      "out": []
+    },
+    "Y4": {
+      "list": [
+        "The Scarlet Pimpernel /",
+        "Ironhead : or, Once a young lady /",
+        "Catfishing on CatNet /",
+        "Code of honor /",
+        "On the road /",
+        "The Maltese falcon /",
+        "We all fall down /",
+        "Miss Peregrine's Home for Peculiar Children /",
+        "Me, the missing, and the dead /",
+        "Gulliver's travels /"
+      ],
+      "grades": "?W???",
+      "lost": [
+        [
+          "The body in the woods /",
+          "check_export"
+        ],
+        [
+          "City of saints & thieves /",
+          "check_export"
+        ],
+        [
+          "Warrior girl unearthed /",
+          "scored_unselected"
+        ],
+        [
+          "By the time you read this I'll be gone /",
+          "check_export"
+        ]
+      ],
+      "reasons": 2,
+      "ms": 208,
+      "raw": 0,
+      "scored": 198,
+      "queryCount": 0,
+      "changed": false,
+      "added": [],
+      "out": []
+    }
+  },
+  "8d5228cc-fresh2": {
+    "K1": {
+      "list": [
+        "The Wise Owl",
+        "Journey to the Never-Ending Sea",
+        "Disney's The Lion King",
+        "Disney's The jungle book",
+        "Meet Fawn, the animal-talent fairy"
+      ],
+      "grades": "?????",
+      "lost": [
+        [
+          "Louise, The Adventures of a Chicken",
+          "absent"
+        ]
+      ],
+      "reasons": 2,
+      "ms": 246,
+      "raw": 75,
+      "scored": 21,
+      "queryCount": 9,
+      "changed": true,
+      "added": [
+        "The Wise Owl",
+        "Journey to the Never-Ending Sea",
+        "Disney's The Lion King",
+        "Disney's The jungle book",
+        "Meet Fawn, the animal-talent fairy"
+      ],
+      "out": [
+        "The Magical Garden Adventure",
+        "The Adventures of Pinocchio",
+        "Louise, The Adventures of a Chicken",
+        "Lily's Little Garden: A Whimsical Kids Bedtime Story Picture Book",
+        "The Secret Door of the Enchanted Forest"
+      ]
+    },
+    "K2": {
+      "list": [
+        "Astronauts",
+        "What color is my world?",
+        "Astronaut Academy",
+        "The inventor's secret",
+        "Inventor McGregor",
+        "I Want to Be an Astronaut"
+      ],
+      "grades": "?????",
+      "lost": [
+        [
+          "Mousetronaut",
+          "absent"
+        ],
+        [
+          "Benny's Blocky Bathtub Blunder",
+          "absent"
+        ],
+        [
+          "The Awesome, Impossible, Unstoppable Gadget",
+          "absent"
+        ],
+        [
+          "Happy Paws: A Branches Book (Layla and the Bots #1)",
+          "absent"
+        ]
+      ],
+      "reasons": 3,
+      "ms": 77,
+      "raw": 23,
+      "scored": 22,
+      "queryCount": 2,
+      "changed": true,
+      "added": [
+        "Astronauts",
+        "What color is my world?",
+        "Astronaut Academy",
+        "The inventor's secret",
+        "Inventor McGregor"
+      ],
+      "out": [
+        "Mousetronaut",
+        "Benny's Blocky Bathtub Blunder",
+        "Lily's Little Garden: A Whimsical Kids Bedtime Story Picture Book",
+        "The Adventures of Pinocchio",
+        "The Awesome, Impossible, Unstoppable Gadget"
+      ]
+    },
+    "P1": {
+      "list": [
+        "The Cardboard Kingdom",
+        "Stuart Little",
+        "Merlin's Last Quest",
+        "Dragon Captives (The Unwanteds Quests Book 1)",
+        "The Empty City",
+        "W.I.T.C.H. Graphic Novel 1",
+        "Flora & Ulysses",
+        "The Akhenaten Adventure",
+        "The Enchanted Castle",
+        "Five Children and It"
+      ],
+      "grades": "?????",
+      "lost": [
+        [
+          "Island of Fog",
+          "absent"
+        ],
+        [
+          "Kerry and the Knight of the Forest",
+          "absent"
+        ],
+        [
+          "The Accidental Apprentice",
+          "absent"
+        ]
+      ],
+      "reasons": 5,
+      "ms": 392,
+      "raw": 57,
+      "scored": 31,
+      "queryCount": 9,
+      "changed": true,
+      "added": [
+        "The Cardboard Kingdom",
+        "Stuart Little",
+        "Merlin's Last Quest",
+        "Dragon Captives (The Unwanteds Quests Book 1)",
+        "The Empty City"
+      ],
+      "out": [
+        "A Magical Odyssey",
+        "Island of Fog",
+        "Kerry and the Knight of the Forest",
+        "The Time Fetch",
+        "The Monsters of Rookhaven"
+      ]
+    },
+    "P2": {
+      "list": [
+        "Allergic",
+        "Kristy's Great Idea (graphic novel)",
+        "The lightning thief",
+        "Old School",
+        "The Crossover"
+      ],
+      "grades": "?????",
+      "lost": [
+        [
+          "Caveboy Dave: Not So Faboo",
+          "absent"
+        ],
+        [
+          "I Funny",
+          "absent"
+        ],
+        [
+          "How Lamar's Bad Prank Won a Bubba-Sized Trophy",
+          "absent"
+        ],
+        [
+          "The Pudding Problem",
+          "absent"
+        ],
+        [
+          "Timmy Failure Prequel Novel",
+          "absent"
+        ]
+      ],
+      "reasons": 0,
+      "ms": 54,
+      "raw": 16,
+      "scored": 7,
+      "queryCount": 2,
+      "changed": true,
+      "added": [
+        "Allergic",
+        "Kristy's Great Idea (graphic novel)",
+        "The lightning thief",
+        "Old School",
+        "The Crossover"
+      ],
+      "out": [
+        "Caveboy Dave: Not So Faboo",
+        "Dudes Take Over",
+        "Grandpa Is a Secret Supervillain: Old Habits Die Hard (and Explode)",
+        "How Lamar's Bad Prank Won a Bubba-Sized Trophy",
+        "I Funny"
+      ]
+    },
+    "T1": {
+      "list": [
+        "Teen Titans",
+        "Teen Titans Go!",
+        "Total Teen Adventure",
+        "Todd and Joey",
+        "Born of Fire"
+      ],
+      "grades": "?????",
+      "lost": [
+        [
+          "Sky's End",
+          "absent"
+        ],
+        [
+          "The Star Challengers Trilogy",
+          "absent"
+        ],
+        [
+          "The Comet's Curse",
+          "absent"
+        ]
+      ],
+      "reasons": 0,
+      "ms": 36,
+      "raw": 23,
+      "scored": 7,
+      "queryCount": 3,
+      "changed": true,
+      "added": [
+        "Teen Titans",
+        "Teen Titans Go!",
+        "Total Teen Adventure",
+        "Todd and Joey",
+        "Born of Fire"
+      ],
+      "out": [
+        "The Comet's Curse",
+        "The Star Challengers Trilogy",
+        "Kingdom from Ashes",
+        "Fractured Sentinel",
+        "Space Drifters"
+      ]
+    },
+    "T2": {
+      "list": [
+        "Sizzling sixteen",
+        "The Adventure of the Christmas Pudding",
+        "Mysterious skin",
+        "13 Short Mystery Novels",
+        "Bread"
+      ],
+      "grades": "?????",
+      "lost": [
+        [
+          "Trust Me, I'm Lying",
+          "absent"
+        ],
+        [
+          "Nightwalker",
+          "absent"
+        ],
+        [
+          "A Good Girl's Guide to Murder",
+          "absent"
+        ],
+        [
+          "The oracle code",
+          "absent"
+        ]
+      ],
+      "reasons": 1,
+      "ms": 30,
+      "raw": 21,
+      "scored": 7,
+      "queryCount": 3,
+      "changed": true,
+      "added": [
+        "Sizzling sixteen",
+        "The Adventure of the Christmas Pudding",
+        "Mysterious skin",
+        "13 Short Mystery Novels",
+        "Bread"
+      ],
+      "out": [
+        "Trust Me, I'm Lying",
+        "Man With The Golden Falcons: A Young Adult Spy Thriller Adventure",
+        "Dead Shot",
+        "Between Shades of Gray",
+        "Valiant Ladies"
+      ]
+    },
+    "A1": {
+      "list": [
+        "She",
+        "Birth of a nation",
+        "The Pyrates"
+      ],
+      "grades": "???",
+      "lost": [],
+      "reasons": 1,
+      "ms": 241,
+      "raw": 40,
+      "scored": 27,
+      "queryCount": 5,
+      "changed": true,
+      "added": [
+        "She",
+        "Birth of a nation",
+        "The Pyrates"
+      ],
+      "out": [
+        "Talcon Star City",
+        "Blood, Faith, and Steel",
+        "When You Had Power (Nothing is Promised 1)",
+        "World Without Chance: Classic Pulp Science Fiction Stories in the Vein of Stanley G. Weinbaum",
+        "The Icarus Hunt"
+      ]
+    },
+    "A2": {
+      "list": [
+        "His bloody project",
+        "Child 44",
+        "Cold Cold Sea",
+        "Family ties",
+        "The disappearance of Adèle Bedeau"
+      ],
+      "grades": "SS???",
+      "lost": [],
+      "reasons": 2,
+      "ms": 33,
+      "raw": 16,
+      "scored": 9,
+      "queryCount": 2,
+      "changed": true,
+      "added": [
+        "His bloody project",
+        "Child 44",
+        "Cold Cold Sea",
+        "Family ties",
+        "The disappearance of Adèle Bedeau"
+      ],
+      "out": [
+        "Her SEAL, Her Savior",
+        "The Room That Grows Hair",
+        "Plus Size Romance: Multi-Book Age Gap Enemies To Lovers Billionaire Romance",
+        "Stolen by Truths",
+        "Children of Idols"
+      ]
+    }
+  }
+}
