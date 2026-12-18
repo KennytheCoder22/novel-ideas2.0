@@ -1,0 +1,4350 @@
+{
+  "inputHash": "cff3cb27bf253ecb67831fba8e5dc356b4bf170e9a76874e51e0858286e038eb",
+  "cuts": [
+    1,
+    3,
+    5
+  ],
+  "current": {
+    "sessions": 12,
+    "before": {
+      "strong": [
+        4,
+        13,
+        23
+      ],
+      "covered": [
+        4,
+        8,
+        10
+      ],
+      "weak5": 15,
+      "unverified5": 0
+    },
+    "after": {
+      "strong": [
+        4,
+        14,
+        23
+      ],
+      "covered": [
+        4,
+        8,
+        10
+      ],
+      "weak5": 15,
+      "unverified5": 0
+    },
+    "regressions": [],
+    "lostCoverage5": [],
+    "gainedCoverage5": []
+  },
+  "historical": {
+    "sessions": 60,
+    "before": {
+      "strong": [
+        26,
+        84,
+        135
+      ],
+      "covered": [
+        26,
+        49,
+        55
+      ],
+      "weak5": 52,
+      "unverified5": 7
+    },
+    "after": {
+      "strong": [
+        26,
+        85,
+        135
+      ],
+      "covered": [
+        26,
+        49,
+        55
+      ],
+      "weak5": 52,
+      "unverified5": 7
+    },
+    "regressions": [],
+    "lostCoverage5": [],
+    "gainedCoverage5": []
+  },
+  "byReader": {
+    "K1": {
+      "sessions": 6,
+      "before": {
+        "strong": [
+          2,
+          6,
+          11
+        ],
+        "covered": [
+          2,
+          4,
+          5
+        ],
+        "weak5": 5,
+        "unverified5": 0
+      },
+      "after": {
+        "strong": [
+          2,
+          6,
+          11
+        ],
+        "covered": [
+          2,
+          4,
+          5
+        ],
+        "weak5": 5,
+        "unverified5": 0
+      },
+      "regressions": [],
+      "lostCoverage5": [],
+      "gainedCoverage5": []
+    },
+    "K2": {
+      "sessions": 6,
+      "before": {
+        "strong": [
+          0,
+          3,
+          11
+        ],
+        "covered": [
+          0,
+          3,
+          4
+        ],
+        "weak5": 8,
+        "unverified5": 0
+      },
+      "after": {
+        "strong": [
+          0,
+          3,
+          11
+        ],
+        "covered": [
+          0,
+          3,
+          4
+        ],
+        "weak5": 8,
+        "unverified5": 0
+      },
+      "regressions": [],
+      "lostCoverage5": [],
+      "gainedCoverage5": []
+    },
+    "P1": {
+      "sessions": 6,
+      "before": {
+        "strong": [
+          5,
+          11,
+          17
+        ],
+        "covered": [
+          5,
+          5,
+          6
+        ],
+        "weak5": 2,
+        "unverified5": 0
+      },
+      "after": {
+        "strong": [
+          5,
+          11,
+          17
+        ],
+        "covered": [
+          5,
+          5,
+          6
+        ],
+        "weak5": 2,
+        "unverified5": 0
+      },
+      "regressions": [],
+      "lostCoverage5": [],
+      "gainedCoverage5": []
+    },
+    "P2": {
+      "sessions": 6,
+      "before": {
+        "strong": [
+          5,
+          11,
+          17
+        ],
+        "covered": [
+          5,
+          5,
+          5
+        ],
+        "weak5": 4,
+        "unverified5": 0
+      },
+      "after": {
+        "strong": [
+          5,
+          11,
+          17
+        ],
+        "covered": [
+          5,
+          5,
+          5
+        ],
+        "weak5": 4,
+        "unverified5": 0
+      },
+      "regressions": [],
+      "lostCoverage5": [],
+      "gainedCoverage5": []
+    },
+    "T1": {
+      "sessions": 6,
+      "before": {
+        "strong": [
+          5,
+          11,
+          13
+        ],
+        "covered": [
+          5,
+          6,
+          6
+        ],
+        "weak5": 6,
+        "unverified5": 1
+      },
+      "after": {
+        "strong": [
+          5,
+          11,
+          13
+        ],
+        "covered": [
+          5,
+          6,
+          6
+        ],
+        "weak5": 6,
+        "unverified5": 1
+      },
+      "regressions": [],
+      "lostCoverage5": [],
+      "gainedCoverage5": []
+    },
+    "T2": {
+      "sessions": 6,
+      "before": {
+        "strong": [
+          1,
+          7,
+          9
+        ],
+        "covered": [
+          1,
+          6,
+          6
+        ],
+        "weak5": 10,
+        "unverified5": 1
+      },
+      "after": {
+        "strong": [
+          1,
+          8,
+          9
+        ],
+        "covered": [
+          1,
+          6,
+          6
+        ],
+        "weak5": 10,
+        "unverified5": 1
+      },
+      "regressions": [],
+      "lostCoverage5": [],
+      "gainedCoverage5": []
+    },
+    "A1": {
+      "sessions": 6,
+      "before": {
+        "strong": [
+          2,
+          7,
+          11
+        ],
+        "covered": [
+          2,
+          5,
+          5
+        ],
+        "weak5": 3,
+        "unverified5": 4
+      },
+      "after": {
+        "strong": [
+          2,
+          7,
+          11
+        ],
+        "covered": [
+          2,
+          5,
+          5
+        ],
+        "weak5": 3,
+        "unverified5": 4
+      },
+      "regressions": [],
+      "lostCoverage5": [],
+      "gainedCoverage5": []
+    },
+    "A2": {
+      "sessions": 6,
+      "before": {
+        "strong": [
+          0,
+          7,
+          10
+        ],
+        "covered": [
+          0,
+          5,
+          5
+        ],
+        "weak5": 9,
+        "unverified5": 1
+      },
+      "after": {
+        "strong": [
+          0,
+          7,
+          10
+        ],
+        "covered": [
+          0,
+          5,
+          5
+        ],
+        "weak5": 9,
+        "unverified5": 1
+      },
+      "regressions": [],
+      "lostCoverage5": [],
+      "gainedCoverage5": []
+    },
+    "Y1": {
+      "sessions": 6,
+      "before": {
+        "strong": [
+          1,
+          5,
+          9
+        ],
+        "covered": [
+          1,
+          3,
+          5
+        ],
+        "weak5": 3,
+        "unverified5": 0
+      },
+      "after": {
+        "strong": [
+          1,
+          5,
+          9
+        ],
+        "covered": [
+          1,
+          3,
+          5
+        ],
+        "weak5": 3,
+        "unverified5": 0
+      },
+      "regressions": [],
+      "lostCoverage5": [],
+      "gainedCoverage5": []
+    },
+    "Y2": {
+      "sessions": 6,
+      "before": {
+        "strong": [
+          5,
+          10,
+          21
+        ],
+        "covered": [
+          5,
+          5,
+          6
+        ],
+        "weak5": 1,
+        "unverified5": 0
+      },
+      "after": {
+        "strong": [
+          5,
+          10,
+          21
+        ],
+        "covered": [
+          5,
+          5,
+          6
+        ],
+        "weak5": 1,
+        "unverified5": 0
+      },
+      "regressions": [],
+      "lostCoverage5": [],
+      "gainedCoverage5": []
+    },
+    "Y3": {
+      "sessions": 6,
+      "before": {
+        "strong": [
+          1,
+          9,
+          15
+        ],
+        "covered": [
+          1,
+          5,
+          6
+        ],
+        "weak5": 4,
+        "unverified5": 0
+      },
+      "after": {
+        "strong": [
+          1,
+          9,
+          15
+        ],
+        "covered": [
+          1,
+          5,
+          6
+        ],
+        "weak5": 4,
+        "unverified5": 0
+      },
+      "regressions": [],
+      "lostCoverage5": [],
+      "gainedCoverage5": []
+    },
+    "Y4": {
+      "sessions": 6,
+      "before": {
+        "strong": [
+          3,
+          10,
+          14
+        ],
+        "covered": [
+          3,
+          5,
+          6
+        ],
+        "weak5": 12,
+        "unverified5": 0
+      },
+      "after": {
+        "strong": [
+          3,
+          11,
+          14
+        ],
+        "covered": [
+          3,
+          5,
+          6
+        ],
+        "weak5": 12,
+        "unverified5": 0
+      },
+      "regressions": [],
+      "lostCoverage5": [],
+      "gainedCoverage5": []
+    }
+  },
+  "byBatch": {
+    "post386": {
+      "sessions": 12,
+      "before": {
+        "strong": [
+          4,
+          13,
+          23
+        ],
+        "covered": [
+          4,
+          8,
+          10
+        ],
+        "weak5": 15,
+        "unverified5": 0
+      },
+      "after": {
+        "strong": [
+          4,
+          14,
+          23
+        ],
+        "covered": [
+          4,
+          8,
+          10
+        ],
+        "weak5": 15,
+        "unverified5": 0
+      },
+      "regressions": [],
+      "lostCoverage5": [],
+      "gainedCoverage5": []
+    },
+    "dec10": {
+      "sessions": 12,
+      "before": {
+        "strong": [
+          8,
+          19,
+          30
+        ],
+        "covered": [
+          8,
+          10,
+          11
+        ],
+        "weak5": 8,
+        "unverified5": 0
+      },
+      "after": {
+        "strong": [
+          8,
+          19,
+          30
+        ],
+        "covered": [
+          8,
+          10,
+          11
+        ],
+        "weak5": 8,
+        "unverified5": 0
+      },
+      "regressions": [],
+      "lostCoverage5": [],
+      "gainedCoverage5": []
+    },
+    "dec11": {
+      "sessions": 12,
+      "before": {
+        "strong": [
+          4,
+          14,
+          22
+        ],
+        "covered": [
+          4,
+          9,
+          10
+        ],
+        "weak5": 15,
+        "unverified5": 1
+      },
+      "after": {
+        "strong": [
+          4,
+          14,
+          22
+        ],
+        "covered": [
+          4,
+          9,
+          10
+        ],
+        "weak5": 15,
+        "unverified5": 1
+      },
+      "regressions": [],
+      "lostCoverage5": [],
+      "gainedCoverage5": []
+    },
+    "dec15": {
+      "sessions": 12,
+      "before": {
+        "strong": [
+          5,
+          23,
+          34
+        ],
+        "covered": [
+          5,
+          12,
+          12
+        ],
+        "weak5": 8,
+        "unverified5": 2
+      },
+      "after": {
+        "strong": [
+          5,
+          23,
+          34
+        ],
+        "covered": [
+          5,
+          12,
+          12
+        ],
+        "weak5": 8,
+        "unverified5": 2
+      },
+      "regressions": [],
+      "lostCoverage5": [],
+      "gainedCoverage5": []
+    },
+    "post377": {
+      "sessions": 12,
+      "before": {
+        "strong": [
+          5,
+          16,
+          25
+        ],
+        "covered": [
+          5,
+          10,
+          11
+        ],
+        "weak5": 9,
+        "unverified5": 2
+      },
+      "after": {
+        "strong": [
+          5,
+          17,
+          25
+        ],
+        "covered": [
+          5,
+          10,
+          11
+        ],
+        "weak5": 9,
+        "unverified5": 2
+      },
+      "regressions": [],
+      "lostCoverage5": [],
+      "gainedCoverage5": []
+    },
+    "post381": {
+      "sessions": 12,
+      "before": {
+        "strong": [
+          4,
+          12,
+          24
+        ],
+        "covered": [
+          4,
+          8,
+          11
+        ],
+        "weak5": 12,
+        "unverified5": 2
+      },
+      "after": {
+        "strong": [
+          4,
+          12,
+          24
+        ],
+        "covered": [
+          4,
+          8,
+          11
+        ],
+        "weak5": 12,
+        "unverified5": 2
+      },
+      "regressions": [],
+      "lostCoverage5": [],
+      "gainedCoverage5": []
+    }
+  },
+  "byBand": {
+    "K–2": {
+      "sessions": 12,
+      "before": {
+        "strong": [
+          2,
+          9,
+          22
+        ],
+        "covered": [
+          2,
+          7,
+          9
+        ],
+        "weak5": 13,
+        "unverified5": 0
+      },
+      "after": {
+        "strong": [
+          2,
+          9,
+          22
+        ],
+        "covered": [
+          2,
+          7,
+          9
+        ],
+        "weak5": 13,
+        "unverified5": 0
+      },
+      "regressions": [],
+      "lostCoverage5": [],
+      "gainedCoverage5": []
+    },
+    "Pre-Teens": {
+      "sessions": 12,
+      "before": {
+        "strong": [
+          10,
+          22,
+          34
+        ],
+        "covered": [
+          10,
+          10,
+          11
+        ],
+        "weak5": 6,
+        "unverified5": 0
+      },
+      "after": {
+        "strong": [
+          10,
+          22,
+          34
+        ],
+        "covered": [
+          10,
+          10,
+          11
+        ],
+        "weak5": 6,
+        "unverified5": 0
+      },
+      "regressions": [],
+      "lostCoverage5": [],
+      "gainedCoverage5": []
+    },
+    "Teens": {
+      "sessions": 12,
+      "before": {
+        "strong": [
+          6,
+          18,
+          22
+        ],
+        "covered": [
+          6,
+          12,
+          12
+        ],
+        "weak5": 16,
+        "unverified5": 2
+      },
+      "after": {
+        "strong": [
+          6,
+          19,
+          22
+        ],
+        "covered": [
+          6,
+          12,
+          12
+        ],
+        "weak5": 16,
+        "unverified5": 2
+      },
+      "regressions": [],
+      "lostCoverage5": [],
+      "gainedCoverage5": []
+    },
+    "Adults": {
+      "sessions": 12,
+      "before": {
+        "strong": [
+          2,
+          14,
+          21
+        ],
+        "covered": [
+          2,
+          10,
+          10
+        ],
+        "weak5": 12,
+        "unverified5": 5
+      },
+      "after": {
+        "strong": [
+          2,
+          14,
+          21
+        ],
+        "covered": [
+          2,
+          10,
+          10
+        ],
+        "weak5": 12,
+        "unverified5": 5
+      },
+      "regressions": [],
+      "lostCoverage5": [],
+      "gainedCoverage5": []
+    },
+    "YVHS Teens": {
+      "sessions": 24,
+      "before": {
+        "strong": [
+          10,
+          34,
+          59
+        ],
+        "covered": [
+          10,
+          18,
+          23
+        ],
+        "weak5": 20,
+        "unverified5": 0
+      },
+      "after": {
+        "strong": [
+          10,
+          35,
+          59
+        ],
+        "covered": [
+          10,
+          18,
+          23
+        ],
+        "weak5": 20,
+        "unverified5": 0
+      },
+      "regressions": [],
+      "lostCoverage5": [],
+      "gainedCoverage5": []
+    }
+  },
+  "rows": [
+    {
+      "key": "post386/K1",
+      "batch": "post386",
+      "id": "K1",
+      "band": "K–2",
+      "cards": 20,
+      "ratings": 8,
+      "before": {
+        "order": [
+          6,
+          1,
+          2,
+          5,
+          9,
+          10,
+          7,
+          3,
+          8,
+          4
+        ],
+        "grades": "PPWPWWUPPS",
+        "first": 10,
+        "strong": [
+          0,
+          0,
+          0
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          6,
+          1,
+          2,
+          5,
+          9,
+          10,
+          7,
+          3,
+          8,
+          4
+        ],
+        "grades": "PPWPWWUPPS",
+        "first": 10,
+        "strong": [
+          0,
+          0,
+          0
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post386/K2",
+      "batch": "post386",
+      "id": "K2",
+      "band": "K–2",
+      "cards": 31,
+      "ratings": 8,
+      "before": {
+        "order": [
+          3,
+          5,
+          4,
+          1,
+          10,
+          6,
+          7,
+          2,
+          9,
+          8
+        ],
+        "grades": "PSWSSWPSWU",
+        "first": 2,
+        "strong": [
+          0,
+          1,
+          3
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          3,
+          5,
+          4,
+          1,
+          10,
+          6,
+          7,
+          2,
+          9,
+          8
+        ],
+        "grades": "PSWSSWPSWU",
+        "first": 2,
+        "strong": [
+          0,
+          1,
+          3
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post386/P1",
+      "batch": "post386",
+      "id": "P1",
+      "band": "Pre-Teens",
+      "cards": 21,
+      "ratings": 8,
+      "before": {
+        "order": [
+          1,
+          7,
+          8,
+          6,
+          4,
+          3,
+          2,
+          5,
+          10,
+          9
+        ],
+        "grades": "PPWPSPSPSP",
+        "first": 5,
+        "strong": [
+          0,
+          0,
+          1
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          1,
+          7,
+          8,
+          6,
+          4,
+          3,
+          2,
+          5,
+          10,
+          9
+        ],
+        "grades": "PPWPSPSPSP",
+        "first": 5,
+        "strong": [
+          0,
+          0,
+          1
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post386/P2",
+      "batch": "post386",
+      "id": "P2",
+      "band": "Pre-Teens",
+      "cards": 20,
+      "ratings": 8,
+      "before": {
+        "order": [
+          4,
+          10,
+          2,
+          5,
+          1,
+          3,
+          8,
+          6,
+          7,
+          9
+        ],
+        "grades": "SWSSPPPSWS",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          3
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          4,
+          10,
+          2,
+          5,
+          1,
+          3,
+          8,
+          6,
+          7,
+          9
+        ],
+        "grades": "SWSSPPPSWS",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          3
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post386/T1",
+      "batch": "post386",
+      "id": "T1",
+      "band": "Teens",
+      "cards": 39,
+      "ratings": 8,
+      "before": {
+        "order": [
+          10,
+          6,
+          8,
+          2,
+          5,
+          7,
+          1,
+          9,
+          3,
+          4
+        ],
+        "grades": "SPSSWWWPPW",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          3
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          10,
+          6,
+          8,
+          2,
+          5,
+          1,
+          7,
+          9,
+          3,
+          4
+        ],
+        "grades": "SPSSWWWPPW",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          3
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post386/T2",
+      "batch": "post386",
+      "id": "T2",
+      "band": "Teens",
+      "cards": 40,
+      "ratings": 8,
+      "before": {
+        "order": [
+          3,
+          8,
+          1,
+          9,
+          10,
+          6,
+          5,
+          2,
+          7,
+          4
+        ],
+        "grades": "PWSWPSWSSU",
+        "first": 3,
+        "strong": [
+          0,
+          1,
+          1
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          3,
+          8,
+          1,
+          9,
+          10,
+          6,
+          5,
+          2,
+          7,
+          4
+        ],
+        "grades": "PWSWPSWSSU",
+        "first": 3,
+        "strong": [
+          0,
+          1,
+          1
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post386/A1",
+      "batch": "post386",
+      "id": "A1",
+      "band": "Adults",
+      "cards": 23,
+      "ratings": 8,
+      "before": {
+        "order": [
+          2,
+          5,
+          1,
+          4,
+          3
+        ],
+        "grades": "WPPWP",
+        "first": null,
+        "strong": [
+          0,
+          0,
+          0
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          2,
+          5,
+          1,
+          3,
+          4
+        ],
+        "grades": "WPPPW",
+        "first": null,
+        "strong": [
+          0,
+          0,
+          0
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post386/A2",
+      "batch": "post386",
+      "id": "A2",
+      "band": "Adults",
+      "cards": 27,
+      "ratings": 8,
+      "before": {
+        "order": [
+          5,
+          3,
+          1,
+          2,
+          4
+        ],
+        "grades": "WWSSW",
+        "first": 3,
+        "strong": [
+          0,
+          1,
+          2
+        ],
+        "weak": 3,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          5,
+          3,
+          1,
+          2,
+          4
+        ],
+        "grades": "WWSSW",
+        "first": 3,
+        "strong": [
+          0,
+          1,
+          2
+        ],
+        "weak": 3,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post386/Y1",
+      "batch": "post386",
+      "id": "Y1",
+      "band": "YVHS Teens",
+      "cards": 63,
+      "ratings": 5,
+      "before": {
+        "order": [
+          3,
+          6,
+          1,
+          7,
+          5,
+          2,
+          10,
+          9,
+          8,
+          4
+        ],
+        "grades": "PPPSPPSSPP",
+        "first": 4,
+        "strong": [
+          0,
+          0,
+          1
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          3,
+          6,
+          1,
+          7,
+          5,
+          2,
+          10,
+          9,
+          8,
+          4
+        ],
+        "grades": "PPPSPPSSPP",
+        "first": 4,
+        "strong": [
+          0,
+          0,
+          1
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post386/Y2",
+      "batch": "post386",
+      "id": "Y2",
+      "band": "YVHS Teens",
+      "cards": 24,
+      "ratings": 8,
+      "before": {
+        "order": [
+          3,
+          10,
+          8,
+          4,
+          9,
+          2,
+          7,
+          1,
+          6,
+          5
+        ],
+        "grades": "SPSSSSSPPS",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          4
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          3,
+          10,
+          8,
+          4,
+          9,
+          2,
+          7,
+          1,
+          6,
+          5
+        ],
+        "grades": "SPSSSSSPPS",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          4
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post386/Y3",
+      "batch": "post386",
+      "id": "Y3",
+      "band": "YVHS Teens",
+      "cards": 39,
+      "ratings": 8,
+      "before": {
+        "order": [
+          10,
+          8,
+          4,
+          7,
+          1,
+          6,
+          2,
+          9,
+          5,
+          3
+        ],
+        "grades": "PSSPPPSSPS",
+        "first": 2,
+        "strong": [
+          0,
+          2,
+          2
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          10,
+          8,
+          4,
+          7,
+          1,
+          6,
+          2,
+          9,
+          5,
+          3
+        ],
+        "grades": "PSSPPPSSPS",
+        "first": 2,
+        "strong": [
+          0,
+          2,
+          2
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post386/Y4",
+      "batch": "post386",
+      "id": "Y4",
+      "band": "YVHS Teens",
+      "cards": 27,
+      "ratings": 8,
+      "before": {
+        "order": [
+          10,
+          4,
+          3,
+          5,
+          2,
+          1,
+          9,
+          8,
+          6,
+          7
+        ],
+        "grades": "SSWSWSPPPW",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          3
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          10,
+          4,
+          5,
+          3,
+          2,
+          1,
+          9,
+          8,
+          6,
+          7
+        ],
+        "grades": "SSSWWSPPPW",
+        "first": 1,
+        "strong": [
+          1,
+          3,
+          3
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec10/K1",
+      "batch": "dec10",
+      "id": "K1",
+      "band": "K–2",
+      "cards": 8,
+      "ratings": 8,
+      "before": {
+        "order": [
+          3,
+          2,
+          5,
+          1,
+          4
+        ],
+        "grades": "PPWSS",
+        "first": 4,
+        "strong": [
+          0,
+          0,
+          2
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          3,
+          2,
+          5,
+          1,
+          4
+        ],
+        "grades": "PPWSS",
+        "first": 4,
+        "strong": [
+          0,
+          0,
+          2
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec10/K2",
+      "batch": "dec10",
+      "id": "K2",
+      "band": "K–2",
+      "cards": 35,
+      "ratings": 8,
+      "before": {
+        "order": [
+          2,
+          3,
+          5,
+          4,
+          1
+        ],
+        "grades": "PPWPP",
+        "first": null,
+        "strong": [
+          0,
+          0,
+          0
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          2,
+          3,
+          5,
+          4,
+          1
+        ],
+        "grades": "PPWPP",
+        "first": null,
+        "strong": [
+          0,
+          0,
+          0
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec10/P1",
+      "batch": "dec10",
+      "id": "P1",
+      "band": "Pre-Teens",
+      "cards": 39,
+      "ratings": 8,
+      "before": {
+        "order": [
+          1,
+          5,
+          3,
+          2,
+          4
+        ],
+        "grades": "SSPSS",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          4
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          1,
+          5,
+          3,
+          2,
+          4
+        ],
+        "grades": "SSPSS",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          4
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec10/P2",
+      "batch": "dec10",
+      "id": "P2",
+      "band": "Pre-Teens",
+      "cards": 13,
+      "ratings": 8,
+      "before": {
+        "order": [
+          3,
+          5,
+          2,
+          4,
+          1
+        ],
+        "grades": "SPSWS",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          3
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          3,
+          5,
+          2,
+          4,
+          1
+        ],
+        "grades": "SPSWS",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          3
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec10/T1",
+      "batch": "dec10",
+      "id": "T1",
+      "band": "Teens",
+      "cards": 25,
+      "ratings": 8,
+      "before": {
+        "order": [
+          1,
+          2,
+          5,
+          3,
+          4
+        ],
+        "grades": "PSWPP",
+        "first": 2,
+        "strong": [
+          0,
+          1,
+          1
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          1,
+          2,
+          5,
+          3,
+          4
+        ],
+        "grades": "PSWPP",
+        "first": 2,
+        "strong": [
+          0,
+          1,
+          1
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec10/T2",
+      "batch": "dec10",
+      "id": "T2",
+      "band": "Teens",
+      "cards": 19,
+      "ratings": 8,
+      "before": {
+        "order": [
+          1,
+          2,
+          4,
+          5,
+          3
+        ],
+        "grades": "SPWWP",
+        "first": 1,
+        "strong": [
+          1,
+          1,
+          1
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          1,
+          2,
+          4,
+          5,
+          3
+        ],
+        "grades": "SPWWP",
+        "first": 1,
+        "strong": [
+          1,
+          1,
+          1
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec10/A1",
+      "batch": "dec10",
+      "id": "A1",
+      "band": "Adults",
+      "cards": 18,
+      "ratings": 8,
+      "before": {
+        "order": [
+          2,
+          5,
+          3,
+          4,
+          1
+        ],
+        "grades": "SPSPS",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          3
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          2,
+          5,
+          3,
+          4,
+          1
+        ],
+        "grades": "SPSPS",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          3
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec10/A2",
+      "batch": "dec10",
+      "id": "A2",
+      "band": "Adults",
+      "cards": 23,
+      "ratings": 8,
+      "before": {
+        "order": [
+          4,
+          3,
+          2,
+          5,
+          1
+        ],
+        "grades": "PSSPS",
+        "first": 2,
+        "strong": [
+          0,
+          2,
+          3
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          4,
+          3,
+          2,
+          5,
+          1
+        ],
+        "grades": "PSSPS",
+        "first": 2,
+        "strong": [
+          0,
+          2,
+          3
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec10/Y1",
+      "batch": "dec10",
+      "id": "Y1",
+      "band": "YVHS Teens",
+      "cards": 61,
+      "ratings": 5,
+      "before": {
+        "order": [
+          1,
+          5,
+          4,
+          2,
+          3
+        ],
+        "grades": "SSPSP",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          3
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          1,
+          5,
+          4,
+          2,
+          3
+        ],
+        "grades": "SSPSP",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          3
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec10/Y2",
+      "batch": "dec10",
+      "id": "Y2",
+      "band": "YVHS Teens",
+      "cards": 44,
+      "ratings": 8,
+      "before": {
+        "order": [
+          4,
+          1,
+          2,
+          5,
+          3
+        ],
+        "grades": "SSPSS",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          4
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          4,
+          1,
+          2,
+          5,
+          3
+        ],
+        "grades": "SSPSS",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          4
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec10/Y3",
+      "batch": "dec10",
+      "id": "Y3",
+      "band": "YVHS Teens",
+      "cards": 50,
+      "ratings": 8,
+      "before": {
+        "order": [
+          3,
+          5,
+          4,
+          1,
+          2
+        ],
+        "grades": "SSSSW",
+        "first": 1,
+        "strong": [
+          1,
+          3,
+          4
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          3,
+          5,
+          4,
+          1,
+          2
+        ],
+        "grades": "SSSSW",
+        "first": 1,
+        "strong": [
+          1,
+          3,
+          4
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec10/Y4",
+      "batch": "dec10",
+      "id": "Y4",
+      "band": "YVHS Teens",
+      "cards": 14,
+      "ratings": 8,
+      "before": {
+        "order": [
+          4,
+          2,
+          3,
+          5,
+          1
+        ],
+        "grades": "SPSPW",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          2
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          4,
+          2,
+          3,
+          5,
+          1
+        ],
+        "grades": "SPSPW",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          2
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec11/K1",
+      "batch": "dec11",
+      "id": "K1",
+      "band": "K–2",
+      "cards": 19,
+      "ratings": 8,
+      "before": {
+        "order": [
+          1,
+          4,
+          2,
+          5,
+          3
+        ],
+        "grades": "SWSPP",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          2
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          1,
+          4,
+          2,
+          5,
+          3
+        ],
+        "grades": "SWSPP",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          2
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec11/K2",
+      "batch": "dec11",
+      "id": "K2",
+      "band": "K–2",
+      "cards": 33,
+      "ratings": 8,
+      "before": {
+        "order": [
+          3,
+          2,
+          5,
+          1,
+          4
+        ],
+        "grades": "WPPWW",
+        "first": null,
+        "strong": [
+          0,
+          0,
+          0
+        ],
+        "weak": 3,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          3,
+          2,
+          5,
+          1,
+          4
+        ],
+        "grades": "WPPWW",
+        "first": null,
+        "strong": [
+          0,
+          0,
+          0
+        ],
+        "weak": 3,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec11/P1",
+      "batch": "dec11",
+      "id": "P1",
+      "band": "Pre-Teens",
+      "cards": 11,
+      "ratings": 8,
+      "before": {
+        "order": [
+          4,
+          3,
+          2,
+          1,
+          5
+        ],
+        "grades": "SSPPS",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          3
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          3,
+          4,
+          2,
+          1,
+          5
+        ],
+        "grades": "SSPPS",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          3
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec11/P2",
+      "batch": "dec11",
+      "id": "P2",
+      "band": "Pre-Teens",
+      "cards": 18,
+      "ratings": 8,
+      "before": {
+        "order": [
+          2,
+          5,
+          4,
+          1,
+          3
+        ],
+        "grades": "SWSSP",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          3
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          2,
+          4,
+          5,
+          1,
+          3
+        ],
+        "grades": "SSWSP",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          3
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec11/T1",
+      "batch": "dec11",
+      "id": "T1",
+      "band": "Teens",
+      "cards": 40,
+      "ratings": 8,
+      "before": {
+        "order": [
+          1,
+          3,
+          5,
+          2,
+          4
+        ],
+        "grades": "SWUPW",
+        "first": 1,
+        "strong": [
+          1,
+          1,
+          1
+        ],
+        "weak": 2,
+        "unknown": 1
+      },
+      "after": {
+        "order": [
+          1,
+          3,
+          5,
+          2,
+          4
+        ],
+        "grades": "SWUPW",
+        "first": 1,
+        "strong": [
+          1,
+          1,
+          1
+        ],
+        "weak": 2,
+        "unknown": 1
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec11/T2",
+      "batch": "dec11",
+      "id": "T2",
+      "band": "Teens",
+      "cards": 41,
+      "ratings": 8,
+      "before": {
+        "order": [
+          1,
+          4,
+          3,
+          5,
+          2
+        ],
+        "grades": "PSSSW",
+        "first": 2,
+        "strong": [
+          0,
+          2,
+          3
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          1,
+          4,
+          5,
+          3,
+          2
+        ],
+        "grades": "PSSSW",
+        "first": 2,
+        "strong": [
+          0,
+          2,
+          3
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec11/A1",
+      "batch": "dec11",
+      "id": "A1",
+      "band": "Adults",
+      "cards": 18,
+      "ratings": 8,
+      "before": {
+        "order": [
+          4,
+          3,
+          2,
+          1,
+          5
+        ],
+        "grades": "PPSSP",
+        "first": 3,
+        "strong": [
+          0,
+          1,
+          2
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          4,
+          3,
+          2,
+          1,
+          5
+        ],
+        "grades": "PPSSP",
+        "first": 3,
+        "strong": [
+          0,
+          1,
+          2
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec11/A2",
+      "batch": "dec11",
+      "id": "A2",
+      "band": "Adults",
+      "cards": 21,
+      "ratings": 8,
+      "before": {
+        "order": [
+          5,
+          1,
+          3,
+          2,
+          4
+        ],
+        "grades": "PPWPW",
+        "first": null,
+        "strong": [
+          0,
+          0,
+          0
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          5,
+          1,
+          3,
+          2,
+          4
+        ],
+        "grades": "PPWPW",
+        "first": null,
+        "strong": [
+          0,
+          0,
+          0
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec11/Y1",
+      "batch": "dec11",
+      "id": "Y1",
+      "band": "YVHS Teens",
+      "cards": 52,
+      "ratings": 4,
+      "before": {
+        "order": [
+          5,
+          1,
+          4,
+          3,
+          2
+        ],
+        "grades": "PSSPS",
+        "first": 2,
+        "strong": [
+          0,
+          2,
+          3
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          5,
+          1,
+          4,
+          3,
+          2
+        ],
+        "grades": "PSSPS",
+        "first": 2,
+        "strong": [
+          0,
+          2,
+          3
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec11/Y2",
+      "batch": "dec11",
+      "id": "Y2",
+      "band": "YVHS Teens",
+      "cards": 25,
+      "ratings": 8,
+      "before": {
+        "order": [
+          2,
+          4,
+          5,
+          1,
+          3
+        ],
+        "grades": "PPPSW",
+        "first": 4,
+        "strong": [
+          0,
+          0,
+          1
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          2,
+          4,
+          5,
+          1,
+          3
+        ],
+        "grades": "PPPSW",
+        "first": 4,
+        "strong": [
+          0,
+          0,
+          1
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec11/Y3",
+      "batch": "dec11",
+      "id": "Y3",
+      "band": "YVHS Teens",
+      "cards": 48,
+      "ratings": 8,
+      "before": {
+        "order": [
+          2,
+          3,
+          5,
+          4,
+          1
+        ],
+        "grades": "PSWSS",
+        "first": 2,
+        "strong": [
+          0,
+          1,
+          3
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          2,
+          3,
+          5,
+          4,
+          1
+        ],
+        "grades": "PSWSS",
+        "first": 2,
+        "strong": [
+          0,
+          1,
+          3
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec11/Y4",
+      "batch": "dec11",
+      "id": "Y4",
+      "band": "YVHS Teens",
+      "cards": 38,
+      "ratings": 8,
+      "before": {
+        "order": [
+          1,
+          4,
+          5,
+          2,
+          3
+        ],
+        "grades": "PSWWW",
+        "first": 2,
+        "strong": [
+          0,
+          1,
+          1
+        ],
+        "weak": 3,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          1,
+          4,
+          5,
+          2,
+          3
+        ],
+        "grades": "PSWWW",
+        "first": 2,
+        "strong": [
+          0,
+          1,
+          1
+        ],
+        "weak": 3,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec15/K1",
+      "batch": "dec15",
+      "id": "K1",
+      "band": "K–2",
+      "cards": 17,
+      "ratings": 8,
+      "before": {
+        "order": [
+          2,
+          1,
+          3,
+          4,
+          5
+        ],
+        "grades": "SPPPS",
+        "first": 1,
+        "strong": [
+          1,
+          1,
+          2
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          2,
+          1,
+          3,
+          4,
+          5
+        ],
+        "grades": "SPPPS",
+        "first": 1,
+        "strong": [
+          1,
+          1,
+          2
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec15/K2",
+      "batch": "dec15",
+      "id": "K2",
+      "band": "K–2",
+      "cards": 46,
+      "ratings": 8,
+      "before": {
+        "order": [
+          4,
+          5,
+          3,
+          2,
+          1
+        ],
+        "grades": "WSPSS",
+        "first": 2,
+        "strong": [
+          0,
+          1,
+          3
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          4,
+          5,
+          3,
+          2,
+          1
+        ],
+        "grades": "WSPSS",
+        "first": 2,
+        "strong": [
+          0,
+          1,
+          3
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec15/P1",
+      "batch": "dec15",
+      "id": "P1",
+      "band": "Pre-Teens",
+      "cards": 20,
+      "ratings": 8,
+      "before": {
+        "order": [
+          4,
+          1,
+          5,
+          3,
+          2
+        ],
+        "grades": "SSSSP",
+        "first": 1,
+        "strong": [
+          1,
+          3,
+          4
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          4,
+          1,
+          5,
+          3,
+          2
+        ],
+        "grades": "SSSSP",
+        "first": 1,
+        "strong": [
+          1,
+          3,
+          4
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec15/P2",
+      "batch": "dec15",
+      "id": "P2",
+      "band": "Pre-Teens",
+      "cards": 24,
+      "ratings": 8,
+      "before": {
+        "order": [
+          4,
+          3,
+          2,
+          1,
+          5
+        ],
+        "grades": "SSSSS",
+        "first": 1,
+        "strong": [
+          1,
+          3,
+          5
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          4,
+          3,
+          2,
+          1,
+          5
+        ],
+        "grades": "SSSSS",
+        "first": 1,
+        "strong": [
+          1,
+          3,
+          5
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec15/T1",
+      "batch": "dec15",
+      "id": "T1",
+      "band": "Teens",
+      "cards": 41,
+      "ratings": 8,
+      "before": {
+        "order": [
+          1,
+          4,
+          5,
+          3,
+          2
+        ],
+        "grades": "SSSWW",
+        "first": 1,
+        "strong": [
+          1,
+          3,
+          3
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          1,
+          4,
+          5,
+          3,
+          2
+        ],
+        "grades": "SSSWW",
+        "first": 1,
+        "strong": [
+          1,
+          3,
+          3
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec15/T2",
+      "batch": "dec15",
+      "id": "T2",
+      "band": "Teens",
+      "cards": 30,
+      "ratings": 8,
+      "before": {
+        "order": [
+          3,
+          5,
+          2,
+          4,
+          1
+        ],
+        "grades": "PSPWW",
+        "first": 2,
+        "strong": [
+          0,
+          1,
+          1
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          3,
+          5,
+          2,
+          4,
+          1
+        ],
+        "grades": "PSPWW",
+        "first": 2,
+        "strong": [
+          0,
+          1,
+          1
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec15/A1",
+      "batch": "dec15",
+      "id": "A1",
+      "band": "Adults",
+      "cards": 16,
+      "ratings": 8,
+      "before": {
+        "order": [
+          5,
+          2,
+          3,
+          4,
+          1
+        ],
+        "grades": "PSUUS",
+        "first": 2,
+        "strong": [
+          0,
+          1,
+          2
+        ],
+        "weak": 0,
+        "unknown": 2
+      },
+      "after": {
+        "order": [
+          5,
+          2,
+          3,
+          4,
+          1
+        ],
+        "grades": "PSUUS",
+        "first": 2,
+        "strong": [
+          0,
+          1,
+          2
+        ],
+        "weak": 0,
+        "unknown": 2
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec15/A2",
+      "batch": "dec15",
+      "id": "A2",
+      "band": "Adults",
+      "cards": 29,
+      "ratings": 8,
+      "before": {
+        "order": [
+          4,
+          3,
+          2,
+          5,
+          1
+        ],
+        "grades": "PSSWP",
+        "first": 2,
+        "strong": [
+          0,
+          2,
+          2
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          4,
+          3,
+          2,
+          5,
+          1
+        ],
+        "grades": "PSSWP",
+        "first": 2,
+        "strong": [
+          0,
+          2,
+          2
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec15/Y1",
+      "batch": "dec15",
+      "id": "Y1",
+      "band": "YVHS Teens",
+      "cards": 63,
+      "ratings": 5,
+      "before": {
+        "order": [
+          1,
+          4,
+          3,
+          2,
+          5
+        ],
+        "grades": "PSPPP",
+        "first": 2,
+        "strong": [
+          0,
+          1,
+          1
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          1,
+          4,
+          3,
+          2,
+          5
+        ],
+        "grades": "PSPPP",
+        "first": 2,
+        "strong": [
+          0,
+          1,
+          1
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec15/Y2",
+      "batch": "dec15",
+      "id": "Y2",
+      "band": "YVHS Teens",
+      "cards": 32,
+      "ratings": 8,
+      "before": {
+        "order": [
+          4,
+          5,
+          2,
+          1,
+          3
+        ],
+        "grades": "SSSSS",
+        "first": 1,
+        "strong": [
+          1,
+          3,
+          5
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          4,
+          5,
+          2,
+          1,
+          3
+        ],
+        "grades": "SSSSS",
+        "first": 1,
+        "strong": [
+          1,
+          3,
+          5
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec15/Y3",
+      "batch": "dec15",
+      "id": "Y3",
+      "band": "YVHS Teens",
+      "cards": 42,
+      "ratings": 8,
+      "before": {
+        "order": [
+          1,
+          2,
+          5,
+          3,
+          4
+        ],
+        "grades": "PSSSP",
+        "first": 2,
+        "strong": [
+          0,
+          2,
+          3
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          1,
+          2,
+          5,
+          3,
+          4
+        ],
+        "grades": "PSSSP",
+        "first": 2,
+        "strong": [
+          0,
+          2,
+          3
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "dec15/Y4",
+      "batch": "dec15",
+      "id": "Y4",
+      "band": "YVHS Teens",
+      "cards": 24,
+      "ratings": 8,
+      "before": {
+        "order": [
+          3,
+          1,
+          5,
+          2,
+          4
+        ],
+        "grades": "WSSSW",
+        "first": 2,
+        "strong": [
+          0,
+          2,
+          3
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          3,
+          1,
+          5,
+          2,
+          4
+        ],
+        "grades": "WSSSW",
+        "first": 2,
+        "strong": [
+          0,
+          2,
+          3
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post377/K1",
+      "batch": "post377",
+      "id": "K1",
+      "band": "K–2",
+      "cards": 20,
+      "ratings": 8,
+      "before": {
+        "order": [
+          5,
+          1,
+          3,
+          2,
+          4
+        ],
+        "grades": "PSSPS",
+        "first": 2,
+        "strong": [
+          0,
+          2,
+          3
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          5,
+          1,
+          3,
+          2,
+          4
+        ],
+        "grades": "PSSPS",
+        "first": 2,
+        "strong": [
+          0,
+          2,
+          3
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post377/K2",
+      "batch": "post377",
+      "id": "K2",
+      "band": "K–2",
+      "cards": 43,
+      "ratings": 8,
+      "before": {
+        "order": [
+          3,
+          4,
+          5,
+          2,
+          1
+        ],
+        "grades": "WPSSS",
+        "first": 3,
+        "strong": [
+          0,
+          1,
+          3
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          3,
+          4,
+          5,
+          2,
+          1
+        ],
+        "grades": "WPSSS",
+        "first": 3,
+        "strong": [
+          0,
+          1,
+          3
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post377/P1",
+      "batch": "post377",
+      "id": "P1",
+      "band": "Pre-Teens",
+      "cards": 20,
+      "ratings": 8,
+      "before": {
+        "order": [
+          2,
+          5,
+          4,
+          1,
+          3
+        ],
+        "grades": "SPSPP",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          2
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          2,
+          5,
+          4,
+          1,
+          3
+        ],
+        "grades": "SPSPP",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          2
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post377/P2",
+      "batch": "post377",
+      "id": "P2",
+      "band": "Pre-Teens",
+      "cards": 29,
+      "ratings": 8,
+      "before": {
+        "order": [
+          3,
+          2,
+          5,
+          1,
+          4
+        ],
+        "grades": "SSPSP",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          3
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          3,
+          2,
+          5,
+          1,
+          4
+        ],
+        "grades": "SSPSP",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          3
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post377/T1",
+      "batch": "post377",
+      "id": "T1",
+      "band": "Teens",
+      "cards": 28,
+      "ratings": 8,
+      "before": {
+        "order": [
+          5,
+          1,
+          3,
+          2,
+          4
+        ],
+        "grades": "SPSPP",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          2
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          5,
+          1,
+          3,
+          2,
+          4
+        ],
+        "grades": "SPSPP",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          2
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post377/T2",
+      "batch": "post377",
+      "id": "T2",
+      "band": "Teens",
+      "cards": 26,
+      "ratings": 8,
+      "before": {
+        "order": [
+          5,
+          1,
+          4,
+          2,
+          3
+        ],
+        "grades": "PSPSW",
+        "first": 2,
+        "strong": [
+          0,
+          1,
+          2
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          5,
+          1,
+          2,
+          4,
+          3
+        ],
+        "grades": "PSSPW",
+        "first": 2,
+        "strong": [
+          0,
+          2,
+          2
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post377/A1",
+      "batch": "post377",
+      "id": "A1",
+      "band": "Adults",
+      "cards": 32,
+      "ratings": 8,
+      "before": {
+        "order": [
+          5,
+          1,
+          3,
+          4,
+          2
+        ],
+        "grades": "PSUUS",
+        "first": 2,
+        "strong": [
+          0,
+          1,
+          2
+        ],
+        "weak": 0,
+        "unknown": 2
+      },
+      "after": {
+        "order": [
+          5,
+          1,
+          3,
+          4,
+          2
+        ],
+        "grades": "PSUUS",
+        "first": 2,
+        "strong": [
+          0,
+          1,
+          2
+        ],
+        "weak": 0,
+        "unknown": 2
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post377/A2",
+      "batch": "post377",
+      "id": "A2",
+      "band": "Adults",
+      "cards": 45,
+      "ratings": 8,
+      "before": {
+        "order": [
+          3,
+          1,
+          4,
+          2,
+          5
+        ],
+        "grades": "PSWPW",
+        "first": 2,
+        "strong": [
+          0,
+          1,
+          1
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          3,
+          1,
+          4,
+          2,
+          5
+        ],
+        "grades": "PSWPW",
+        "first": 2,
+        "strong": [
+          0,
+          1,
+          1
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post377/Y1",
+      "batch": "post377",
+      "id": "Y1",
+      "band": "YVHS Teens",
+      "cards": 61,
+      "ratings": 5,
+      "before": {
+        "order": [
+          2,
+          3,
+          5,
+          4,
+          1
+        ],
+        "grades": "PPPWW",
+        "first": null,
+        "strong": [
+          0,
+          0,
+          0
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          2,
+          3,
+          5,
+          4,
+          1
+        ],
+        "grades": "PPPWW",
+        "first": null,
+        "strong": [
+          0,
+          0,
+          0
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post377/Y2",
+      "batch": "post377",
+      "id": "Y2",
+      "band": "YVHS Teens",
+      "cards": 26,
+      "ratings": 8,
+      "before": {
+        "order": [
+          2,
+          3,
+          4,
+          5,
+          1
+        ],
+        "grades": "SPPSS",
+        "first": 1,
+        "strong": [
+          1,
+          1,
+          3
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          2,
+          3,
+          4,
+          5,
+          1
+        ],
+        "grades": "SPPSS",
+        "first": 1,
+        "strong": [
+          1,
+          1,
+          3
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post377/Y3",
+      "batch": "post377",
+      "id": "Y3",
+      "band": "YVHS Teens",
+      "cards": 46,
+      "ratings": 8,
+      "before": {
+        "order": [
+          2,
+          1,
+          5,
+          3,
+          4
+        ],
+        "grades": "PPPWS",
+        "first": 5,
+        "strong": [
+          0,
+          0,
+          1
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          2,
+          1,
+          5,
+          3,
+          4
+        ],
+        "grades": "PPPWS",
+        "first": 5,
+        "strong": [
+          0,
+          0,
+          1
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post377/Y4",
+      "batch": "post377",
+      "id": "Y4",
+      "band": "YVHS Teens",
+      "cards": 39,
+      "ratings": 8,
+      "before": {
+        "order": [
+          2,
+          4,
+          3,
+          5,
+          1
+        ],
+        "grades": "SSSWW",
+        "first": 1,
+        "strong": [
+          1,
+          3,
+          3
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          2,
+          4,
+          3,
+          5,
+          1
+        ],
+        "grades": "SSSWW",
+        "first": 1,
+        "strong": [
+          1,
+          3,
+          3
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post381/K1",
+      "batch": "post381",
+      "id": "K1",
+      "band": "K–2",
+      "cards": 13,
+      "ratings": 8,
+      "before": {
+        "order": [
+          1,
+          4,
+          2,
+          5,
+          3
+        ],
+        "grades": "PWSSP",
+        "first": 3,
+        "strong": [
+          0,
+          1,
+          2
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          1,
+          4,
+          2,
+          5,
+          3
+        ],
+        "grades": "PWSSP",
+        "first": 3,
+        "strong": [
+          0,
+          1,
+          2
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post381/K2",
+      "batch": "post381",
+      "id": "K2",
+      "band": "K–2",
+      "cards": 34,
+      "ratings": 8,
+      "before": {
+        "order": [
+          2,
+          3,
+          4,
+          5,
+          1
+        ],
+        "grades": "PWPSS",
+        "first": 4,
+        "strong": [
+          0,
+          0,
+          2
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          2,
+          3,
+          4,
+          5,
+          1
+        ],
+        "grades": "PWPSS",
+        "first": 4,
+        "strong": [
+          0,
+          0,
+          2
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post381/P1",
+      "batch": "post381",
+      "id": "P1",
+      "band": "Pre-Teens",
+      "cards": 13,
+      "ratings": 8,
+      "before": {
+        "order": [
+          2,
+          4,
+          5,
+          1,
+          3
+        ],
+        "grades": "SSWSP",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          3
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          2,
+          4,
+          5,
+          1,
+          3
+        ],
+        "grades": "SSWSP",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          3
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post381/P2",
+      "batch": "post381",
+      "id": "P2",
+      "band": "Pre-Teens",
+      "cards": 26,
+      "ratings": 8,
+      "before": {
+        "order": [
+          4,
+          2,
+          3,
+          5,
+          1
+        ],
+        "grades": "WPPPP",
+        "first": null,
+        "strong": [
+          0,
+          0,
+          0
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          4,
+          2,
+          3,
+          5,
+          1
+        ],
+        "grades": "WPPPP",
+        "first": null,
+        "strong": [
+          0,
+          0,
+          0
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post381/T1",
+      "batch": "post381",
+      "id": "T1",
+      "band": "Teens",
+      "cards": 25,
+      "ratings": 8,
+      "before": {
+        "order": [
+          2,
+          1,
+          3,
+          4,
+          5
+        ],
+        "grades": "SSPPS",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          3
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          2,
+          1,
+          3,
+          4,
+          5
+        ],
+        "grades": "SSPPS",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          3
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post381/T2",
+      "batch": "post381",
+      "id": "T2",
+      "band": "Teens",
+      "cards": 24,
+      "ratings": 8,
+      "before": {
+        "order": [
+          5,
+          1,
+          3,
+          2,
+          4
+        ],
+        "grades": "PSUWW",
+        "first": 2,
+        "strong": [
+          0,
+          1,
+          1
+        ],
+        "weak": 2,
+        "unknown": 1
+      },
+      "after": {
+        "order": [
+          5,
+          1,
+          3,
+          2,
+          4
+        ],
+        "grades": "PSUWW",
+        "first": 2,
+        "strong": [
+          0,
+          1,
+          1
+        ],
+        "weak": 2,
+        "unknown": 1
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post381/A1",
+      "batch": "post381",
+      "id": "A1",
+      "band": "Adults",
+      "cards": 21,
+      "ratings": 8,
+      "before": {
+        "order": [
+          2,
+          4,
+          1,
+          3,
+          5
+        ],
+        "grades": "SPSWP",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          2
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          2,
+          4,
+          1,
+          3,
+          5
+        ],
+        "grades": "SPSWP",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          2
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post381/A2",
+      "batch": "post381",
+      "id": "A2",
+      "band": "Adults",
+      "cards": 32,
+      "ratings": 8,
+      "before": {
+        "order": [
+          4,
+          3,
+          5,
+          1,
+          2
+        ],
+        "grades": "USWSP",
+        "first": 2,
+        "strong": [
+          0,
+          1,
+          2
+        ],
+        "weak": 1,
+        "unknown": 1
+      },
+      "after": {
+        "order": [
+          4,
+          3,
+          5,
+          1,
+          2
+        ],
+        "grades": "USWSP",
+        "first": 2,
+        "strong": [
+          0,
+          1,
+          2
+        ],
+        "weak": 1,
+        "unknown": 1
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post381/Y1",
+      "batch": "post381",
+      "id": "Y1",
+      "band": "YVHS Teens",
+      "cards": 64,
+      "ratings": 5,
+      "before": {
+        "order": [
+          2,
+          3,
+          1,
+          5,
+          4
+        ],
+        "grades": "PPWSP",
+        "first": 4,
+        "strong": [
+          0,
+          0,
+          1
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          2,
+          3,
+          1,
+          5,
+          4
+        ],
+        "grades": "PPWSP",
+        "first": 4,
+        "strong": [
+          0,
+          0,
+          1
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post381/Y2",
+      "batch": "post381",
+      "id": "Y2",
+      "band": "YVHS Teens",
+      "cards": 35,
+      "ratings": 8,
+      "before": {
+        "order": [
+          1,
+          5,
+          2,
+          4,
+          3
+        ],
+        "grades": "SSPSS",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          4
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          1,
+          5,
+          2,
+          4,
+          3
+        ],
+        "grades": "SSPSS",
+        "first": 1,
+        "strong": [
+          1,
+          2,
+          4
+        ],
+        "weak": 0,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post381/Y3",
+      "batch": "post381",
+      "id": "Y3",
+      "band": "YVHS Teens",
+      "cards": 44,
+      "ratings": 8,
+      "before": {
+        "order": [
+          2,
+          4,
+          5,
+          3,
+          1
+        ],
+        "grades": "PWSSP",
+        "first": 3,
+        "strong": [
+          0,
+          1,
+          2
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          2,
+          4,
+          5,
+          3,
+          1
+        ],
+        "grades": "PWSSP",
+        "first": 3,
+        "strong": [
+          0,
+          1,
+          2
+        ],
+        "weak": 1,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    },
+    {
+      "key": "post381/Y4",
+      "batch": "post381",
+      "id": "Y4",
+      "band": "YVHS Teens",
+      "cards": 19,
+      "ratings": 8,
+      "before": {
+        "order": [
+          1,
+          4,
+          5,
+          3,
+          2
+        ],
+        "grades": "PWWSS",
+        "first": 4,
+        "strong": [
+          0,
+          0,
+          2
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "after": {
+        "order": [
+          1,
+          4,
+          5,
+          3,
+          2
+        ],
+        "grades": "PWWSS",
+        "first": 4,
+        "strong": [
+          0,
+          0,
+          2
+        ],
+        "weak": 2,
+        "unknown": 0
+      },
+      "flags": [],
+      "out": [],
+      "in": []
+    }
+  ]
+}
