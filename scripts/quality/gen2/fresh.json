@@ -1,0 +1,2772 @@
+{
+  "sha256": "c3ca6c9e5c729da63cdcb46c57957874fe19e55da0902acc6b3248010b39b901",
+  "queries": 126,
+  "new": {
+    "A02": {
+      "queries": [
+        "https://openlibrary.org/search.json?q=fantasy%20fiction&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=epic%20fantasy&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=mythological%20fantasy%20novel&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng"
+      ],
+      "scored": 15,
+      "titles": [
+        [
+          "The Winter King",
+          [
+            "Bernard Cornwell"
+          ],
+          "W"
+        ],
+        [
+          "Hogfather",
+          [
+            "Terry Pratchett"
+          ],
+          "W"
+        ],
+        [
+          "Blackwing",
+          [
+            "McDonald, Ed (Fantasy fiction author)"
+          ],
+          "W"
+        ],
+        [
+          "No hero",
+          [
+            "Wood, Jonathan (Fantasy fiction writer)",
+            "Jonathan Wood"
+          ],
+          "W"
+        ],
+        [
+          "Powerless",
+          [
+            "Lauren Roberts"
+          ],
+          "W"
+        ]
+      ]
+    },
+    "A04": {
+      "queries": [
+        "https://openlibrary.org/search.json?q=psychological%20thriller&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=crime%20thriller%20novel&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=adult%20mystery%20thriller&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=comic%20novel&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng"
+      ],
+      "scored": 29,
+      "titles": []
+    },
+    "K01": {
+      "queries": [
+        "https://openlibrary.org/search.json?q=reading%20problem%20solving%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=problem%20solving%20early%20reader&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=funny%20animal%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=teamwork%20helping%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=helping%20teamwork%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=imagination%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=fantasy%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=reading%20problem%20solving%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=problem%20solving%20early%20reader&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=funny%20animal%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=teamwork%20helping%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=helping%20teamwork%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=imaginative%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=pretend%20play%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=science%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng"
+      ],
+      "scored": 20,
+      "titles": []
+    },
+    "K03": {
+      "queries": [
+        "https://openlibrary.org/search.json?q=cozy%20everyday%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=cozy%20animal%20village%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=science%20fiction%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=picture%20feelings%20kindness&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=gentle%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=picture%20calm&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=cozy%20everyday%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=cozy%20animal%20village%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=big%20feelings%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=science%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng"
+      ],
+      "scored": 15,
+      "titles": []
+    },
+    "P01": {
+      "queries": [
+        "https://openlibrary.org/search.json?q=middle%20grade%20mystery%20series&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=children%20detective%20mystery&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng"
+      ],
+      "scored": 10,
+      "titles": [
+        [
+          "Blue Bay Mystery",
+          [
+            "Gertrude Chandler Warner"
+          ],
+          "S"
+        ],
+        [
+          "The Bungalow Mystery",
+          [
+            "Leslie McFarlane"
+          ],
+          "U"
+        ],
+        [
+          "The No. 1 Ladies' Detective Agency",
+          [
+            "Alexander McCall Smith"
+          ],
+          "W"
+        ],
+        [
+          "Tom Sawyer, Detective",
+          [
+            "Mark Twain"
+          ],
+          "P"
+        ],
+        [
+          "Book Scavenger",
+          [
+            "Jennifer Chambliss Bertman"
+          ],
+          "S"
+        ]
+      ]
+    },
+    "P02": {
+      "queries": [
+        "https://openlibrary.org/search.json?q=funny%20children%20books&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=humorous%20fiction%20children&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=funny%20middle%20school%20fiction&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=middle%20grade%20school%20mystery&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=middle%20grade%20school%20friendship%20fiction&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng"
+      ],
+      "scored": 23,
+      "titles": [
+        [
+          "I Funny",
+          [
+            "James Patterson",
+            "Chris Grabenstein"
+          ],
+          "S"
+        ],
+        [
+          "Old School",
+          [
+            "Jeff Kinney"
+          ],
+          "P"
+        ],
+        [
+          "The White Feather",
+          [
+            "P. G. Wodehouse"
+          ],
+          "P"
+        ],
+        [
+          "Judy Moody was in a Mood",
+          [
+            "Megan McDonald"
+          ],
+          "P"
+        ],
+        [
+          "Guts",
+          [
+            "Raina Telgemeier"
+          ],
+          "S"
+        ]
+      ]
+    },
+    "T01": {
+      "queries": [
+        "https://openlibrary.org/search.json?q=young%20adult%20dystopian%20fiction&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=science%20fiction%20adventure&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=dystopian%20survival&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=young%20adult%20contemporary&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng"
+      ],
+      "scored": 9,
+      "titles": [
+        [
+          "The Program",
+          [
+            "Suzanne Young"
+          ],
+          "P"
+        ],
+        [
+          "Princess Trials",
+          [
+            "Cordelia K. Castel"
+          ],
+          "P"
+        ],
+        [
+          "A Portrait of the Artist as a Young Man",
+          [
+            "James Joyce"
+          ],
+          "P"
+        ],
+        [
+          "Fang",
+          [
+            "James Patterson"
+          ],
+          "W"
+        ],
+        [
+          "Born of Fire",
+          [
+            "A. L Knorr"
+          ],
+          "U"
+        ]
+      ]
+    },
+    "T02": {
+      "queries": [
+        "https://openlibrary.org/search.json?q=coming%20of%20age%20novel&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=drama%20coming-of-age%20graphic%20romance&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=young%20adult%20fantasy&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=young%20adult%20contemporary%20romance&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng"
+      ],
+      "scored": 10,
+      "titles": [
+        [
+          "A Portrait of the Artist as a Young Man",
+          [
+            "James Joyce"
+          ],
+          "W"
+        ],
+        [
+          "Yellow dog",
+          [
+            "Miriam Körner"
+          ],
+          "W"
+        ],
+        [
+          "Let it snow",
+          [
+            "John Green",
+            "Lauren Myracle",
+            "Maureen Johnson",
+            "Mariana Kohnert",
+            "Alice Delabre",
+            "Verónica Canales Medina",
+            "Alice Delarbre"
+          ],
+          "S"
+        ],
+        [
+          "Keeping 13",
+          [
+            "Chloe Walsh"
+          ],
+          "W"
+        ],
+        [
+          "Brutal Prince",
+          [
+            "Sophie Lark"
+          ],
+          "W"
+        ]
+      ]
+    },
+    "A19": {
+      "queries": [
+        "https://openlibrary.org/search.json?q=speculative%20thriller&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=science%20fiction%20thriller&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=adult%20fantasy%20novel&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=comic%20novel&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=adult%20science%20fiction%20novel&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng"
+      ],
+      "scored": 29,
+      "titles": [
+        [
+          "Pyramids",
+          [
+            "Terry Pratchett"
+          ],
+          "P"
+        ],
+        [
+          "Legends & Lattes",
+          [
+            "Travis Baldree"
+          ],
+          "P"
+        ],
+        [
+          "The sundering flood",
+          [
+            "William Morris"
+          ],
+          "W"
+        ]
+      ]
+    },
+    "K13": {
+      "queries": [
+        "https://openlibrary.org/search.json?q=cozy%20everyday%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=cozy%20animal%20village%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=calm%20nature%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=imagination%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=fantasy%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=science%20fiction%20picture&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=picture%20feelings%20kindness&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=early%20reader%20friends&limit=12&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng"
+      ],
+      "scored": 24,
+      "titles": [
+        [
+          "Imagine a night",
+          [
+            "Rob Gonsalves"
+          ],
+          "W"
+        ],
+        [
+          "George and Martha",
+          [
+            "James Marshall"
+          ],
+          "P"
+        ],
+        [
+          "Be kind",
+          [
+            "Pat Zietlow Miller"
+          ],
+          "P"
+        ],
+        [
+          "A Picture for Harold's Room",
+          [
+            "Crockett Johnson"
+          ],
+          "W"
+        ],
+        [
+          "Walt Disney's Alice in Wonderland",
+          [
+            "Teddy Slater"
+          ],
+          "W"
+        ]
+      ]
+    },
+    "P05": {
+      "queries": [
+        "https://openlibrary.org/search.json?q=animal%20fantasy%20children&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=fantasy%20animals%20children&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=children's%20animal%20adventure&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng"
+      ],
+      "scored": 7,
+      "titles": [
+        [
+          "The Phoenix and the Carpet",
+          [
+            "Edith Nesbit"
+          ],
+          "W"
+        ],
+        [
+          "Hunted",
+          [
+            "Maggie Stiefvater"
+          ],
+          "W"
+        ],
+        [
+          "Spirit Animals",
+          [
+            "Shannon Hale"
+          ],
+          "W"
+        ],
+        [
+          "Wild Born",
+          [
+            "Brandon Mull"
+          ],
+          "W"
+        ],
+        [
+          "Animal Adventures",
+          [
+            "Melissa Peterson",
+            "Laura Ingalls Wilder"
+          ],
+          "W"
+        ]
+      ]
+    },
+    "T11": {
+      "queries": [
+        "https://openlibrary.org/search.json?q=young%20adult%20sports%20fiction&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng",
+        "https://openlibrary.org/search.json?q=sports%20comedy&limit=8&fields=key%2Ctitle%2Csubtitle%2Cauthor_name%2Cfirst_publish_year%2Ccover_i%2Cedition_key%2Csubject%2Csubject_key%2Csubject_facet%2Cfirst_sentence%2Cdescription%2Cpublisher&language=eng"
+      ],
+      "scored": 7,
+      "titles": [
+        [
+          "Tee'd Off",
+          [
+            "Chris Evans"
+          ],
+          "U"
+        ],
+        [
+          "Saving the World and Other Extreme Sports",
+          [
+            "James Patterson",
+            "Valentina de Angelis"
+          ],
+          "W"
+        ],
+        [
+          "Oh I Say!",
+          [
+            "Dave Crowe"
+          ],
+          "U"
+        ],
+        [
+          "Blood Sport",
+          [
+            "Leslie McFarlane"
+          ],
+          "P"
+        ],
+        [
+          "Edge",
+          [
+            "Ben Bo"
+          ],
+          "U"
+        ]
+      ]
+    }
+  },
+  "guards": {
+    "stock": {
+      "count": 120,
+      "empty": [],
+      "rescued": 81,
+      "reasons": {
+        "selected_clean_teen_openlibrary_candidate": 39,
+        "teen_openlibrary_adult_or_crossover_shape_without_independent_teen_authority": 9,
+        "teen_openlibrary_non_narrative_or_adult_shape": 20,
+        "teen_openlibrary_context_or_generic_only_metadata_taste": 25,
+        "teen_openlibrary_single_broad_metadata_taste": 6,
+        "teen_openlibrary_single_generic_signal_without_strong_authority": 13,
+        "teen_openlibrary_no_positive_metadata_taste": 5,
+        "teen_openlibrary_multi_signal_mostly_negated_without_reliable_teen_fit": 2,
+        "teen_openlibrary_single_signal_negated_by_dislike": 1
+      },
+      "panel": {
+        "T01": [
+          [
+            "The Program",
+            [
+              "Suzanne Young"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Princess Trials",
+            [
+              "Cordelia K. Castel"
+            ],
+            "teen_openlibrary_adult_or_crossover_shape_without_independent_teen_authority"
+          ],
+          [
+            "A Portrait of the Artist as a Young Man",
+            [
+              "James Joyce"
+            ],
+            "teen_openlibrary_non_narrative_or_adult_shape"
+          ],
+          [
+            "Fang",
+            [
+              "James Patterson"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Born of Fire",
+            [
+              "A. L Knorr"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ]
+        ],
+        "T02": [
+          [
+            "A Portrait of the Artist as a Young Man",
+            [
+              "James Joyce"
+            ],
+            "teen_openlibrary_non_narrative_or_adult_shape"
+          ],
+          [
+            "Yellow dog",
+            [
+              "Miriam Körner"
+            ],
+            "teen_openlibrary_single_broad_metadata_taste"
+          ],
+          [
+            "Let it snow",
+            [
+              "John Green",
+              "Lauren Myracle",
+              "Maureen Johnson",
+              "Mariana Kohnert",
+              "Alice Delabre",
+              "Verónica Canales Medina",
+              "Alice Delarbre"
+            ],
+            "teen_openlibrary_adult_or_crossover_shape_without_independent_teen_authority"
+          ],
+          [
+            "Keeping 13",
+            [
+              "Chloe Walsh"
+            ],
+            "teen_openlibrary_adult_or_crossover_shape_without_independent_teen_authority"
+          ],
+          [
+            "Brutal Prince",
+            [
+              "Sophie Lark"
+            ],
+            "teen_openlibrary_adult_or_crossover_shape_without_independent_teen_authority"
+          ]
+        ],
+        "T03": [
+          [
+            "Saving the World and Other Extreme Sports",
+            [
+              "James Patterson",
+              "Valentina de Angelis"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Edge",
+            [
+              "Ben Bo"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ],
+          [
+            "Game development essentials",
+            [
+              "William Muehl",
+              "Jeannie Novak"
+            ],
+            "teen_openlibrary_non_narrative_or_adult_shape"
+          ],
+          [
+            "Blood Sport",
+            [
+              "Leslie McFarlane"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Recommended books in Spanish for children and young adults, 1996 through 1999",
+            [
+              "Isabel Schon"
+            ],
+            "teen_openlibrary_non_narrative_or_adult_shape"
+          ]
+        ],
+        "T04": [
+          [
+            "See You Later",
+            [
+              "Christopher Pike"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "From Andrew, with Love : One Dead Teen",
+            [
+              "Paul Barlin"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Sensational",
+            [
+              "Jodie Lynn Zdrok"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Without Trace",
+            [
+              "Diana Kolsky"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Whispering Lights",
+            [
+              "Terri Selting David"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ]
+        ],
+        "T05": [
+          [
+            "Nothing's Fair in Fifth Grade",
+            [
+              "Barthe DeClements"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "That's Not What Happened",
+            [
+              "Kody Keplinger"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "The Cat Ate My Gymsuit",
+            [
+              "Paula Danziger"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Game Changer",
+            [
+              "Tommy Greenwald"
+            ],
+            "teen_openlibrary_single_broad_metadata_taste"
+          ],
+          [
+            "Gay, lesbian, bisexual, transgender, and questioning teen literature",
+            [
+              "Carlisle K. Webber"
+            ],
+            "teen_openlibrary_non_narrative_or_adult_shape"
+          ]
+        ],
+        "T06": [
+          [
+            "Saving the World and Other Extreme Sports",
+            [
+              "James Patterson",
+              "Valentina de Angelis"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "The Program",
+            [
+              "Suzanne Young"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Blood Sport",
+            [
+              "Leslie McFarlane"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Edge",
+            [
+              "Ben Bo"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ],
+          [
+            "Princess Trials",
+            [
+              "Cordelia K. Castel"
+            ],
+            "teen_openlibrary_adult_or_crossover_shape_without_independent_teen_authority"
+          ]
+        ],
+        "T07": [
+          [
+            "Teen Titans",
+            [
+              "Geoff Johns"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Teen Titans Go!",
+            [
+              "J. Torres",
+              "Adam Beechen"
+            ],
+            "teen_openlibrary_single_broad_metadata_taste"
+          ],
+          [
+            "Total Teen Adventure",
+            [
+              "Tony Bodulovic"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ],
+          [
+            "Sunshine",
+            [
+              "Robin McKinley"
+            ],
+            "teen_openlibrary_non_narrative_or_adult_shape"
+          ],
+          [
+            "Todd and Joey",
+            [
+              "Rudy Ashton"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ]
+        ],
+        "T08": [
+          [
+            "Atlantis Found",
+            [
+              "Clive Cussler"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Di Gi Charat Theater - Dejiko's Adventure Volume 1 (Di Gi Charat Theater)",
+            [
+              "Yuki Kiriga"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Scene of the Crime",
+            [
+              "Carla Cassidy"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Works [71 stories, 36 poems] (Complete Tales of Mystery and Imagination / Narrative of Arthur Gordon Pym / Raven and Other Poems)",
+            [
+              "Edgar Allan Poe"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "The Further adventures of Batman",
+            [
+              "Copyright Paperback Collection (Library of Congress)"
+            ],
+            "teen_openlibrary_non_narrative_or_adult_shape"
+          ]
+        ],
+        "T09": [
+          [
+            "Teen Titans",
+            [
+              "Geoff Johns"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "A Portrait of the Artist as a Young Man",
+            [
+              "James Joyce"
+            ],
+            "teen_openlibrary_non_narrative_or_adult_shape"
+          ],
+          [
+            "Total Teen Adventure",
+            [
+              "Tony Bodulovic"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Todd and Joey",
+            [
+              "Rudy Ashton"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Born of Fire",
+            [
+              "A. L Knorr"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ]
+        ],
+        "T10": [
+          [
+            "Clever quicksolve whodunit puzzles",
+            [
+              "Jim Sukach"
+            ],
+            "teen_openlibrary_non_narrative_or_adult_shape"
+          ],
+          [
+            "Sunshine",
+            [
+              "Robin McKinley"
+            ],
+            "teen_openlibrary_non_narrative_or_adult_shape"
+          ],
+          [
+            "Lady of Dragons",
+            [
+              "Shelby Elizabeth"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Everything Teens' Word Search Puzzle",
+            [
+              "zero man"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Sing Me to Sleep",
+            [
+              "Gabi Burton"
+            ],
+            "teen_openlibrary_single_broad_metadata_taste"
+          ]
+        ],
+        "T11": [
+          [
+            "Tee'd Off",
+            [
+              "Chris Evans"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Saving the World and Other Extreme Sports",
+            [
+              "James Patterson",
+              "Valentina de Angelis"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Oh I Say!",
+            [
+              "Dave Crowe"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Blood Sport",
+            [
+              "Leslie McFarlane"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Edge",
+            [
+              "Ben Bo"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ]
+        ],
+        "T12": [
+          [
+            "Saving the World and Other Extreme Sports",
+            [
+              "James Patterson",
+              "Valentina de Angelis"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Blood Sport",
+            [
+              "Leslie McFarlane"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Recommended books in Spanish for children and young adults, 1996 through 1999",
+            [
+              "Isabel Schon"
+            ],
+            "teen_openlibrary_non_narrative_or_adult_shape"
+          ],
+          [
+            "Sunshine",
+            [
+              "Robin McKinley"
+            ],
+            "teen_openlibrary_non_narrative_or_adult_shape"
+          ],
+          [
+            "Edge",
+            [
+              "Ben Bo"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ]
+        ],
+        "T13": [
+          [
+            "From Andrew, with Love : One Dead Teen",
+            [
+              "Paul Barlin"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ],
+          [
+            "See You Later",
+            [
+              "Christopher Pike"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Our Fault",
+            [
+              "Mercedes Ron"
+            ],
+            "teen_openlibrary_adult_or_crossover_shape_without_independent_teen_authority"
+          ],
+          [
+            "Sensational",
+            [
+              "Jodie Lynn Zdrok"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Whispering Lights",
+            [
+              "Terri Selting David"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ]
+        ],
+        "T14": [
+          [
+            "The Program",
+            [
+              "Suzanne Young"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Princess Trials",
+            [
+              "Cordelia K. Castel"
+            ],
+            "teen_openlibrary_adult_or_crossover_shape_without_independent_teen_authority"
+          ],
+          [
+            "Fang",
+            [
+              "James Patterson"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Beyond",
+            [
+              "Eliza Green"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Refigurations of Freedom",
+            [
+              "Robert Gadowski"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ]
+        ],
+        "T15": [
+          [
+            "Game Changer",
+            [
+              "Tommy Greenwald"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Saving the World and Other Extreme Sports",
+            [
+              "James Patterson",
+              "Valentina de Angelis"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Edge",
+            [
+              "Ben Bo"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Gay, lesbian, bisexual, transgender, and questioning teen literature",
+            [
+              "Carlisle K. Webber"
+            ],
+            "teen_openlibrary_non_narrative_or_adult_shape"
+          ],
+          [
+            "This is my life",
+            [
+              "Rachel Wadham"
+            ],
+            "teen_openlibrary_non_narrative_or_adult_shape"
+          ]
+        ],
+        "T16": [
+          [
+            "Saving the World and Other Extreme Sports",
+            [
+              "James Patterson",
+              "Valentina de Angelis"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Teen Titans Go!",
+            [
+              "J. Torres",
+              "Adam Beechen"
+            ],
+            "teen_openlibrary_single_broad_metadata_taste"
+          ],
+          [
+            "Teen Titans",
+            [
+              "Geoff Johns"
+            ],
+            "teen_openlibrary_single_broad_metadata_taste"
+          ],
+          [
+            "Total Teen Adventure",
+            [
+              "Tony Bodulovic"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ],
+          [
+            "Blood Sport",
+            [
+              "Leslie McFarlane"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ]
+        ],
+        "T17": [
+          [
+            "From Andrew, with Love : One Dead Teen",
+            [
+              "Paul Barlin"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "See You Later",
+            [
+              "Christopher Pike"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Sensational",
+            [
+              "Jodie Lynn Zdrok"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Our Fault",
+            [
+              "Mercedes Ron"
+            ],
+            "teen_openlibrary_adult_or_crossover_shape_without_independent_teen_authority"
+          ],
+          [
+            "Without Trace",
+            [
+              "Diana Kolsky"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ]
+        ],
+        "T18": [
+          [
+            "Teen Titans",
+            [
+              "Geoff Johns"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Street Angel",
+            [
+              "Jim Rugg",
+              "Brian Maruca"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Young Avengers",
+            [
+              "Allan Heinberg"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Runaways",
+            [
+              "Brian K. Vaughan",
+              "Adrian Alphona"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Adventures of a Wimpy Superhero",
+            [
+              "Tim Collins"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ]
+        ],
+        "T19": [
+          [
+            "Sunshine",
+            [
+              "Robin McKinley"
+            ],
+            "teen_openlibrary_no_positive_metadata_taste"
+          ],
+          [
+            "Fantasy Girl",
+            [
+              "Carole Mortimer"
+            ],
+            "teen_openlibrary_no_positive_metadata_taste"
+          ],
+          [
+            "Her Christmas Fantasy",
+            [
+              "Penny Jordan"
+            ],
+            "teen_openlibrary_no_positive_metadata_taste"
+          ],
+          [
+            "Fantasy in death",
+            [
+              "Nora Roberts",
+              "Susan Ericksen"
+            ],
+            "teen_openlibrary_no_positive_metadata_taste"
+          ],
+          [
+            "Fantasy",
+            [
+              "Emma Darcy"
+            ],
+            "teen_openlibrary_no_positive_metadata_taste"
+          ]
+        ],
+        "T20": [
+          [
+            "Teen Titans",
+            [
+              "Geoff Johns"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Sunshine",
+            [
+              "Robin McKinley"
+            ],
+            "teen_openlibrary_non_narrative_or_adult_shape"
+          ],
+          [
+            "A Portrait of the Artist as a Young Man",
+            [
+              "James Joyce"
+            ],
+            "teen_openlibrary_non_narrative_or_adult_shape"
+          ],
+          [
+            "Total Teen Adventure",
+            [
+              "Tony Bodulovic"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Lady of Dragons",
+            [
+              "Shelby Elizabeth"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ]
+        ],
+        "T21": [
+          [
+            "Teen Titans Go!",
+            [
+              "J. Torres",
+              "Adam Beechen"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Teen Titans",
+            [
+              "Geoff Johns"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ],
+          [
+            "Mystery Train",
+            [
+              "Leslie McFarlane"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ],
+          [
+            "Book of Earth",
+            [
+              "John Peel"
+            ],
+            "teen_openlibrary_non_narrative_or_adult_shape"
+          ],
+          [
+            "Sudden moves",
+            [
+              "Kelli Sue Landon"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ]
+        ],
+        "T22": [
+          [
+            "The Program",
+            [
+              "Suzanne Young"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Teen Titans",
+            [
+              "Geoff Johns"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Fang",
+            [
+              "James Patterson"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Princess Trials",
+            [
+              "Cordelia K. Castel"
+            ],
+            "teen_openlibrary_adult_or_crossover_shape_without_independent_teen_authority"
+          ],
+          [
+            "Teen Titans Go!",
+            [
+              "J. Torres",
+              "Adam Beechen"
+            ],
+            "teen_openlibrary_multi_signal_mostly_negated_without_reliable_teen_fit"
+          ]
+        ],
+        "T23": [
+          [
+            "The Ancient Track",
+            [
+              "H.P. Lovecraft"
+            ],
+            "teen_openlibrary_non_narrative_or_adult_shape"
+          ],
+          [
+            "Yellow dog",
+            [
+              "Miriam Körner"
+            ],
+            "teen_openlibrary_single_signal_negated_by_dislike"
+          ],
+          [
+            "My Boyfriend. My Bully",
+            [
+              "TaCora Divine",
+              "LaKisha Roundtree"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Before We Were Innocent",
+            [
+              "Ella Berman"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "How we got on",
+            [
+              "Idris Goodwin"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ]
+        ],
+        "T24": [
+          [
+            "Mystery Train",
+            [
+              "Leslie McFarlane"
+            ],
+            "teen_openlibrary_multi_signal_mostly_negated_without_reliable_teen_fit"
+          ],
+          [
+            "Book of Earth",
+            [
+              "John Peel"
+            ],
+            "teen_openlibrary_non_narrative_or_adult_shape"
+          ],
+          [
+            "Sudden moves",
+            [
+              "Kelli Sue Landon"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Raising Atlantis",
+            [
+              "Thomas Greanias"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ],
+          [
+            "A Portrait of the Artist as a Young Man",
+            [
+              "James Joyce"
+            ],
+            "teen_openlibrary_non_narrative_or_adult_shape"
+          ]
+        ]
+      }
+    },
+    "audience": {
+      "count": 114,
+      "empty": [],
+      "rescued": 72,
+      "reasons": {
+        "selected_clean_teen_openlibrary_candidate": 42,
+        "teen_openlibrary_context_or_generic_only_metadata_taste": 39,
+        "teen_openlibrary_single_broad_metadata_taste": 8,
+        "teen_openlibrary_single_generic_signal_without_strong_authority": 17,
+        "teen_openlibrary_no_positive_metadata_taste": 5,
+        "teen_openlibrary_multi_signal_mostly_negated_without_reliable_teen_fit": 2,
+        "teen_openlibrary_single_signal_negated_by_dislike": 1
+      },
+      "panel": {
+        "T01": [
+          [
+            "The Program",
+            [
+              "Suzanne Young"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Fang",
+            [
+              "James Patterson"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Born of Fire",
+            [
+              "A. L Knorr"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Beyond",
+            [
+              "Eliza Green"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Meadow",
+            [
+              "Shana Dow"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ]
+        ],
+        "T02": [
+          [
+            "Yellow dog",
+            [
+              "Miriam Körner"
+            ],
+            "teen_openlibrary_single_broad_metadata_taste"
+          ],
+          [
+            "Before We Were Innocent",
+            [
+              "Ella Berman"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Holding on to Heaven",
+            [
+              "Angel Lawson"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Sing Me to Sleep",
+            [
+              "Gabi Burton"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ]
+        ],
+        "T03": [
+          [
+            "Saving the World and Other Extreme Sports",
+            [
+              "James Patterson",
+              "Valentina de Angelis"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Edge",
+            [
+              "Ben Bo"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ],
+          [
+            "Blood Sport",
+            [
+              "Leslie McFarlane"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ]
+        ],
+        "T04": [
+          [
+            "See You Later",
+            [
+              "Christopher Pike"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "From Andrew, with Love : One Dead Teen",
+            [
+              "Paul Barlin"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Sensational",
+            [
+              "Jodie Lynn Zdrok"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Without Trace",
+            [
+              "Diana Kolsky"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Whispering Lights",
+            [
+              "Terri Selting David"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ]
+        ],
+        "T05": [
+          [
+            "Nothing's Fair in Fifth Grade",
+            [
+              "Barthe DeClements"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "That's Not What Happened",
+            [
+              "Kody Keplinger"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "The Cat Ate My Gymsuit",
+            [
+              "Paula Danziger"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Game Changer",
+            [
+              "Tommy Greenwald"
+            ],
+            "teen_openlibrary_single_broad_metadata_taste"
+          ],
+          [
+            "Song of Curses",
+            [
+              "Kris Faryn"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ]
+        ],
+        "T06": [
+          [
+            "Saving the World and Other Extreme Sports",
+            [
+              "James Patterson",
+              "Valentina de Angelis"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "The Program",
+            [
+              "Suzanne Young"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Blood Sport",
+            [
+              "Leslie McFarlane"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Edge",
+            [
+              "Ben Bo"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ],
+          [
+            "Refigurations of Freedom",
+            [
+              "Robert Gadowski"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ]
+        ],
+        "T07": [
+          [
+            "Teen Titans",
+            [
+              "Geoff Johns"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Fang",
+            [
+              "James Patterson"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Teen Titans Go!",
+            [
+              "J. Torres",
+              "Adam Beechen"
+            ],
+            "teen_openlibrary_single_broad_metadata_taste"
+          ],
+          [
+            "Total Teen Adventure",
+            [
+              "Tony Bodulovic"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ],
+          [
+            "Todd and Joey",
+            [
+              "Rudy Ashton"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ]
+        ],
+        "T08": [
+          [
+            "Atlantis Found",
+            [
+              "Clive Cussler"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Di Gi Charat Theater - Dejiko's Adventure Volume 1 (Di Gi Charat Theater)",
+            [
+              "Yuki Kiriga"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Scene of the Crime",
+            [
+              "Carla Cassidy"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Works [71 stories, 36 poems] (Complete Tales of Mystery and Imagination / Narrative of Arthur Gordon Pym / Raven and Other Poems)",
+            [
+              "Edgar Allan Poe"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Raising Atlantis",
+            [
+              "Thomas Greanias"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ]
+        ],
+        "T09": [
+          [
+            "Teen Titans",
+            [
+              "Geoff Johns"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Total Teen Adventure",
+            [
+              "Tony Bodulovic"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Todd and Joey",
+            [
+              "Rudy Ashton"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Born of Fire",
+            [
+              "A. L Knorr"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Meadow",
+            [
+              "Shana Dow"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ]
+        ],
+        "T10": [
+          [
+            "Lady of Dragons",
+            [
+              "Shelby Elizabeth"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Everything Teens' Word Search Puzzle",
+            [
+              "zero man"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Sing Me to Sleep",
+            [
+              "Gabi Burton"
+            ],
+            "teen_openlibrary_single_broad_metadata_taste"
+          ]
+        ],
+        "T11": [
+          [
+            "Tee'd Off",
+            [
+              "Chris Evans"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Saving the World and Other Extreme Sports",
+            [
+              "James Patterson",
+              "Valentina de Angelis"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Oh I Say!",
+            [
+              "Dave Crowe"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Blood Sport",
+            [
+              "Leslie McFarlane"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Edge",
+            [
+              "Ben Bo"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ]
+        ],
+        "T12": [
+          [
+            "Runaways",
+            [
+              "Brian K. Vaughan",
+              "Adrian Alphona"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Young Avengers",
+            [
+              "Allan Heinberg"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Saving the World and Other Extreme Sports",
+            [
+              "James Patterson",
+              "Valentina de Angelis"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Street Angel",
+            [
+              "Jim Rugg",
+              "Brian Maruca"
+            ],
+            "teen_openlibrary_single_broad_metadata_taste"
+          ],
+          [
+            "Blood Sport",
+            [
+              "Leslie McFarlane"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ]
+        ],
+        "T13": [
+          [
+            "From Andrew, with Love : One Dead Teen",
+            [
+              "Paul Barlin"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ],
+          [
+            "See You Later",
+            [
+              "Christopher Pike"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Sensational",
+            [
+              "Jodie Lynn Zdrok"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Whispering Lights",
+            [
+              "Terri Selting David"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ],
+          [
+            "Without Trace",
+            [
+              "Diana Kolsky"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ]
+        ],
+        "T14": [
+          [
+            "The Program",
+            [
+              "Suzanne Young"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Fang",
+            [
+              "James Patterson"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Song of Curses",
+            [
+              "Kris Faryn"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ],
+          [
+            "Born of Fire",
+            [
+              "A. L Knorr"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Beyond",
+            [
+              "Eliza Green"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ]
+        ],
+        "T15": [
+          [
+            "Game Changer",
+            [
+              "Tommy Greenwald"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Saving the World and Other Extreme Sports",
+            [
+              "James Patterson",
+              "Valentina de Angelis"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Edge",
+            [
+              "Ben Bo"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Blood Sport",
+            [
+              "Leslie McFarlane"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "The Cat Ate My Gymsuit",
+            [
+              "Paula Danziger"
+            ],
+            "teen_openlibrary_single_broad_metadata_taste"
+          ]
+        ],
+        "T16": [
+          [
+            "Saving the World and Other Extreme Sports",
+            [
+              "James Patterson",
+              "Valentina de Angelis"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Teen Titans Go!",
+            [
+              "J. Torres",
+              "Adam Beechen"
+            ],
+            "teen_openlibrary_single_broad_metadata_taste"
+          ],
+          [
+            "Teen Titans",
+            [
+              "Geoff Johns"
+            ],
+            "teen_openlibrary_single_broad_metadata_taste"
+          ],
+          [
+            "Total Teen Adventure",
+            [
+              "Tony Bodulovic"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ],
+          [
+            "Blood Sport",
+            [
+              "Leslie McFarlane"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ]
+        ],
+        "T17": [
+          [
+            "From Andrew, with Love : One Dead Teen",
+            [
+              "Paul Barlin"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "See You Later",
+            [
+              "Christopher Pike"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Sensational",
+            [
+              "Jodie Lynn Zdrok"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Without Trace",
+            [
+              "Diana Kolsky"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ],
+          [
+            "Whispering Lights",
+            [
+              "Terri Selting David"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ]
+        ],
+        "T18": [
+          [
+            "Teen Titans",
+            [
+              "Geoff Johns"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Street Angel",
+            [
+              "Jim Rugg",
+              "Brian Maruca"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Young Avengers",
+            [
+              "Allan Heinberg"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Runaways",
+            [
+              "Brian K. Vaughan",
+              "Adrian Alphona"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Adventures of a Wimpy Superhero",
+            [
+              "Tim Collins"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ]
+        ],
+        "T19": [
+          [
+            "Sunshine",
+            [
+              "Robin McKinley"
+            ],
+            "teen_openlibrary_no_positive_metadata_taste"
+          ],
+          [
+            "Fantasy Girl",
+            [
+              "Carole Mortimer"
+            ],
+            "teen_openlibrary_no_positive_metadata_taste"
+          ],
+          [
+            "Her Christmas Fantasy",
+            [
+              "Penny Jordan"
+            ],
+            "teen_openlibrary_no_positive_metadata_taste"
+          ],
+          [
+            "Fantasy in death",
+            [
+              "Nora Roberts",
+              "Susan Ericksen"
+            ],
+            "teen_openlibrary_no_positive_metadata_taste"
+          ],
+          [
+            "Fantasy",
+            [
+              "Emma Darcy"
+            ],
+            "teen_openlibrary_no_positive_metadata_taste"
+          ]
+        ],
+        "T20": [
+          [
+            "Teen Titans",
+            [
+              "Geoff Johns"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Total Teen Adventure",
+            [
+              "Tony Bodulovic"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Lady of Dragons",
+            [
+              "Shelby Elizabeth"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ],
+          [
+            "Sing Me to Sleep",
+            [
+              "Gabi Burton"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Todd and Joey",
+            [
+              "Rudy Ashton"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ]
+        ],
+        "T21": [
+          [
+            "Teen Titans Go!",
+            [
+              "J. Torres",
+              "Adam Beechen"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Teen Titans",
+            [
+              "Geoff Johns"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ],
+          [
+            "Mystery Train",
+            [
+              "Leslie McFarlane"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ],
+          [
+            "Sudden moves",
+            [
+              "Kelli Sue Landon"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ],
+          [
+            "Total Teen Adventure",
+            [
+              "Tony Bodulovic"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ]
+        ],
+        "T22": [
+          [
+            "The Program",
+            [
+              "Suzanne Young"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Teen Titans",
+            [
+              "Geoff Johns"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Fang",
+            [
+              "James Patterson"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Teen Titans Go!",
+            [
+              "J. Torres",
+              "Adam Beechen"
+            ],
+            "teen_openlibrary_multi_signal_mostly_negated_without_reliable_teen_fit"
+          ],
+          [
+            "Total Teen Adventure",
+            [
+              "Tony Bodulovic"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ]
+        ],
+        "T23": [
+          [
+            "Yellow dog",
+            [
+              "Miriam Körner"
+            ],
+            "teen_openlibrary_single_signal_negated_by_dislike"
+          ],
+          [
+            "My Boyfriend. My Bully",
+            [
+              "TaCora Divine",
+              "LaKisha Roundtree"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Before We Were Innocent",
+            [
+              "Ella Berman"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "How we got on",
+            [
+              "Idris Goodwin"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ]
+        ],
+        "T24": [
+          [
+            "Mystery Train",
+            [
+              "Leslie McFarlane"
+            ],
+            "teen_openlibrary_multi_signal_mostly_negated_without_reliable_teen_fit"
+          ],
+          [
+            "Sudden moves",
+            [
+              "Kelli Sue Landon"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Raising Atlantis",
+            [
+              "Thomas Greanias"
+            ],
+            "teen_openlibrary_single_generic_signal_without_strong_authority"
+          ],
+          [
+            "The Tainted Cup",
+            [
+              "Robert Jackson Bennett"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ],
+          [
+            "Born of Fire",
+            [
+              "A. L Knorr"
+            ],
+            "teen_openlibrary_context_or_generic_only_metadata_taste"
+          ]
+        ]
+      }
+    },
+    "none": {
+      "count": 61,
+      "empty": [
+        "T02",
+        "T10",
+        "T19",
+        "T23"
+      ],
+      "rescued": 0,
+      "reasons": {
+        "selected_clean_teen_openlibrary_candidate": 61
+      },
+      "panel": {
+        "T01": [
+          [
+            "The Program",
+            [
+              "Suzanne Young"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "The Fall of Crazy House",
+            [
+              "James Patterson",
+              "Gabrielle Charbonnet"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ]
+        ],
+        "T02": [],
+        "T03": [
+          [
+            "Saving the World and Other Extreme Sports",
+            [
+              "James Patterson",
+              "Valentina de Angelis"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ]
+        ],
+        "T04": [
+          [
+            "See You Later",
+            [
+              "Christopher Pike"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "From Andrew, with Love : One Dead Teen",
+            [
+              "Paul Barlin"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Sensational",
+            [
+              "Jodie Lynn Zdrok"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Without Trace",
+            [
+              "Diana Kolsky"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Whispering Lights",
+            [
+              "Terri Selting David"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ]
+        ],
+        "T05": [
+          [
+            "Nothing's Fair in Fifth Grade",
+            [
+              "Barthe DeClements"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "That's Not What Happened",
+            [
+              "Kody Keplinger"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Saving the World and Other Extreme Sports",
+            [
+              "James Patterson",
+              "Valentina de Angelis"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "The Cat Ate My Gymsuit",
+            [
+              "Paula Danziger"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ]
+        ],
+        "T06": [
+          [
+            "Saving the World and Other Extreme Sports",
+            [
+              "James Patterson",
+              "Valentina de Angelis"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "The Program",
+            [
+              "Suzanne Young"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ]
+        ],
+        "T07": [
+          [
+            "Runaways",
+            [
+              "Brian K. Vaughan",
+              "Adrian Alphona"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Teen Titans",
+            [
+              "Geoff Johns"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Nightwalker",
+            [
+              "Marie Lu"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Mister X",
+            [
+              "Dean Motter",
+              "Jaime Hernandez",
+              "Paul Rivoche",
+              "Michael Reaves"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Fang",
+            [
+              "James Patterson"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ]
+        ],
+        "T08": [
+          [
+            "Atlantis Found",
+            [
+              "Clive Cussler"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "A Good Girl's Guide to Murder",
+            [
+              "Holly Jackson"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Di Gi Charat Theater - Dejiko's Adventure Volume 1 (Di Gi Charat Theater)",
+            [
+              "Yuki Kiriga"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Scene of the Crime",
+            [
+              "Carla Cassidy"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Works [71 stories, 36 poems] (Complete Tales of Mystery and Imagination / Narrative of Arthur Gordon Pym / Raven and Other Poems)",
+            [
+              "Edgar Allan Poe"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ]
+        ],
+        "T09": [
+          [
+            "Belladonna",
+            [
+              "Adalyn Grace"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Fang",
+            [
+              "James Patterson"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Teen Titans",
+            [
+              "Geoff Johns"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Wisteria",
+            [
+              "Adalyn Grace"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ]
+        ],
+        "T10": [],
+        "T11": [
+          [
+            "Tee'd Off",
+            [
+              "Chris Evans"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Saving the World and Other Extreme Sports",
+            [
+              "James Patterson",
+              "Valentina de Angelis"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Oh I Say!",
+            [
+              "Dave Crowe"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ]
+        ],
+        "T12": [
+          [
+            "Runaways",
+            [
+              "Brian K. Vaughan",
+              "Adrian Alphona"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Young Avengers",
+            [
+              "Allan Heinberg"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Saving the World and Other Extreme Sports",
+            [
+              "James Patterson",
+              "Valentina de Angelis"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ]
+        ],
+        "T13": [
+          [
+            "Belladonna",
+            [
+              "Adalyn Grace"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ]
+        ],
+        "T14": [
+          [
+            "The Program",
+            [
+              "Suzanne Young"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "The Fall of Crazy House",
+            [
+              "James Patterson",
+              "Gabrielle Charbonnet"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ]
+        ],
+        "T15": [
+          [
+            "Game Changer",
+            [
+              "Tommy Greenwald"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Saving the World and Other Extreme Sports",
+            [
+              "James Patterson",
+              "Valentina de Angelis"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Edge",
+            [
+              "Ben Bo"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ]
+        ],
+        "T16": [
+          [
+            "Saving the World and Other Extreme Sports",
+            [
+              "James Patterson",
+              "Valentina de Angelis"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ]
+        ],
+        "T17": [
+          [
+            "From Andrew, with Love : One Dead Teen",
+            [
+              "Paul Barlin"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "See You Later",
+            [
+              "Christopher Pike"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Nightmare at Camp Forrestwood",
+            [
+              "Kelli Sue Landon"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Sensational",
+            [
+              "Jodie Lynn Zdrok"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "A Good Girl's Guide to Murder",
+            [
+              "Holly Jackson"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ]
+        ],
+        "T18": [
+          [
+            "Teen Titans",
+            [
+              "Geoff Johns"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Street Angel",
+            [
+              "Jim Rugg",
+              "Brian Maruca"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Young Avengers",
+            [
+              "Allan Heinberg"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Runaways",
+            [
+              "Brian K. Vaughan",
+              "Adrian Alphona"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Adventures of a Wimpy Superhero",
+            [
+              "Tim Collins"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ]
+        ],
+        "T19": [],
+        "T20": [
+          [
+            "Teen Titans",
+            [
+              "Geoff Johns"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ]
+        ],
+        "T21": [
+          [
+            "Wisteria",
+            [
+              "Adalyn Grace"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Belladonna",
+            [
+              "Adalyn Grace"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ]
+        ],
+        "T22": [
+          [
+            "The Program",
+            [
+              "Suzanne Young"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Teen Titans",
+            [
+              "Geoff Johns"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Fang",
+            [
+              "James Patterson"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ]
+        ],
+        "T23": [],
+        "T24": [
+          [
+            "Belladonna",
+            [
+              "Adalyn Grace"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "A Good Girl's Guide to Murder",
+            [
+              "Holly Jackson"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Wisteria",
+            [
+              "Adalyn Grace"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ],
+          [
+            "Good Girl, Bad Blood",
+            [
+              "Holly Jackson"
+            ],
+            "selected_clean_teen_openlibrary_candidate"
+          ]
+        ]
+      }
+    }
+  }
+}

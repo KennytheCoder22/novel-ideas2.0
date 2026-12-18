@@ -36,13 +36,8 @@ for f in ['wide-semantic','refill-2']:
 def dump(n,o):(z/n).write_text(json.dumps(o,indent=2),encoding='utf8')
 dump('reconciled.json',summary)
 controls=read(z/'baseline.json')
-bnew=read(z/'bnew.json')
-extra='SSPPWSPWW'+'SPPPSPPPPSP'+'WPWWPPWP'+'SPWPP'+'SPWWS'+'PPPSP'+'SSWSS'+'PPUUU'+'WSWPP'+'PPPPPS'
-assert len(extra)==len(bnew),(len(extra),len(bnew))
-for i,(id,t,_,_) in enumerate(bnew):
- k='post386/'+id
- if (k,t) not in labels:labels[k,t]=extra[i]
-dump('baseline-marks.json',[[id,t,labels['post386/'+id,t]] for id,t,*_ in bnew])
+for id,t,g in read(z/'baseline-marks.json'):
+ labels['post386/'+id,t]=g
 matched={}
 for rev,entries in controls.items():
  m={'post386/'+k:r['list'] for k,r in entries.items()}

@@ -1,0 +1,1709 @@
+{
+  "gradeCounts": {
+    "P": 541,
+    "S": 252,
+    "W": 1127
+  },
+  "paired": {
+    "current -> ridge": {
+      "s1": {
+        "sum": 16,
+        "up": 18,
+        "down": 2,
+        "equal": 40,
+        "interval": [
+          8.0,
+          24.0
+        ]
+      },
+      "s3": {
+        "sum": 48,
+        "up": 34,
+        "down": 4,
+        "equal": 22,
+        "interval": [
+          32.0,
+          64.0
+        ]
+      },
+      "s5": {
+        "sum": 55,
+        "up": 38,
+        "down": 7,
+        "equal": 15,
+        "interval": [
+          38.0,
+          72.0
+        ]
+      },
+      "covered": {
+        "sum": 17,
+        "up": 22,
+        "down": 5,
+        "equal": 33,
+        "interval": [
+          8.0,
+          26.0
+        ]
+      },
+      "multi": {
+        "sum": 19,
+        "up": 23,
+        "down": 4,
+        "equal": 33,
+        "interval": [
+          11.0,
+          27.0
+        ]
+      },
+      "weak": {
+        "sum": -48,
+        "up": 12,
+        "down": 36,
+        "equal": 12,
+        "interval": [
+          -72.0,
+          -24.0
+        ]
+      },
+      "w1": {
+        "sum": -15,
+        "up": 8,
+        "down": 23,
+        "equal": 29,
+        "interval": [
+          -25.0,
+          -5.0
+        ]
+      }
+    },
+    "current -> genre": {
+      "s1": {
+        "sum": 7,
+        "up": 12,
+        "down": 5,
+        "equal": 43,
+        "interval": [
+          -1.0,
+          15.0
+        ]
+      },
+      "s3": {
+        "sum": 20,
+        "up": 20,
+        "down": 6,
+        "equal": 34,
+        "interval": [
+          8.0,
+          32.0
+        ]
+      },
+      "s5": {
+        "sum": 32,
+        "up": 25,
+        "down": 9,
+        "equal": 26,
+        "interval": [
+          15.0,
+          49.0
+        ]
+      },
+      "covered": {
+        "sum": 11,
+        "up": 17,
+        "down": 6,
+        "equal": 37,
+        "interval": [
+          2.0,
+          20.0
+        ]
+      },
+      "multi": {
+        "sum": 8,
+        "up": 12,
+        "down": 4,
+        "equal": 44,
+        "interval": [
+          1.0,
+          15.0
+        ]
+      },
+      "weak": {
+        "sum": -15,
+        "up": 15,
+        "down": 20,
+        "equal": 25,
+        "interval": [
+          -38.0,
+          8.0
+        ]
+      },
+      "w1": {
+        "sum": -2,
+        "up": 12,
+        "down": 14,
+        "equal": 34,
+        "interval": [
+          -12.0,
+          8.0
+        ]
+      }
+    },
+    "current -> bayes": {
+      "s1": {
+        "sum": 19,
+        "up": 21,
+        "down": 2,
+        "equal": 37,
+        "interval": [
+          11.0,
+          27.0
+        ]
+      },
+      "s3": {
+        "sum": 47,
+        "up": 35,
+        "down": 4,
+        "equal": 21,
+        "interval": [
+          32.0,
+          62.0
+        ]
+      },
+      "s5": {
+        "sum": 57,
+        "up": 37,
+        "down": 7,
+        "equal": 16,
+        "interval": [
+          40.0,
+          74.0
+        ]
+      },
+      "covered": {
+        "sum": 19,
+        "up": 22,
+        "down": 3,
+        "equal": 35,
+        "interval": [
+          11.0,
+          27.0
+        ]
+      },
+      "multi": {
+        "sum": 20,
+        "up": 24,
+        "down": 4,
+        "equal": 32,
+        "interval": [
+          11.0,
+          28.0
+        ]
+      },
+      "weak": {
+        "sum": -54,
+        "up": 12,
+        "down": 42,
+        "equal": 6,
+        "interval": [
+          -76.0,
+          -31.0
+        ]
+      },
+      "w1": {
+        "sum": -19,
+        "up": 8,
+        "down": 27,
+        "equal": 25,
+        "interval": [
+          -29.0,
+          -9.0
+        ]
+      }
+    },
+    "current -> calibrated": {
+      "s1": {
+        "sum": 17,
+        "up": 20,
+        "down": 3,
+        "equal": 37,
+        "interval": [
+          9.0,
+          25.0
+        ]
+      },
+      "s3": {
+        "sum": 43,
+        "up": 32,
+        "down": 3,
+        "equal": 25,
+        "interval": [
+          29.0,
+          58.0
+        ]
+      },
+      "s5": {
+        "sum": 55,
+        "up": 35,
+        "down": 6,
+        "equal": 19,
+        "interval": [
+          38.0,
+          72.0
+        ]
+      },
+      "covered": {
+        "sum": 16,
+        "up": 20,
+        "down": 4,
+        "equal": 36,
+        "interval": [
+          8.0,
+          24.0
+        ]
+      },
+      "multi": {
+        "sum": 17,
+        "up": 20,
+        "down": 3,
+        "equal": 37,
+        "interval": [
+          9.0,
+          24.0
+        ]
+      },
+      "weak": {
+        "sum": -46,
+        "up": 12,
+        "down": 34,
+        "equal": 14,
+        "interval": [
+          -69.0,
+          -23.0
+        ]
+      },
+      "w1": {
+        "sum": -17,
+        "up": 8,
+        "down": 25,
+        "equal": 27,
+        "interval": [
+          -27.0,
+          -7.0
+        ]
+      }
+    },
+    "genre -> ridge": {
+      "s1": {
+        "sum": 9,
+        "up": 15,
+        "down": 6,
+        "equal": 39,
+        "interval": [
+          0.0,
+          17.0
+        ]
+      },
+      "s3": {
+        "sum": 28,
+        "up": 28,
+        "down": 7,
+        "equal": 25,
+        "interval": [
+          16.0,
+          40.0
+        ]
+      },
+      "s5": {
+        "sum": 23,
+        "up": 23,
+        "down": 9,
+        "equal": 28,
+        "interval": [
+          8.0,
+          38.0
+        ]
+      },
+      "covered": {
+        "sum": 6,
+        "up": 11,
+        "down": 5,
+        "equal": 44,
+        "interval": [
+          -2.0,
+          14.0
+        ]
+      },
+      "multi": {
+        "sum": 11,
+        "up": 13,
+        "down": 2,
+        "equal": 45,
+        "interval": [
+          5.0,
+          17.0
+        ]
+      },
+      "weak": {
+        "sum": -33,
+        "up": 11,
+        "down": 30,
+        "equal": 19,
+        "interval": [
+          -51.0,
+          -14.0
+        ]
+      },
+      "w1": {
+        "sum": -13,
+        "up": 6,
+        "down": 19,
+        "equal": 35,
+        "interval": [
+          -22.0,
+          -4.0
+        ]
+      }
+    },
+    "rawCards -> ridge": {
+      "s1": {
+        "sum": 0,
+        "up": 11,
+        "down": 11,
+        "equal": 38,
+        "interval": [
+          -9.0,
+          9.0
+        ]
+      },
+      "s3": {
+        "sum": 19,
+        "up": 22,
+        "down": 12,
+        "equal": 26,
+        "interval": [
+          3.0,
+          36.0
+        ]
+      },
+      "s5": {
+        "sum": 15,
+        "up": 22,
+        "down": 16,
+        "equal": 22,
+        "interval": [
+          -2.0,
+          32.0
+        ]
+      },
+      "covered": {
+        "sum": 1,
+        "up": 7,
+        "down": 6,
+        "equal": 47,
+        "interval": [
+          -6.0,
+          8.0
+        ]
+      },
+      "multi": {
+        "sum": 6,
+        "up": 13,
+        "down": 7,
+        "equal": 40,
+        "interval": [
+          -2.0,
+          14.0
+        ]
+      },
+      "weak": {
+        "sum": -15,
+        "up": 13,
+        "down": 21,
+        "equal": 26,
+        "interval": [
+          -30.0,
+          0.0
+        ]
+      },
+      "w1": {
+        "sum": -6,
+        "up": 8,
+        "down": 14,
+        "equal": 38,
+        "interval": [
+          -15.0,
+          3.0
+        ]
+      }
+    },
+    "ridge -> gate": {
+      "s1": {
+        "sum": -1,
+        "up": 0,
+        "down": 1,
+        "equal": 59,
+        "interval": [
+          -3.0,
+          0.0
+        ]
+      },
+      "s3": {
+        "sum": -8,
+        "up": 1,
+        "down": 9,
+        "equal": 50,
+        "interval": [
+          -14.0,
+          -2.0
+        ]
+      },
+      "s5": {
+        "sum": -13,
+        "up": 0,
+        "down": 12,
+        "equal": 48,
+        "interval": [
+          -20.0,
+          -7.0
+        ]
+      },
+      "covered": {
+        "sum": -7,
+        "up": 0,
+        "down": 7,
+        "equal": 53,
+        "interval": [
+          -12.0,
+          -3.0
+        ]
+      },
+      "multi": {
+        "sum": -5,
+        "up": 0,
+        "down": 5,
+        "equal": 55,
+        "interval": [
+          -9.0,
+          -1.0
+        ]
+      },
+      "weak": {
+        "sum": -49,
+        "up": 0,
+        "down": 23,
+        "equal": 37,
+        "interval": [
+          -67.0,
+          -32.0
+        ]
+      },
+      "w1": {
+        "sum": -4,
+        "up": 0,
+        "down": 4,
+        "equal": 56,
+        "interval": [
+          -8.0,
+          -1.0
+        ]
+      }
+    },
+    "ridge -> positives": {
+      "s1": {
+        "sum": -7,
+        "up": 4,
+        "down": 11,
+        "equal": 45,
+        "interval": [
+          -14.0,
+          0.0
+        ]
+      },
+      "s3": {
+        "sum": -14,
+        "up": 7,
+        "down": 19,
+        "equal": 34,
+        "interval": [
+          -25.0,
+          -4.0
+        ]
+      },
+      "s5": {
+        "sum": -14,
+        "up": 5,
+        "down": 18,
+        "equal": 37,
+        "interval": [
+          -23.0,
+          -5.0
+        ]
+      },
+      "covered": {
+        "sum": -3,
+        "up": 2,
+        "down": 5,
+        "equal": 53,
+        "interval": [
+          -8.0,
+          2.0
+        ]
+      },
+      "multi": {
+        "sum": -5,
+        "up": 3,
+        "down": 8,
+        "equal": 49,
+        "interval": [
+          -11.0,
+          1.0
+        ]
+      },
+      "weak": {
+        "sum": 8,
+        "up": 16,
+        "down": 9,
+        "equal": 35,
+        "interval": [
+          -4.0,
+          20.0
+        ]
+      },
+      "w1": {
+        "sum": 7,
+        "up": 12,
+        "down": 5,
+        "equal": 43,
+        "interval": [
+          -1.0,
+          15.0
+        ]
+      }
+    },
+    "current -> enriched": {
+      "s1": {
+        "sum": 3,
+        "up": 6,
+        "down": 3,
+        "equal": 51,
+        "interval": [
+          -3.0,
+          9.0
+        ]
+      },
+      "s3": {
+        "sum": 12,
+        "up": 17,
+        "down": 5,
+        "equal": 38,
+        "interval": [
+          2.0,
+          22.0
+        ]
+      },
+      "s5": {
+        "sum": 18,
+        "up": 23,
+        "down": 8,
+        "equal": 29,
+        "interval": [
+          6.0,
+          30.0
+        ]
+      },
+      "covered": {
+        "sum": 9,
+        "up": 14,
+        "down": 5,
+        "equal": 41,
+        "interval": [
+          1.0,
+          17.0
+        ]
+      },
+      "multi": {
+        "sum": 7,
+        "up": 10,
+        "down": 3,
+        "equal": 47,
+        "interval": [
+          1.0,
+          13.0
+        ]
+      },
+      "weak": {
+        "sum": -12,
+        "up": 13,
+        "down": 22,
+        "equal": 25,
+        "interval": [
+          -27.0,
+          3.0
+        ]
+      },
+      "w1": {
+        "sum": 2,
+        "up": 12,
+        "down": 10,
+        "equal": 38,
+        "interval": [
+          -7.0,
+          10.0
+        ]
+      }
+    },
+    "current -> uniform": {
+      "s1": {
+        "sum": 15,
+        "up": 18,
+        "down": 3,
+        "equal": 39,
+        "interval": [
+          7.0,
+          23.0
+        ]
+      },
+      "s3": {
+        "sum": 44,
+        "up": 35,
+        "down": 3,
+        "equal": 22,
+        "interval": [
+          30.0,
+          58.0
+        ]
+      },
+      "s5": {
+        "sum": 56,
+        "up": 38,
+        "down": 5,
+        "equal": 17,
+        "interval": [
+          40.0,
+          72.0
+        ]
+      },
+      "covered": {
+        "sum": 18,
+        "up": 22,
+        "down": 4,
+        "equal": 34,
+        "interval": [
+          10.0,
+          26.0
+        ]
+      },
+      "multi": {
+        "sum": 20,
+        "up": 22,
+        "down": 2,
+        "equal": 36,
+        "interval": [
+          12.0,
+          28.0
+        ]
+      },
+      "weak": {
+        "sum": -48,
+        "up": 10,
+        "down": 36,
+        "equal": 14,
+        "interval": [
+          -71.0,
+          -25.0
+        ]
+      },
+      "w1": {
+        "sum": -14,
+        "up": 8,
+        "down": 22,
+        "equal": 30,
+        "interval": [
+          -23.0,
+          -4.0
+        ]
+      }
+    },
+    "ridge -> corroborate": {
+      "s1": {
+        "sum": 3,
+        "up": 5,
+        "down": 2,
+        "equal": 53,
+        "interval": [
+          -2.0,
+          8.0
+        ]
+      },
+      "s3": {
+        "sum": -9,
+        "up": 5,
+        "down": 14,
+        "equal": 41,
+        "interval": [
+          -17.0,
+          -1.0
+        ]
+      },
+      "s5": {
+        "sum": -1,
+        "up": 4,
+        "down": 5,
+        "equal": 51,
+        "interval": [
+          -6.0,
+          5.0
+        ]
+      },
+      "covered": {
+        "sum": 3,
+        "up": 4,
+        "down": 1,
+        "equal": 55,
+        "interval": [
+          -1.0,
+          7.0
+        ]
+      },
+      "multi": {
+        "sum": -2,
+        "up": 0,
+        "down": 2,
+        "equal": 58,
+        "interval": [
+          -5.0,
+          0.0
+        ]
+      },
+      "weak": {
+        "sum": 0,
+        "up": 9,
+        "down": 8,
+        "equal": 43,
+        "interval": [
+          -9.0,
+          8.0
+        ]
+      },
+      "w1": {
+        "sum": 0,
+        "up": 4,
+        "down": 4,
+        "equal": 52,
+        "interval": [
+          -5.0,
+          5.0
+        ]
+      }
+    },
+    "ridge -> calibrated": {
+      "s1": {
+        "sum": 1,
+        "up": 5,
+        "down": 4,
+        "equal": 51,
+        "interval": [
+          -4.0,
+          6.0
+        ]
+      },
+      "s3": {
+        "sum": -5,
+        "up": 7,
+        "down": 12,
+        "equal": 41,
+        "interval": [
+          -13.0,
+          3.0
+        ]
+      },
+      "s5": {
+        "sum": 0,
+        "up": 4,
+        "down": 5,
+        "equal": 51,
+        "interval": [
+          -6.0,
+          7.0
+        ]
+      },
+      "covered": {
+        "sum": -1,
+        "up": 1,
+        "down": 2,
+        "equal": 57,
+        "interval": [
+          -4.0,
+          2.0
+        ]
+      },
+      "multi": {
+        "sum": -2,
+        "up": 1,
+        "down": 3,
+        "equal": 56,
+        "interval": [
+          -6.0,
+          2.0
+        ]
+      },
+      "weak": {
+        "sum": 2,
+        "up": 9,
+        "down": 8,
+        "equal": 43,
+        "interval": [
+          -8.0,
+          12.0
+        ]
+      },
+      "w1": {
+        "sum": -2,
+        "up": 4,
+        "down": 6,
+        "equal": 50,
+        "interval": [
+          -8.0,
+          4.0
+        ]
+      }
+    }
+  },
+  "secondary": {
+    "comparison": {
+      "current": {
+        "primary": {
+          "n": 15,
+          "slots": 75,
+          "empty": 0,
+          "s1": 2,
+          "s3": 8,
+          "s5": 13,
+          "c3": 7,
+          "covered": 8,
+          "multi": 5,
+          "w1": 6,
+          "weak": 30,
+          "p": 32,
+          "u": 0
+        },
+        "secondary": {
+          "n": 15,
+          "slots": 75,
+          "empty": 0,
+          "s1": 1,
+          "s3": 6,
+          "s5": 11,
+          "c3": 5,
+          "covered": 7,
+          "multi": 3,
+          "w1": 5,
+          "weak": 27,
+          "p": 37,
+          "u": 0
+        }
+      },
+      "ridge": {
+        "primary": {
+          "n": 15,
+          "slots": 75,
+          "empty": 0,
+          "s1": 4,
+          "s3": 14,
+          "s5": 20,
+          "c3": 9,
+          "covered": 9,
+          "multi": 5,
+          "w1": 3,
+          "weak": 28,
+          "p": 27,
+          "u": 0
+        },
+        "secondary": {
+          "n": 15,
+          "slots": 75,
+          "empty": 0,
+          "s1": 3,
+          "s3": 13,
+          "s5": 21,
+          "c3": 9,
+          "covered": 10,
+          "multi": 5,
+          "w1": 4,
+          "weak": 25,
+          "p": 29,
+          "u": 0
+        }
+      },
+      "genre": {
+        "primary": {
+          "n": 15,
+          "slots": 75,
+          "empty": 0,
+          "s1": 3,
+          "s3": 12,
+          "s5": 22,
+          "c3": 10,
+          "covered": 14,
+          "multi": 5,
+          "w1": 5,
+          "weak": 30,
+          "p": 23,
+          "u": 0
+        },
+        "secondary": {
+          "n": 15,
+          "slots": 75,
+          "empty": 0,
+          "s1": 3,
+          "s3": 13,
+          "s5": 25,
+          "c3": 10,
+          "covered": 14,
+          "multi": 7,
+          "w1": 3,
+          "weak": 17,
+          "p": 33,
+          "u": 0
+        }
+      },
+      "rawCards": {
+        "primary": {
+          "n": 15,
+          "slots": 75,
+          "empty": 0,
+          "s1": 5,
+          "s3": 12,
+          "s5": 21,
+          "c3": 9,
+          "covered": 11,
+          "multi": 7,
+          "w1": 6,
+          "weak": 30,
+          "p": 24,
+          "u": 0
+        },
+        "secondary": {
+          "n": 15,
+          "slots": 75,
+          "empty": 0,
+          "s1": 3,
+          "s3": 10,
+          "s5": 20,
+          "c3": 9,
+          "covered": 11,
+          "multi": 6,
+          "w1": 5,
+          "weak": 25,
+          "p": 30,
+          "u": 0
+        }
+      },
+      "calibrated": {
+        "primary": {
+          "n": 15,
+          "slots": 75,
+          "empty": 0,
+          "s1": 3,
+          "s3": 16,
+          "s5": 24,
+          "c3": 10,
+          "covered": 10,
+          "multi": 6,
+          "w1": 4,
+          "weak": 24,
+          "p": 27,
+          "u": 0
+        },
+        "secondary": {
+          "n": 15,
+          "slots": 75,
+          "empty": 0,
+          "s1": 3,
+          "s3": 16,
+          "s5": 24,
+          "c3": 10,
+          "covered": 11,
+          "multi": 5,
+          "w1": 5,
+          "weak": 23,
+          "p": 28,
+          "u": 0
+        }
+      },
+      "gate": {
+        "primary": {
+          "n": 15,
+          "slots": 52,
+          "empty": 3,
+          "s1": 3,
+          "s3": 12,
+          "s5": 17,
+          "c3": 7,
+          "covered": 7,
+          "multi": 4,
+          "w1": 2,
+          "weak": 14,
+          "p": 21,
+          "u": 0
+        },
+        "secondary": {
+          "n": 15,
+          "slots": 52,
+          "empty": 3,
+          "s1": 2,
+          "s3": 11,
+          "s5": 18,
+          "c3": 7,
+          "covered": 8,
+          "multi": 4,
+          "w1": 3,
+          "weak": 14,
+          "p": 20,
+          "u": 0
+        }
+      },
+      "bayes": {
+        "primary": {
+          "n": 15,
+          "slots": 75,
+          "empty": 0,
+          "s1": 6,
+          "s3": 16,
+          "s5": 23,
+          "c3": 9,
+          "covered": 11,
+          "multi": 6,
+          "w1": 3,
+          "weak": 23,
+          "p": 29,
+          "u": 0
+        },
+        "secondary": {
+          "n": 15,
+          "slots": 75,
+          "empty": 0,
+          "s1": 5,
+          "s3": 14,
+          "s5": 21,
+          "c3": 9,
+          "covered": 11,
+          "multi": 4,
+          "w1": 3,
+          "weak": 21,
+          "p": 33,
+          "u": 0
+        }
+      }
+    },
+    "table": {
+      "WW": 202,
+      "PP": 104,
+      "WP": 70,
+      "PS": 15,
+      "SS": 55,
+      "SP": 7,
+      "PW": 25,
+      "SW": 2
+    },
+    "exact": 0.7520833333333333,
+    "kappa": 0.5847871598046057
+  },
+  "exposures": {
+    "final": {
+      "n": 60,
+      "meanShown": 12.833333333333334,
+      "likes": {
+        "1": 7,
+        "2": 15,
+        "3": 26,
+        "5": 2,
+        "4": 7,
+        "0": 2,
+        "6": 1
+      },
+      "media": {
+        "books": 173,
+        "tv": 92,
+        "games": 103,
+        "movies": 98,
+        "podcasts": 6,
+        "youtube": 8
+      },
+      "story": 12
+    },
+    "all": {
+      "n": 120,
+      "meanShown": 13.058333333333334,
+      "likes": {
+        "1": 13,
+        "2": 31,
+        "3": 39,
+        "4": 20,
+        "6": 3,
+        "5": 9,
+        "0": 5
+      },
+      "media": {
+        "books": 332,
+        "tv": 199,
+        "games": 197,
+        "movies": 204,
+        "podcasts": 12,
+        "youtube": 16
+      },
+      "story": 29
+    },
+    "lowRecognition": {
+      "n": 5,
+      "meanShown": 22.2,
+      "likes": {
+        "2": 2,
+        "4": 1,
+        "3": 2
+      },
+      "media": {
+        "games": 8,
+        "podcasts": 1,
+        "books": 14,
+        "tv": 8,
+        "movies": 7,
+        "youtube": 2
+      },
+      "story": 1
+    }
+  },
+  "policyShifts": {
+    "shuffle-current vs shuffle-ridge": {
+      "s1": {
+        "sum": 16.375,
+        "interval": [
+          11.625,
+          21.125
+        ],
+        "up": 42,
+        "down": 7
+      },
+      "s5": {
+        "sum": 53.0625,
+        "interval": [
+          41.562,
+          65.125
+        ],
+        "up": 52,
+        "down": 5
+      },
+      "covered": {
+        "sum": 16.875,
+        "interval": [
+          11.062,
+          22.625
+        ],
+        "up": 40,
+        "down": 12
+      },
+      "weak": {
+        "sum": -50.4375,
+        "interval": [
+          -65.25,
+          -35.75
+        ],
+        "up": 11,
+        "down": 48
+      }
+    },
+    "twentyQ-current vs twentyQ-ridge": {
+      "s1": {
+        "sum": 18.0,
+        "interval": [
+          13.5,
+          22.688
+        ],
+        "up": 45,
+        "down": 4
+      },
+      "s5": {
+        "sum": 62.9375,
+        "interval": [
+          50.75,
+          75.375
+        ],
+        "up": 55,
+        "down": 2
+      },
+      "covered": {
+        "sum": 19.625,
+        "interval": [
+          14.0,
+          25.312
+        ],
+        "up": 44,
+        "down": 4
+      },
+      "weak": {
+        "sum": -58.9375,
+        "interval": [
+          -74.688,
+          -42.75
+        ],
+        "up": 9,
+        "down": 50
+      }
+    },
+    "twentyQ-ridge vs booksFirst-ridge": {
+      "s1": {
+        "sum": 1.8125,
+        "interval": [
+          -3.188,
+          6.875
+        ],
+        "up": 21,
+        "down": 27
+      },
+      "s5": {
+        "sum": -0.4375,
+        "interval": [
+          -10.5,
+          9.312
+        ],
+        "up": 27,
+        "down": 25
+      },
+      "covered": {
+        "sum": -2.0,
+        "interval": [
+          -5.5,
+          1.062
+        ],
+        "up": 17,
+        "down": 12
+      },
+      "weak": {
+        "sum": -4.125,
+        "interval": [
+          -11.812,
+          3.562
+        ],
+        "up": 22,
+        "down": 30
+      }
+    },
+    "twentyQ-ridge vs probe-ridge": {
+      "s1": {
+        "sum": 1.375,
+        "interval": [
+          -4.562,
+          7.438
+        ],
+        "up": 21,
+        "down": 25
+      },
+      "s5": {
+        "sum": 7.4375,
+        "interval": [
+          -1.562,
+          16.312
+        ],
+        "up": 30,
+        "down": 20
+      },
+      "covered": {
+        "sum": 0.4375,
+        "interval": [
+          -3.127,
+          3.625
+        ],
+        "up": 22,
+        "down": 5
+      },
+      "weak": {
+        "sum": -7.6875,
+        "interval": [
+          -16.0,
+          0.812
+        ],
+        "up": 17,
+        "down": 32
+      }
+    },
+    "twentyQ-ridge vs shuffle-ridge": {
+      "s1": {
+        "sum": -2.1875,
+        "interval": [
+          -4.75,
+          0.438
+        ],
+        "up": 16,
+        "down": 31
+      },
+      "s5": {
+        "sum": -10.0,
+        "interval": [
+          -15.938,
+          -4.188
+        ],
+        "up": 13,
+        "down": 36
+      },
+      "covered": {
+        "sum": -2.8125,
+        "interval": [
+          -4.438,
+          -1.188
+        ],
+        "up": 6,
+        "down": 27
+      },
+      "weak": {
+        "sum": 6.0,
+        "interval": [
+          0.938,
+          11.0
+        ],
+        "up": 32,
+        "down": 19
+      }
+    },
+    "shuffle-genre vs shuffle-ridge": {
+      "s1": {
+        "sum": 6.875,
+        "interval": [
+          2.312,
+          11.562
+        ],
+        "up": 31,
+        "down": 16
+      },
+      "s5": {
+        "sum": 23.875,
+        "interval": [
+          15.125,
+          32.562
+        ],
+        "up": 38,
+        "down": 14
+      },
+      "covered": {
+        "sum": 7.3125,
+        "interval": [
+          3.562,
+          11.438
+        ],
+        "up": 31,
+        "down": 13
+      },
+      "weak": {
+        "sum": -26.0625,
+        "interval": [
+          -34.062,
+          -18.25
+        ],
+        "up": 15,
+        "down": 43
+      }
+    }
+  },
+  "calibration": {
+    "S": {
+      "all": {
+        "n": 1920,
+        "predicted": 0.12920431861292908,
+        "realized": 0.13125,
+        "brier": 0.10571037466030679,
+        "baseBrier": 0.11407660590277778,
+        "bands": [
+          {
+            "low": 0,
+            "high": 0.1,
+            "n": 1035,
+            "predicted": 0.06426901000690469,
+            "realized": 0.057004830917874394
+          },
+          {
+            "low": 0.1,
+            "high": 0.2,
+            "n": 587,
+            "predicted": 0.13896369546539192,
+            "realized": 0.16183986371379896
+          },
+          {
+            "low": 0.2,
+            "high": 0.3,
+            "n": 143,
+            "predicted": 0.2416361554692608,
+            "realized": 0.27972027972027974
+          },
+          {
+            "low": 0.3,
+            "high": 0.5,
+            "n": 121,
+            "predicted": 0.3756941789421382,
+            "realized": 0.4049586776859504
+          },
+          {
+            "low": 0.5,
+            "high": 1.01,
+            "n": 34,
+            "predicted": 0.5873297428643942,
+            "realized": 0.2647058823529412
+          }
+        ]
+      },
+      "ridge": {
+        "n": 300,
+        "predicted": 0.28801280142751806,
+        "realized": 0.3233333333333333,
+        "brier": 0.2207818520574771,
+        "baseBrier": 0.25293684895833335,
+        "bands": [
+          {
+            "low": 0,
+            "high": 0.1,
+            "n": 4,
+            "predicted": 0.0932187325345447,
+            "realized": 0.0
+          },
+          {
+            "low": 0.1,
+            "high": 0.2,
+            "n": 102,
+            "predicted": 0.15051811594910827,
+            "realized": 0.20588235294117646
+          },
+          {
+            "low": 0.2,
+            "high": 0.3,
+            "n": 68,
+            "predicted": 0.24739906060071923,
+            "realized": 0.36764705882352944
+          },
+          {
+            "low": 0.3,
+            "high": 0.5,
+            "n": 97,
+            "predicted": 0.3780725221759191,
+            "realized": 0.4329896907216495
+          },
+          {
+            "low": 0.5,
+            "high": 1.01,
+            "n": 29,
+            "predicted": 0.5924809275653494,
+            "realized": 0.3103448275862069
+          }
+        ]
+      },
+      "gate": {
+        "n": 212,
+        "predicted": 0.34949090804689537,
+        "realized": 0.39622641509433965,
+        "brier": 0.2612361307124504,
+        "baseBrier": 0.3056324726480608,
+        "bands": [
+          {
+            "low": 0.1,
+            "high": 0.2,
+            "n": 18,
+            "predicted": 0.18966415747964588,
+            "realized": 0.4444444444444444
+          },
+          {
+            "low": 0.2,
+            "high": 0.3,
+            "n": 68,
+            "predicted": 0.24739906060071923,
+            "realized": 0.36764705882352944
+          },
+          {
+            "low": 0.3,
+            "high": 0.5,
+            "n": 97,
+            "predicted": 0.3780725221759191,
+            "realized": 0.4329896907216495
+          },
+          {
+            "low": 0.5,
+            "high": 1.01,
+            "n": 29,
+            "predicted": 0.5924809275653494,
+            "realized": 0.3103448275862069
+          }
+        ]
+      },
+      "calibrated": {
+        "n": 300,
+        "predicted": 0.29411884404960936,
+        "realized": 0.3233333333333333,
+        "brier": 0.22257530756758778,
+        "baseBrier": 0.25293684895833335,
+        "bands": [
+          {
+            "low": 0,
+            "high": 0.1,
+            "n": 1,
+            "predicted": 0.0859125865353036,
+            "realized": 0.0
+          },
+          {
+            "low": 0.1,
+            "high": 0.2,
+            "n": 99,
+            "predicted": 0.15338866038431123,
+            "realized": 0.20202020202020202
+          },
+          {
+            "low": 0.2,
+            "high": 0.3,
+            "n": 68,
+            "predicted": 0.2447658944610178,
+            "realized": 0.36764705882352944
+          },
+          {
+            "low": 0.3,
+            "high": 0.5,
+            "n": 102,
+            "predicted": 0.3770752386611592,
+            "realized": 0.4215686274509804
+          },
+          {
+            "low": 0.5,
+            "high": 1.01,
+            "n": 30,
+            "predicted": 0.5952836027837747,
+            "realized": 0.3
+          }
+        ]
+      }
+    },
+    "W": {
+      "all": {
+        "n": 1920,
+        "predicted": 0.6475020664816056,
+        "realized": 0.5869791666666667,
+        "brier": 0.2215267601530936,
+        "baseBrier": 0.24372612847222216,
+        "bands": [
+          {
+            "low": 0,
+            "high": 0.25,
+            "n": 65,
+            "predicted": 0.17188664136633194,
+            "realized": 0.2153846153846154
+          },
+          {
+            "low": 0.25,
+            "high": 0.5,
+            "n": 248,
+            "predicted": 0.3933532042192251,
+            "realized": 0.3548387096774194
+          },
+          {
+            "low": 0.5,
+            "high": 0.75,
+            "n": 1039,
+            "predicted": 0.6487001860402329,
+            "realized": 0.5717035611164581
+          },
+          {
+            "low": 0.75,
+            "high": 1.01,
+            "n": 568,
+            "predicted": 0.8107046619959531,
+            "realized": 0.7588028169014085
+          }
+        ]
+      },
+      "ridge": {
+        "n": 300,
+        "predicted": 0.41304724445556623,
+        "realized": 0.35333333333333333,
+        "brier": 0.22177071127727463,
+        "baseBrier": 0.3011640625,
+        "bands": [
+          {
+            "low": 0,
+            "high": 0.25,
+            "n": 54,
+            "predicted": 0.17130968915189837,
+            "realized": 0.16666666666666666
+          },
+          {
+            "low": 0.25,
+            "high": 0.5,
+            "n": 139,
+            "predicted": 0.37795923748305604,
+            "realized": 0.30935251798561153
+          },
+          {
+            "low": 0.5,
+            "high": 0.75,
+            "n": 107,
+            "predicted": 0.5806272533861923,
+            "realized": 0.5046728971962616
+          }
+        ]
+      },
+      "gate": {
+        "n": 212,
+        "predicted": 0.3399257350919938,
+        "realized": 0.2688679245283019,
+        "brier": 0.21322558285410073,
+        "baseBrier": 0.32192847549790354,
+        "bands": [
+          {
+            "low": 0,
+            "high": 0.25,
+            "n": 54,
+            "predicted": 0.17130968915189837,
+            "realized": 0.16666666666666666
+          },
+          {
+            "low": 0.25,
+            "high": 0.5,
+            "n": 135,
+            "predicted": 0.3746719726280335,
+            "realized": 0.3111111111111111
+          },
+          {
+            "low": 0.5,
+            "high": 0.75,
+            "n": 23,
+            "predicted": 0.5318615791528546,
+            "realized": 0.2608695652173913
+          }
+        ]
+      },
+      "calibrated": {
+        "n": 300,
+        "predicted": 0.41254334222468314,
+        "realized": 0.36,
+        "brier": 0.2258428103779526,
+        "baseBrier": 0.2995251736111111,
+        "bands": [
+          {
+            "low": 0,
+            "high": 0.25,
+            "n": 55,
+            "predicted": 0.17031799529952665,
+            "realized": 0.18181818181818182
+          },
+          {
+            "low": 0.25,
+            "high": 0.5,
+            "n": 139,
+            "predicted": 0.3768526241868312,
+            "realized": 0.3237410071942446
+          },
+          {
+            "low": 0.5,
+            "high": 0.75,
+            "n": 106,
+            "predicted": 0.5850282845656741,
+            "realized": 0.5
+          }
+        ]
+      }
+    }
+  }
+}

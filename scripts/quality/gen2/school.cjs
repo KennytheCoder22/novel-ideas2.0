@@ -41,7 +41,7 @@ const out={};
    const ms=performance.now()-t;
    assert(res.items.every(r=>r.shelvingLocation&&r.callNumber&&meta.has(r.sourceId)));
    const list=res.items.map(r=>r.title);
-   if(arm==='base'&&seed==='original'&&k.startsWith('post386'))assert.deepEqual(list,read('gen2/8d5228cc-run.json')[id].items.map(r=>r.title));
+   if(arm==='base'&&seed==='original'&&k.startsWith('post386'))assert.deepEqual(list,JSON.parse(fs.readFileSync(path.join(z,'8d5228cc-run.json'),'utf8'))[id].items.map(r=>r.title));
    const positives=v.judgments.filter(x=>x[1]==='S').map(([title])=>({title,available:school.some(r=>r.title===title),
     source:pool.indexOf(title)+1,scored:ranks.indexOf(title)+1,final:list.indexOf(title)+1}));
    out[k]={ms,positives,list,sourceSize:pool.length,scoredSize:ranks.length};
