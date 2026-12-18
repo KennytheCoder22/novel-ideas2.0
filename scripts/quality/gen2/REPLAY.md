@@ -47,3 +47,5 @@ python -X utf8 -B "$d/fresh.py" $z report
 ```
 
 The engines block live requests and substitute captured responses. open.ps1 is an archival record of public acquisition, **not** an offline replay step. The trace variant writes diagnostics for a subset. Keep those private. Compare titles and metrics, excluding elapsed times. Invalidate historical judgments when titles change. For new experimental policies, use a new output directory and versioned cohort. Reuse the old tests only to catch regressions.
+
+A separate replay in a clean output directory reproduced baseline.json, engine-review.json, reconciled.json, fresh.json, school-analysis.json and school-review.json after excluding elapsed time. The branch also includes astra/verify.py for the full synthetic analysis. Data for the new work can be reviewed without access to the private provider or library cache.
