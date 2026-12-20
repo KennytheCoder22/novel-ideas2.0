@@ -110,6 +110,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "codex/phase1-age-safeguards": false,
       "codex/3d-normal-production": false,
       "codex/dreamscapes-carousel-scene-ownership": false,
       "codex/borrowed-light-unlocked-padlock": false,
