@@ -23,8 +23,21 @@ function inferAudienceBand(record: LocalCollectionRecommendationRecord): AgeBand
   const readingLevel = String(record.readingLevel || "").toLowerCase();
   const shelf = String(record.shelvingLocation || "").toLowerCase();
   const haystack = `${audience} ${readingLevel} ${shelf}`;
-  if (/\b(adult|college|new adult)\b/.test(haystack)) return "adult";
-  if (/\b(teen|ya|young adult|high school|grades?\s*(9|10|11|12))\b/.test(haystack)) return "teens";
+  // "Young Adult" is an audience classification distinct from Adult.
+  // Remove that phrase only for the adult check; an independently stated
+  // adult/college classification must still take precedence over YA.
+  const withoutYa = [audience, readingLevel, shelf]
+    .map((field) => field.replace(/\byoung[\s-]+adult\b/g, " "))
+    .join(" ");
+  if (/\b(adult|college)\b/.test(withoutYa)) return "adult";
+  // If a YA heading co-occurs with a separate explicit mature-audience
+  // restriction, keep the old conservative adult outcome. Do not interpret
+  // a character's maturity or generic subject heading as an age rating.
+  if (/\byoung[\s-]+adult\b/.test(haystack) && [audience, readingLevel, shelf].some((field) =>
+    /^\s*mature\s*[.!]?\s*$/.test(field) ||
+    /\b(?:mature (?:readers?|audiences?)(?: only)?|rated mature|not suitable for minors|(?:ages?\s*)?18\s*(?:\+|and (?:up|over|older)))\b|\b18\s*\+/.test(field)
+  )) return "adult";
+  if (/\b(teen|ya|young[\s-]+adult|high school|grades?\s*(9|10|11|12))\b/.test(haystack)) return "teens";
   if (/\b(preteen|middle grade|middle school|grades?\s*(3|4|5|6|7|8))\b/.test(haystack)) return "preteens";
   if (/\b(kids?|juvenile|children|childrens?|k-2|k2|kindergarten|preschool|elementary)\b/.test(haystack)) return "kids";
   return undefined;
