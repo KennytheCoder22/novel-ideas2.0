@@ -118,6 +118,7 @@
       "codex/dreamscapes-independent": false,
       "codex/typescript-maintenance": false,
       "codex/library-age-band-integration": false,
+      "codex/blob-authorization-preflight": false,
       "main": false
     }
   }
