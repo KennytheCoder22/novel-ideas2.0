@@ -254,7 +254,7 @@ export function createSwipeCardPerformanceBlobStore(): SwipeCardPerformanceBlobS
   if (!token) throw new Error("swipe_card_performance_storage_unavailable");
   return {
     async putJson(pathname, value) {
-      const { put } = await import("./scopedBlob");
+      const { put } = await import("./scopedBlob.js");
       await put(pathname, JSON.stringify(value), {
         access: "private",
         addRandomSuffix: false,
@@ -264,7 +264,7 @@ export function createSwipeCardPerformanceBlobStore(): SwipeCardPerformanceBlobS
       });
     },
     async list(prefix) {
-      const { list } = await import("./scopedBlob");
+      const { list } = await import("./scopedBlob.js");
       const blobs: BlobMetadata[] = [];
       let cursor: string | undefined;
       do {
@@ -278,7 +278,7 @@ export function createSwipeCardPerformanceBlobStore(): SwipeCardPerformanceBlobS
       return blobs;
     },
     async readJson(pathname) {
-      const { get } = await import("./scopedBlob");
+      const { get } = await import("./scopedBlob.js");
       const result = await get(pathname, { access: "private", token });
       if (!result) return null;
       const text = await readBlobText(result);

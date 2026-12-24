@@ -288,7 +288,7 @@ export function createMediaManiaBlobStore(): MediaManiaEvidenceStore {
   if (!token) throw new Error("media_mania_durable_storage_unavailable");
   return {
     async read(pathname) {
-      const { get } = await import("../scopedBlob");
+      const { get } = await import("../scopedBlob.js");
       for (const access of ["public", "private"] as const) {
         try {
           const result = await get(pathname, { access, token });
@@ -302,7 +302,7 @@ export function createMediaManiaBlobStore(): MediaManiaEvidenceStore {
       return null;
     },
     async put(pathname, value) {
-      const { put } = await import("../scopedBlob");
+      const { put } = await import("../scopedBlob.js");
       let firstError: unknown;
       for (const access of ["public", "private"] as const) {
         try {
@@ -320,7 +320,7 @@ export function createMediaManiaBlobStore(): MediaManiaEvidenceStore {
       throw firstError || new Error("media_mania_blob_write_failed");
     },
     async list(prefix, maxRecords = Number.MAX_SAFE_INTEGER) {
-      const { list } = await import("../scopedBlob");
+      const { list } = await import("../scopedBlob.js");
       const paths: string[] = [];
       let cursor: string | undefined;
       do {

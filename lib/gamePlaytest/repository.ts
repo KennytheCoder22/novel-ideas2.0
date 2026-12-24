@@ -42,7 +42,7 @@ function event(
   return { id, game, sessionId, playerId, libraryId, ageBand, occurredAt: at, type, payload: values.payload, rawSchema: String(values.rawSchema || "unknown") };
 }
 async function readBlobJson(pathname: string, token: string): Promise<unknown | null> {
-  const { get } = await import("../scopedBlob");
+  const { get } = await import("../scopedBlob.js");
   const result = await get(pathname, { access: "private", token });
   if (!result?.stream) return null;
   return JSON.parse(await new Response(result.stream).text()) as unknown;
@@ -51,7 +51,7 @@ async function listBlobEvents(prefix: string, game: GameId, maxRecords: number):
   if (maxRecords <= 0) return { events: [], malformedRecords: 0, truncated: false };
   const token = String(process.env.BLOB_READ_WRITE_TOKEN || "").trim();
   if (!token) throw new Error("playtest_blob_storage_unavailable");
-  const { list } = await import("../scopedBlob");
+  const { list } = await import("../scopedBlob.js");
   const rows: BlobRow[] = [];
   let cursor: string | undefined;
   let hasMoreBeyondBound = false;

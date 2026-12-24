@@ -120,6 +120,7 @@
       "codex/library-age-band-integration": false,
       "codex/blob-authorization-preflight": false,
       "codex/storage-isolation-compatibility": false,
+      "codex/preview-native-module-loading-fix": false,
       "main": false
     }
   }

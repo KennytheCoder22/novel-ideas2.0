@@ -275,7 +275,7 @@ export function createVercelBlobRealSessionAuditStore(): RealSessionAuditBlobSto
 
   return {
     async putJson(pathname, value) {
-      const { put } = await import("./scopedBlob");
+      const { put } = await import("./scopedBlob.js");
       const blob = await put(pathname, JSON.stringify(value), {
         access: "private",
         addRandomSuffix: false,
@@ -286,7 +286,7 @@ export function createVercelBlobRealSessionAuditStore(): RealSessionAuditBlobSto
       return { pathname: blob.pathname, uploadedAt: new Date().toISOString() };
     },
     async list(prefix) {
-      const { list } = await import("./scopedBlob");
+      const { list } = await import("./scopedBlob.js");
       const blobs: RealSessionAuditBlobMetadata[] = [];
       let cursor: string | undefined;
       do {
@@ -300,7 +300,7 @@ export function createVercelBlobRealSessionAuditStore(): RealSessionAuditBlobSto
       return blobs;
     },
     async readJson(pathname) {
-      const { get } = await import("./scopedBlob");
+      const { get } = await import("./scopedBlob.js");
       const result = await get(pathname, { access: "private", token });
       if (!result) return null;
       const text = await readBlobText(result);
@@ -309,7 +309,7 @@ export function createVercelBlobRealSessionAuditStore(): RealSessionAuditBlobSto
     },
     async delete(pathnames) {
       if (!pathnames.length) return;
-      const { del } = await import("./scopedBlob");
+      const { del } = await import("./scopedBlob.js");
       await del(pathnames, { token });
     },
   };
