@@ -60,6 +60,7 @@ import { laneFromDeckKey, type RecommenderLane, type RecommenderProfile } from "
 import { buildTasteProfile } from "./recommenders/taste/tasteProfileBuilder";
 import type { TasteFeedbackEvent } from "./recommenders/taste/types";
 import { RecommendationPipeline } from "./recommenders/taste/recommendationPipeline";
+import { TASTE_AXES, type TasteVector as SwipeTasteVector } from "./recommenders/taste/types";
 import type { PersonalityProfile, TasteVector } from "./recommenders/taste/personalityProfile";
 import { initializePersonality } from "./recommenders/taste/personalityProfile";
 import type { MoodProfile, SwipeSignal } from "./recommenders/taste/sessionMood";
@@ -464,7 +465,7 @@ const CONTROLLED_GRAPHIC_NOVEL_KEYWORDS = new Set([
 ]);
 
 function inferGraphicNovelKeywordsForCard(card: any): string[] {
-  const raw = Array.isArray(card?.graphicNovelKeywords) ? card.graphicNovelKeywords : [];
+  const raw: unknown[] = Array.isArray(card?.graphicNovelKeywords) ? card.graphicNovelKeywords : [];
   const normalized = raw.map((v: unknown) => String(v || "").trim().toLowerCase()).filter(Boolean);
   const keywordBag = new Set<string>(normalized.filter((k) => CONTROLLED_GRAPHIC_NOVEL_KEYWORDS.has(k)));
   const tags = Array.isArray(card?.tags) ? card.tags.map((v: unknown) => String(v || "")) : [];
@@ -883,17 +884,17 @@ function numberOrZero(value: unknown): number {
   return typeof value === "number" && Number.isFinite(value) ? value : 0;
 }
 
-function tasteVectorFromAxes(axes: Record<string, number> | undefined): TasteVector {
+function tasteVectorFromAxes(axes: Record<string, number> | undefined): SwipeTasteVector {
   const safeAxes = axes ?? {};
   return {
-    ideaDensity: numberOrZero(safeAxes.ideaDensity ?? (safeAxes as any).idea_density),
+    ideaDensity: numberOrZero(safeAxes.ideaDensity ?? safeAxes.idea_density),
     darkness: numberOrZero(safeAxes.darkness),
     warmth: numberOrZero(safeAxes.warmth),
     realism: numberOrZero(safeAxes.realism),
-    characterFocus: numberOrZero(safeAxes.characterFocus ?? (safeAxes as any).character_focus),
+    characterFocus: numberOrZero(safeAxes.characterFocus ?? safeAxes.character_focus),
     pacing: numberOrZero(safeAxes.pacing),
-    humor: numberOrZero((safeAxes as any).humor),
-    complexity: numberOrZero((safeAxes as any).complexity),
+    humor: numberOrZero(safeAxes.humor),
+    complexity: numberOrZero(safeAxes.complexity),
   };
 }
 
@@ -1184,12 +1185,12 @@ function storagePushUnique(key: string, value: string): void {
   safeStorageSet(key, JSON.stringify(Array.from(existing)));
 }
 
-function directTraitsFromCard(card: SwipeDeckCard | null | undefined): TasteVector | null {
+function directTraitsFromCard(card: SwipeDeckCard | null | undefined): SwipeTasteVector | null {
   if (!card || !(card as any)?.tasteTraits) return null;
   return tasteVectorFromAxes((card as any).tasteTraits);
 }
 
-function semanticTraitsFromCard(card: SwipeDeckCard | null | undefined): TasteVector | null {
+function semanticTraitsFromCard(card: SwipeDeckCard | null | undefined): SwipeTasteVector | null {
   if (!card) return null;
 
   const semantic = (card as any)?.semantic || {};
@@ -1227,7 +1228,7 @@ function semanticTraitsFromCard(card: SwipeDeckCard | null | undefined): TasteVe
 
 function weightedDirectTraitsHistory(
   history: SwipeHistoryEntry[]
-): TasteVector[] {
+): SwipeTasteVector[] {
   const decisionHistory = history.filter((entry) => entry.direction !== "skip");
   const totalDecisionCards = Math.max(decisionHistory.length, 1);
 
@@ -1242,13 +1243,13 @@ function weightedDirectTraitsHistory(
         1 / totalDecisionCards
       );
 
-      const scaled: Record<string, number> = {};
-      for (const [axis, value] of Object.entries(direct)) {
-        scaled[axis] = numberOrZero(value) * directionScale * perCardScale;
+      const scaled = { ...direct };
+      for (const axis of TASTE_AXES) {
+        scaled[axis] = numberOrZero(direct[axis]) * directionScale * perCardScale;
       }
-      return scaled as TasteVector;
+      return scaled;
     })
-    .filter(Boolean) as TasteVector[];
+    .filter((vector): vector is SwipeTasteVector => vector !== null);
 }
 
 function cardDirectAxisSignal(card: SwipeDeckCard, axis: TwentyQAxis): number {
@@ -2004,8 +2005,8 @@ export default function SwipeDeckScreen(props: Props) {
   function buildRecommendationInputWithHistory(baseInput: RecommenderInput): RecommenderInput {
     const targetDeckKey = baseInput.deckKey || deckKey;
     const history = getRecommendationHistoryBucket(targetDeckKey);
-    const sourceSwipeHistory: SwipeHistoryEntry[] = Array.isArray((baseInput as any)?.swipeHistory)
-      ? ((baseInput as any).swipeHistory as SwipeHistoryEntry[])
+    const sourceSwipeHistory: SwipeHistoryEntry[] = Array.isArray(baseInput.swipeHistory)
+      ? baseInput.swipeHistory
       : swipeHistory;
 
     const likedTagCounts: Record<string, number> = {};
@@ -2038,7 +2039,7 @@ export default function SwipeDeckScreen(props: Props) {
       ...(dislikedTagCounts ? { dislikedTagCounts } : {}),
       ...(leftTagCounts ? { leftTagCounts } : {}),
       ...(skippedTagCounts ? { skippedTagCounts } : {}),
-      ...(Array.isArray((baseInput as any)?.swipeHistory) ? { swipeHistory: (baseInput as any).swipeHistory } : {}),
+      ...(Array.isArray(baseInput.swipeHistory) ? { swipeHistory: baseInput.swipeHistory } : {}),
     };
   }
 
@@ -3892,13 +3893,13 @@ function handleLeft(card?: SwipeDeckCard | null) {
     const input: RecommenderInput = {
       deckKey,
       tagCounts: tagCountsForQuery,
-      swipeHistory: entries as any,
+      swipeHistory: entries,
       dislikedTagCounts: Object.fromEntries(
         Object.entries(nextTagCounts).filter(([, v]) => Number(v || 0) < 0).map(([k, v]) => [k, Math.abs(Number(v || 0))])
-      ) as any,
+      ),
       leftTagCounts: Object.fromEntries(
         Object.entries(nextTagCounts).filter(([, v]) => Number(v || 0) < 0).map(([k, v]) => [k, Math.abs(Number(v || 0))])
-      ) as any,
+      ),
       tasteProfile: mergeActiveTasteIntoProfile(
         buildTasteProfile({
           tagCounts: nextTagCounts,
@@ -6791,7 +6792,6 @@ function handleLeft(card?: SwipeDeckCard | null) {
           <View style={styles.humanReviewModalOverlay}>
             {humanReviewSnapshot && humanReviewForm ? (
               <KeyboardAvoidingView
-                behavior={Platform.OS === "ios" ? "padding" : undefined}
                 style={[styles.humanReviewPanel, isWebTestingMode && styles.humanReviewPanelWeb]}
               >
                 <View style={styles.humanReviewPanelBody}>

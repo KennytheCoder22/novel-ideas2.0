@@ -19,7 +19,6 @@ function normalizeTags(tags: string[]): string[] {
 
 import type { SwipeDeck } from "../../data/swipeDecks/types";
 import type { TagCounts } from "./openLibraryFromTags";
-import { openLibrarySearch } from "./openLibraryFromTags";
 import { normalizeTag } from "../../data/tagNormalizationMap";
 
 // Many parts of the app rely on structured tags like "genre:adventure".
@@ -71,7 +70,8 @@ export type OLDoc = {
   title?: string;
   author_name?: string[];
   first_publish_year?: number;
-  cover_i?: number;
+  cover_i?: number | string;
+  subject?: string[];
 };
 
 export type FallbackBook = {
@@ -214,7 +214,7 @@ export function hasAnyLikedTags(counts: TagCounts) {
 
 // Internal search function used by openLibrarySearchWithTimeout.
 // Despite the name, this currently queries Google Books, then normalizes into an OL-style { docs: [...] } shape.
-async function openLibrarySearch(query: string, limit: number): Promise<{ docs: OLDoc[] }> {
+async function googleBooksSearchAsOlDocs(query: string, limit: number): Promise<{ docs: OLDoc[] }> {
   const apiKey = process.env.EXPO_PUBLIC_GOOGLE_BOOKS_API_KEY;
   const params = new URLSearchParams();
   params.set('q', query);
@@ -276,7 +276,7 @@ export async function openLibrarySearchWithTimeout(query: string, limit: number,
     }, timeoutMs);
   });
 
-  return Promise.race([openLibrarySearch(query, limit), timeoutPromise]);
+  return Promise.race([googleBooksSearchAsOlDocs(query, limit), timeoutPromise]);
 }
 
 export function docId(d: OLDoc): string {

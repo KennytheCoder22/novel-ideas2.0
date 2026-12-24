@@ -14,6 +14,7 @@ import {
 } from "react-native";
 import QRCode from "react-native-qrcode-svg";
 import configFile from "../NovelIdeas.json";
+import { configRecord, withLibraryIdentitySections } from "../lib/librarySharing/configRecord";
 import { COLLECTION_OPPORTUNITIES_DESCRIPTION } from "../constants/deploymentCapabilities";
 import { importLocalCollectionCsv, importLocalCollectionMarc } from "../lib/localCollection";
 import {
@@ -126,12 +127,12 @@ async function makeTinyLogoDataUrl(dataUrl: string, size = 32): Promise<string> 
   return await new Promise((resolve) => {
     try {
       if (typeof document === "undefined") return resolve(dataUrl);
-      const img = new Image();
+      const img = document.createElement("img");
       img.onload = () => {
         try {
           const canvas = document.createElement("canvas");
           canvas.width = size; canvas.height = size;
-          const ctx = canvas.getContext("2d", { willReadFrequently: true } as any);
+          const ctx = canvas.getContext("2d", { willReadFrequently: true });
           if (!ctx) return resolve(dataUrl);
           ctx.clearRect(0, 0, size, size);
           const sw = img.width, sh = img.height;
@@ -174,7 +175,7 @@ function resolveLibraryId(cfg: any) {
   return "";
 }
 
-function resolveAdminDraftScopeId(rawLibraryId?: string): string {
+function resolveAdminDraftScopeId(rawLibraryId?: unknown): string {
   const normalized = normalizeLibraryId(String(rawLibraryId || "")).toLowerCase();
   return normalized || ADMIN_CONFIG_DEFAULT_SCOPE;
 }
@@ -570,8 +571,8 @@ export default function AdminWebScreen() {
     migratedPoisonedDefaultDraft: boolean;
     migrationReasons: string[];
   } => {
-    const base = deepClone(configFile);
-    let next = deepClone(base);
+    const base = withLibraryIdentitySections(deepClone(configFile));
+    let next = withLibraryIdentitySections(deepClone(base));
     let hadDraft = false;
     let draftParseFailed = false;
     let draftLibraryId = "";
@@ -579,8 +580,6 @@ export default function AdminWebScreen() {
     let migrationReasons: string[] = [];
     if (!isWeb || typeof localStorage === "undefined") {
       if (adminDraftScopeId !== ADMIN_CONFIG_DEFAULT_SCOPE) {
-        next.library = (next.library && typeof next.library === "object") ? next.library : {};
-        next.branding = (next.branding && typeof next.branding === "object") ? next.branding : {};
         next.library.id = adminDraftScopeId;
         next.branding.libraryId = adminDraftScopeId;
       } else {
@@ -614,7 +613,7 @@ export default function AdminWebScreen() {
           clearDefaultScopeCollectionArtifacts(localStorage);
           next = sanitizeDefaultScopeConfig(base);
         } else {
-          next = parsed;
+          next = withLibraryIdentitySections(parsed);
         }
       }
     } catch {
@@ -626,8 +625,6 @@ export default function AdminWebScreen() {
     }
 
     if (adminDraftScopeId !== ADMIN_CONFIG_DEFAULT_SCOPE) {
-      next.library = (next.library && typeof next.library === "object") ? next.library : {};
-      next.branding = (next.branding && typeof next.branding === "object") ? next.branding : {};
       next.library.id = resolveAdminDraftScopeId(next.library.id || adminDraftScopeId);
       next.branding.libraryId = resolveAdminDraftScopeId(next.branding.libraryId || adminDraftScopeId);
       syncSchema(next);
@@ -812,9 +809,7 @@ export default function AdminWebScreen() {
             setAdminScopeLoadError(true);
             return;
           }
-          const shared = deepClone(result.config);
-          shared.library = (shared.library && typeof shared.library === "object") ? shared.library : {};
-          shared.branding = (shared.branding && typeof shared.branding === "object") ? shared.branding : {};
+          const shared = withLibraryIdentitySections(deepClone(result.config));
           shared.library.id = adminDraftScopeId;
           shared.branding.libraryId = adminDraftScopeId;
           syncSchema(shared);
@@ -831,9 +826,9 @@ export default function AdminWebScreen() {
             fontColorHex: sharedColors.fontColorHex,
             autoFontColor: sharedColors.autoFontColorEnabled,
           };
-          setPinEditorVisible(!hasSavedAdminPin(shared) && !!shared?.admin?.pinEnabled);
+          setPinEditorVisible(!hasSavedAdminPin(shared) && !!configRecord(shared.admin).pinEnabled);
           setIsDirty(false);
-          const sharedLibraryName = String(shared?.branding?.libraryName || shared?.library?.name || "").trim();
+          const sharedLibraryName = String(shared.branding.libraryName || shared.library.name || "").trim();
           if (sharedLibraryName) {
             setAdminLibraries(rememberAdminLibrary(localStorage, {
               libraryId: adminDraftScopeId,
@@ -1058,10 +1053,8 @@ export default function AdminWebScreen() {
   }, []);
 
   const resetAllToDefaults = useCallback(() => {
-    let base = deepClone(configFile);
+    let base = withLibraryIdentitySections(deepClone(configFile));
     if (adminDraftScopeId !== ADMIN_CONFIG_DEFAULT_SCOPE) {
-      base.library = (base.library && typeof base.library === "object") ? base.library : {};
-      base.branding = (base.branding && typeof base.branding === "object") ? base.branding : {};
       base.library.id = adminDraftScopeId;
       base.branding.libraryId = adminDraftScopeId;
       syncSchema(base);
@@ -2397,7 +2390,7 @@ export default function AdminWebScreen() {
               <View style={{ flexDirection: "row", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
                 <Note color={t.success}>{pinStatus === "saved" ? "PIN saved" : "PIN is saved and hidden."}</Note>
                 <TouchableOpacity
-                  style={[styles.btn, { borderColor: t.lightBorder, backgroundColor: t.inputBg }]}
+                  style={[styles.btn, { borderColor: t.cardBorder, backgroundColor: t.inputBg }]}
                   onPress={onChangePin}
                   accessibilityLabel="Change PIN"
                 >

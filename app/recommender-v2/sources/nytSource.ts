@@ -157,6 +157,7 @@ function inflightKey(listSlug: string): string {
 // In-flight promise map: coalesces concurrent requests for the same list/date
 // so two simultaneous cold instances never duplicate a live fetch.
 const nytInflight = new Map<string, Promise<NytListFetch>>();
+const nytOverviewInflight = new Map<string, Promise<null>>();
 
 function inferFamilyFromQuery(query: string): string {
   const q = normalizeText(query);
@@ -484,7 +485,7 @@ export const nytSourceAdapter: SourceAdapterV2 = {
     const uncachedLists = requestedLists.filter((l) => !getCachedList(l));
     if (uncachedLists.length >= 3) {
       const ifKey = inflightKey("__overview__");
-      const existingOverviewInflight = nytInflight.get(ifKey);
+      const existingOverviewInflight = nytOverviewInflight.get(ifKey);
       const overviewPromise = existingOverviewInflight
         ? existingOverviewInflight.then(() => null) // wait then fall through; cache now populated
         : (async (): Promise<null> => {
@@ -500,12 +501,12 @@ export const nytSourceAdapter: SourceAdapterV2 = {
             return null;
           })();
       if (!existingOverviewInflight) {
-        nytInflight.set(ifKey, overviewPromise as any);
+        nytOverviewInflight.set(ifKey, overviewPromise);
       }
       try {
         await overviewPromise;
       } finally {
-        if (!existingOverviewInflight && nytInflight.get(ifKey) === overviewPromise) nytInflight.delete(ifKey);
+        if (!existingOverviewInflight && nytOverviewInflight.get(ifKey) === overviewPromise) nytOverviewInflight.delete(ifKey);
       }
     }
 

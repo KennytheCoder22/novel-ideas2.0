@@ -11,11 +11,12 @@ import {
   resolveMediaManiaUnlock,
   startMediaMania,
   type MediaManiaAgeBand,
+  type MediaManiaSource,
 } from "./mediaManiaCore.mjs";
 import { MEDIA_MANIA_CATALOG, mediaManiaCatalogCountsByAgeBand } from "./mediaManiaCatalog";
 
 const random = () => 0;
-const expectedSources: Record<MediaManiaAgeBand, string[]> = {
+const expectedSources: Record<MediaManiaAgeBand, MediaManiaSource[]> = {
   kids: ["books", "movies", "tv", "games"],
   preteens: ["books", "movies", "tv", "games", "youtube"],
   teens: ["books", "movies", "tv", "games", "anime"],

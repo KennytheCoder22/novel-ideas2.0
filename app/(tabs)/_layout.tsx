@@ -140,19 +140,8 @@ export default function TabLayout() {
         // Kill the default navigation shadow/divider (iOS + web).
         headerShadowVisible: false,
 
-        headerStyle: {
-          backgroundColor: "#071526",
-
-          // RN Web sometimes needs this to ensure borders render predictably.
-          borderStyle: "solid",
-
-          // IMPORTANT: No divider line under the navigation header.
-          // The single divider between nav header and the banner is owned by app/(tabs)/index.tsx.
-          borderBottomWidth: 0,
-          borderBottomColor: "transparent",
-
-          ...(Platform.OS === "android" ? { elevation: 0 } : null),
-        },
+        // Native stack uses headerShadowVisible above for divider/shadow control.
+        headerStyle: { backgroundColor: "#071526" },
 
         headerTitle: () => <HeaderTitle onPress={onTitleTap} />,
         headerRight: () => null,

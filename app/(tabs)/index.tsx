@@ -46,6 +46,7 @@ import {
   verifyHostedAdminPin,
 } from "../../lib/adminSession";
 import { usePwaInstall } from "../../hooks/use-pwa-install";
+import { configRecord } from "../../lib/librarySharing/configRecord";
 import { updatePwaDocumentBranding } from "../../lib/pwaRuntime";
 import {
   loadSharedLibraryConfigWithDiagnostics,
@@ -572,7 +573,7 @@ function StudentView(props: {
             {props.results.length > 0 ? (
               <View style={styles.singleResultWrap}>
                 <Text style={[styles.sectionTitle, { color: props.theme.text, marginTop: 6 }]}>Results</Text>
-                <Text style={[styles.smallNote, { color: props.theme.muted, textAlign: "center" }]}>
+                <Text style={[styles.noteSmall, { color: props.theme.muted, textAlign: "center" }]}>
                   {props.currentResultIndex + 1} of {props.results.length}
                 </Text>
               </View>
@@ -1426,7 +1427,7 @@ setMainThemeKey: (t: ThemeKey) => void;
           <Text style={[styles.sectionTitle, { color: props.theme.text }]}>
             Desktop Admin & Import
           </Text>
-          <Text style={[styles.note, { color: props.theme.subtext }]}>
+          <Text style={[styles.noteSmall, { color: props.theme.subtext }]}>
             Use Desktop Admin on the web for logo upload and full editing. Import settings to this phone by pasting JSON.
           </Text>
 
@@ -1681,7 +1682,7 @@ export function HomeScreen(props: { libraryId?: string } = {}) {
         if (shared) {
           const next = deepClone(shared);
           syncSchema(next);
-          const configuredLibraryName = String(next?.branding?.libraryName ?? next?.library?.name ?? "").trim();
+          const configuredLibraryName = String(configRecord(next.branding).libraryName ?? configRecord(next.library).name ?? "").trim();
           if (configuredLibraryName) {
             setRuntimeLibraryName(configuredLibraryName);
             try {

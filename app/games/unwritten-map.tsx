@@ -1497,7 +1497,7 @@ function UnwrittenMapRoute() {
   </>);
 
   if (!save) {
-    return <SafeAreaView style={styles.safe}><CartographyBackdrop page="entry" /><GameHeader save={save} onLeave={() => void leaveJourney()} leaving={operationPending} /><View style={styles.loading}><ActivityIndicator color={GOLD} /><Text style={styles.loadingText}>{storageError || "UNFOLDING MAP..."}</Text></View></SafeAreaView>;
+    return <SafeAreaView style={styles.safe}><CartographyBackdrop page="entry" /><GameHeader onLeave={() => void leaveJourney()} leaving={operationPending} /><View style={styles.loading}><ActivityIndicator color={GOLD} /><Text style={styles.loadingText}>{storageError || "UNFOLDING MAP..."}</Text></View></SafeAreaView>;
   }
 
   if (phase === "title") {

@@ -310,7 +310,7 @@ function missingCoverAndUsableCreatorFinalEligibility(candidate: ScoredCandidate
     && !/^(coming of age|adventure|fantasy|mystery|romance|comedy|drama|horror|thriller|science fiction)$/.test(normalizedTitleText)
     && descriptionLength >= 120
     && sourceQuality > 1.5
-  ) || (publicationIdentity && publicationIdentity !== "unknown" && hasSeriesEvidence && descriptionLength >= 80 && sourceQuality > 1);
+  ) || (publicationIdentity !== "" && publicationIdentity !== "unknown" && hasSeriesEvidence && descriptionLength >= 80 && sourceQuality > 1);
   return {
     allowed: strongWorkLevelEvidence,
     reason: strongWorkLevelEvidence ? undefined : "missing_cover_and_usable_creator_without_compensating_metadata",
