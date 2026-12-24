@@ -110,6 +110,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   } catch (error) {
     console.error("local-collection POST error:", error);
     const errorCode = error instanceof Error ? error.message : "";
+    if (errorCode === "library_config_unavailable") {
+      return res.status(503).json({ error: errorCode, activeArtifactState: "previous_retained" });
+    }
     const retainedPrevious = [
       "collection_checksum_mismatch",
       "collection_staged_readback_failed",

@@ -9,7 +9,7 @@ import {
   createSharedLibraryAdminVerifier,
   deleteSharedLibraryAdminVerifier,
   loadSharedLibraryAdminVerifier,
-  loadSharedLibraryConfigPayload,
+  loadSharedLibraryConfigForAuthorization,
   saveSharedLibraryAdminVerifier,
 } from "./librarySharing/storage";
 import { normalizeHostedLibraryId } from "./savedLibraries";
@@ -94,15 +94,23 @@ export function issueAdminSession(res: VercelResponse, libraryId: string): void 
   );
 }
 
-export async function adminPinProtectionState(libraryId: string): Promise<{
+export async function adminPinProtectionState(libraryId: string, requireExistingConfig = false): Promise<{
   pinEnabled: boolean;
   verifierConfigured: boolean;
 }> {
   const normalizedLibraryId = normalizeLibraryId(libraryId);
-  const config = await loadSharedLibraryConfigPayload(normalizedLibraryId);
-  const admin = config?.admin && typeof config.admin === "object" && !Array.isArray(config.admin)
-    ? config.admin as Record<string, unknown>
-    : {};
+  const config = await loadSharedLibraryConfigForAuthorization(normalizedLibraryId);
+  if (!config && requireExistingConfig) throw new Error("library_config_unavailable");
+  // Missing admin settings are valid for legacy/new libraries. A present
+  // but malformed protection setting must not be interpreted as disabled.
+  if (config?.admin !== undefined &&
+      (!config.admin || typeof config.admin !== "object" || Array.isArray(config.admin))) {
+    throw new Error("library_config_unavailable");
+  }
+  const admin = (config?.admin ?? {}) as Record<string, unknown>;
+  if (admin.pinEnabled !== undefined && typeof admin.pinEnabled !== "boolean") {
+    throw new Error("library_config_unavailable");
+  }
   const pinEnabled = admin.pinEnabled === true;
   const verifier = pinEnabled ? await loadSharedLibraryAdminVerifier(normalizedLibraryId) : null;
   return { pinEnabled, verifierConfigured: Boolean(verifier) };

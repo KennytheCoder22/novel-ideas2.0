@@ -1,7 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { hasAuthorizedAdminSession } from "../lib/adminAuthorizationServer";
+import { adminPinProtectionState, hasAuthorizedAdminSession } from "../lib/adminAuthorizationServer";
 import {
-  loadSharedLibraryConfigPayload,
   loadSharedLibraryCollectionPayload,
   loadSharedLibraryCollectionRejectedRecordsPage,
   saveSharedLibraryCollectionRejectedRecordsPage,
@@ -17,12 +16,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const libraryId = normalizeHostedLibraryId(String(req.query.libraryId || ""));
   if (!libraryId) return res.status(400).json({ error: "missing_library_id" });
   try {
-    const config = await loadSharedLibraryConfigPayload(libraryId);
-    if (!config) return res.status(503).json({ error: "library_config_unavailable" });
-    const adminConfig = config.admin && typeof config.admin === "object" && !Array.isArray(config.admin)
-      ? config.admin as Record<string, unknown>
-      : {};
-    if (adminConfig.pinEnabled === true && !hasAuthorizedAdminSession(req, libraryId)) {
+    const protection = await adminPinProtectionState(libraryId, true);
+    if (protection.pinEnabled && !hasAuthorizedAdminSession(req, libraryId)) {
       return res.status(403).json({ error: "unauthorized" });
     }
     if (req.method === "POST") {
@@ -53,6 +48,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       returned: report.records.length,
     });
   } catch (error) {
+    if (error instanceof Error && error.message === "library_config_unavailable") {
+      return res.status(503).json({ error: error.message });
+    }
     console.error("local-collection-diagnostics GET error:", error);
     return res.status(500).json({ error: "internal_server_error" });
   }
