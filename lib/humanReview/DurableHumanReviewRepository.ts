@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { rejectHostedPreviewPostgres } from "../blobStorageScope";
 import type {
   AppendReviewResult,
   HumanReviewRepository,
@@ -14,6 +15,7 @@ import type {
 let sqlClient: ((strings: TemplateStringsArray, ...values: any[]) => Promise<{ rows: any[]; rowCount: number }>) | null = null;
 
 async function getSQL() {
+  rejectHostedPreviewPostgres();
   if (sqlClient) return sqlClient;
   // @vercel/postgres reads POSTGRES_URL automatically at import time.
   const mod = await import("@vercel/postgres");

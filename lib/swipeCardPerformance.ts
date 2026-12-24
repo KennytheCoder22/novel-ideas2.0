@@ -4,6 +4,7 @@ import { cardCategoryFromTags, swipeCardPerformanceIdentity } from "../data/swip
 import * as k2DeckModule from "../data/swipeDecks/k2";
 import * as msHsDeckModule from "../data/swipeDecks/ms_hs";
 import type { SwipeDeck } from "../data/swipeDecks/types";
+import { rejectHostedPreviewPostgres } from "./blobStorageScope";
 
 export const SWIPE_CARD_AGE_BANDS = ["kids", "preteens", "teens", "adult"] as const;
 export const SWIPE_CARD_ACTIONS = ["like", "dislike", "skip"] as const;
@@ -80,6 +81,7 @@ for (const [ageBand, deck] of Object.entries(DECK_BY_AGE_BAND) as Array<[SwipeCa
 }
 
 async function getSQL(): Promise<SqlClient> {
+  rejectHostedPreviewPostgres();
   if (sqlClient) return sqlClient;
   if (!process.env.POSTGRES_URL) throw new Error("swipe_card_performance_storage_unavailable");
   const mod = await import("@vercel/postgres");
@@ -252,7 +254,7 @@ export function createSwipeCardPerformanceBlobStore(): SwipeCardPerformanceBlobS
   if (!token) throw new Error("swipe_card_performance_storage_unavailable");
   return {
     async putJson(pathname, value) {
-      const { put } = await import("@vercel/blob");
+      const { put } = await import("./scopedBlob");
       await put(pathname, JSON.stringify(value), {
         access: "private",
         addRandomSuffix: false,
@@ -262,7 +264,7 @@ export function createSwipeCardPerformanceBlobStore(): SwipeCardPerformanceBlobS
       });
     },
     async list(prefix) {
-      const { list } = await import("@vercel/blob");
+      const { list } = await import("./scopedBlob");
       const blobs: BlobMetadata[] = [];
       let cursor: string | undefined;
       do {
@@ -276,7 +278,7 @@ export function createSwipeCardPerformanceBlobStore(): SwipeCardPerformanceBlobS
       return blobs;
     },
     async readJson(pathname) {
-      const { get } = await import("@vercel/blob");
+      const { get } = await import("./scopedBlob");
       const result = await get(pathname, { access: "private", token });
       if (!result) return null;
       const text = await readBlobText(result);

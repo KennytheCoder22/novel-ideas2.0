@@ -27,6 +27,7 @@ import type { HumanReviewRepository } from "./HumanReviewRepository";
 import { LocalFilesystemHumanReviewRepository } from "./LocalFilesystemHumanReviewRepository";
 import { DurableHumanReviewRepository } from "./DurableHumanReviewRepository";
 import { BlobHumanReviewRepository, humanReviewBlobStorageConfigured } from "./BlobHumanReviewRepository";
+import { isHostedNonProduction, requirePreviewBlobScope } from "../blobStorageScope";
 
 /**
  * Create and return the appropriate repository instance.
@@ -35,6 +36,12 @@ import { BlobHumanReviewRepository, humanReviewBlobStorageConfigured } from "./B
  * Set HUMAN_REVIEW_STORAGE_MODE=local_filesystem to explicitly force local mode.
  */
 export function createRepository(): HumanReviewRepository {
+  if (isHostedNonProduction()) {
+    // Preview has no approved Postgres or filesystem backend. Never fall back
+    // to a production database or a hosted filesystem.
+    requirePreviewBlobScope();
+    return new BlobHumanReviewRepository();
+  }
   const explicitMode = process.env.HUMAN_REVIEW_STORAGE_MODE;
 
   if (explicitMode === "durable_postgres") {

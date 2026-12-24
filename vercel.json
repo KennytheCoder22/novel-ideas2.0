@@ -119,6 +119,7 @@
       "codex/typescript-maintenance": false,
       "codex/library-age-band-integration": false,
       "codex/blob-authorization-preflight": false,
+      "codex/storage-isolation-compatibility": false,
       "main": false
     }
   }

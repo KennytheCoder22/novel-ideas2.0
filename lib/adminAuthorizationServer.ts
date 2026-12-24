@@ -13,6 +13,7 @@ import {
   saveSharedLibraryAdminVerifier,
 } from "./librarySharing/storage";
 import { normalizeHostedLibraryId } from "./savedLibraries";
+import { dedicatedSecret, separatedCredentialsRequired } from "./credentialSeparation";
 
 export const ADMIN_SESSION_COOKIE_NAME = "novelideas_admin_session_v2";
 const SESSION_TTL_MS = 8 * 60 * 60 * 1000;
@@ -29,7 +30,13 @@ function normalizeLibraryId(value: unknown): string {
 }
 
 function sessionSecret(): string {
-  return String(process.env.ADMIN_SESSION_SECRET || process.env.BLOB_READ_WRITE_TOKEN || "").trim();
+  return separatedCredentialsRequired()
+    ? dedicatedSecret("ADMIN_SESSION_SECRET")
+    : String(process.env.ADMIN_SESSION_SECRET || process.env.BLOB_READ_WRITE_TOKEN || "").trim();
+}
+
+export function adminSessionSigningAvailable(): boolean {
+  return Boolean(sessionSecret());
 }
 
 function base64Url(value: string | Buffer): string {
@@ -59,7 +66,8 @@ function encodeSession(libraryId: string): string {
     nonce: randomBytes(16).toString("hex"),
   };
   const encoded = base64Url(JSON.stringify(payload));
-  return `${encoded}.${signature(encoded)}`;
+  const signed = signature(encoded);
+  return signed ? `${encoded}.${signed}` : "";
 }
 
 function sessionLibraryId(req: VercelRequest): string {

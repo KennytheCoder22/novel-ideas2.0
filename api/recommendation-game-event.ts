@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { put } from "@vercel/blob";
+import { put } from "../lib/scopedBlob";
 import { normalizeRecommendationGameEventV1 } from "../lib/recommendationGames/lastBookshop";
 
 const RATE_WINDOW_MS = 60_000;

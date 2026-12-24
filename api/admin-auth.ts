@@ -2,6 +2,7 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { timingSafeEqual } from "node:crypto";
 import {
   adminPinProtectionState,
+  adminSessionSigningAvailable,
   enrollAdminPinVerifier,
   hasAuthorizedAdminSession,
   issueAdminSession,
@@ -36,6 +37,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     });
   }
   if (!protection.pinEnabled) return res.status(200).json({ authorized: true, pinEnabled: false });
+  if (!adminSessionSigningAvailable()) {
+    return res.status(503).json({ error: "admin_session_secret_unavailable", authorized: false });
+  }
   const body = req.body && typeof req.body === "object" ? req.body as Record<string, unknown> : {};
   if (body.action === "reenroll" && !protection.verifierConfigured) {
     const expectedSecret = String(process.env.ADMIN_PIN_RECOVERY_SECRET || "");

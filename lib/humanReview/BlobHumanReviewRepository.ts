@@ -67,7 +67,7 @@ export function createHumanReviewBlobStore(): HumanReviewBlobStore {
   if (!token) throw new Error("HUMAN_REVIEW_BLOB_UNAVAILABLE");
   return {
     async putJson(pathname, value, allowOverwrite) {
-      const { put } = await import("@vercel/blob");
+      const { put } = await import("../scopedBlob");
       await put(pathname, JSON.stringify(value), {
         access: "private",
         addRandomSuffix: false,
@@ -77,7 +77,7 @@ export function createHumanReviewBlobStore(): HumanReviewBlobStore {
       });
     },
     async list(prefix) {
-      const { list } = await import("@vercel/blob");
+      const { list } = await import("../scopedBlob");
       const blobs: BlobMetadata[] = [];
       let cursor: string | undefined;
       do {
@@ -91,14 +91,14 @@ export function createHumanReviewBlobStore(): HumanReviewBlobStore {
       return blobs;
     },
     async readJson(pathname) {
-      const { get } = await import("@vercel/blob");
+      const { get } = await import("../scopedBlob");
       const result = await get(pathname, { access: "private", token });
       if (!result) return null;
       const text = await readBlobText(result);
       return text == null ? null : JSON.parse(text);
     },
     async delete(pathname) {
-      const { del } = await import("@vercel/blob");
+      const { del } = await import("../scopedBlob");
       await del(pathname, { token });
     },
   };
