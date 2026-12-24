@@ -2076,11 +2076,11 @@ export default function AdminWebScreen() {
           <Text style={{ color: t.subtext, fontSize: 13, marginBottom: 8 }}>
             Choose a designated age band only if the entire verified local collection has been intentionally curated for that audience. Other ages and external providers keep standard safeguards.
           </Text>
-          <View accessibilityRole="radiogroup" testID="library-age-band-designation">
+          <View accessibilityRole="radiogroup" accessibilityLabel="Library Age-Band Designation" testID="library-age-band-designation">
             {LIBRARY_AGE_BAND_OPTIONS.map(option => {
               const checked = config.library?.ageBandDesignation === option.value;
               return (
-                <TouchableOpacity key={option.value} accessibilityRole="radio"
+                <TouchableOpacity key={option.value} accessibilityRole="radio" aria-checked={checked}
                   disabled={!namedLibraryScope(resolveLibraryId(config))}
                   accessibilityState={{ checked, disabled: !namedLibraryScope(resolveLibraryId(config)) }}
                   onPress={() => setPath(["library", "ageBandDesignation"], option.value)}
