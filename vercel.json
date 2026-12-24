@@ -115,7 +115,9 @@
       "codex/borrowed-light-unlocked-padlock": false,
       "codex/zora-scene-readiness": false,
       "codex/zora-rigid-trunk-lid": false,
-      "codex/dreamscapes-independent": false
+      "codex/dreamscapes-independent": false,
+      "codex/typescript-maintenance": false,
+      "codex/library-age-band-integration": false
     }
   }
 }
