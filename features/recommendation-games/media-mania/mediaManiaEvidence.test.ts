@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { createCipheriv, createHash, randomBytes } from "node:crypto";
 import {
   MEDIA_MANIA_AGE_BANDS,
   MEDIA_MANIA_SOURCES,
@@ -187,4 +188,57 @@ test("versioned encryption keys keep evidence readable during secret rotation", 
     /media_mania_evidence_decryption_failed/,
   );
   process.env.MEDIA_MANIA_EVIDENCE_SECRET = "deterministic-test-secret";
+});
+
+test("separated evidence credentials preserve derived legacy keys without a storage-token fallback", async () => {
+  const store = new MemoryEvidenceStore();
+  const event = deterministicSession().events[0];
+  const oldSecret = "vercel_blob_rw_SyntheticOldStore_independent_fixture";
+  const keys = ["MEDIA_MANIA_EVIDENCE_SECRET", "MEDIA_MANIA_EVIDENCE_LEGACY_KEYS", "MEDIA_MANIA_EVIDENCE_PREVIOUS_SECRETS",
+    "ADMIN_SESSION_SECRET", "BLOB_READ_WRITE_TOKEN", "NOVELIDEAS_SEPARATED_CREDENTIALS"];
+  const previous = keys.map(key => process.env[key]);
+  try {
+    delete process.env.MEDIA_MANIA_EVIDENCE_SECRET;
+    delete process.env.MEDIA_MANIA_EVIDENCE_PREVIOUS_SECRETS;
+    delete process.env.ADMIN_SESSION_SECRET;
+    delete process.env.NOVELIDEAS_SEPARATED_CREDENTIALS;
+    process.env.BLOB_READ_WRITE_TOKEN = oldSecret;
+    await appendMediaManiaEvidence("library-a", [event], store);
+    // Independently construct the old envelope rather than trusting the new
+    // writer to establish backward compatibility with itself.
+    const pathname = [...store.values.keys()][0];
+    const stable = (value: unknown): unknown => Array.isArray(value) ? value.map(stable) :
+      value && typeof value === "object" ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.localeCompare(b))
+        .map(([k, v]) => [k, stable(v)])) : value;
+    const plaintext = JSON.stringify(stable(event));
+    const iv = randomBytes(12);
+    const oldKey = createHash("sha256").update("novelideas:media-mania:v1:" + oldSecret).digest();
+    const oldKeyId = createHash("sha256").update("novelideas:media-mania:key:" + oldSecret).digest("hex").slice(0, 16);
+    const cipher = createCipheriv("aes-256-gcm", oldKey, iv);
+    const ciphertext = Buffer.concat([cipher.update(plaintext), cipher.final()]);
+    store.values.set(pathname, {
+      schemaVersion: "media_mania_durable_event_v1", keyId: oldKeyId,
+      eventHash: createHash("sha256").update(plaintext).digest("hex"),
+      iv: iv.toString("base64"), authTag: cipher.getAuthTag().toString("base64"), ciphertext: ciphertext.toString("base64"),
+    });
+    process.env.NOVELIDEAS_SEPARATED_CREDENTIALS = "1";
+    process.env.BLOB_READ_WRITE_TOKEN = "vercel_blob_rw_SyntheticNewStore_rotated_fixture";
+    // Even a populated obsolete raw-secret fallback is ignored when active.
+    process.env.MEDIA_MANIA_EVIDENCE_PREVIOUS_SECRETS = oldSecret;
+    delete process.env.MEDIA_MANIA_EVIDENCE_SECRET;
+    await assert.rejects(listMediaManiaEvidence("library-a", "mm-session-e2e", store), /media_mania_evidence_decryption_failed/);
+    process.env.MEDIA_MANIA_EVIDENCE_LEGACY_KEYS = JSON.stringify([{
+      keyId: oldKeyId, key: oldKey.toString("base64"),
+    }]);
+    assert.equal((await listMediaManiaEvidence("library-a", "mm-session-e2e", store)).length, 1);
+    const second = deterministicSession().events[1];
+    await assert.rejects(appendMediaManiaEvidence("library-a", [second], store), /media_mania_durable_storage_unavailable/);
+    process.env.MEDIA_MANIA_EVIDENCE_SECRET = "synthetic-independent-evidence-secret-0123456789";
+    await appendMediaManiaEvidence("library-a", [second], store);
+    assert.equal((await listMediaManiaEvidence("library-a", "mm-session-e2e", store)).length, 2);
+    delete process.env.NOVELIDEAS_SEPARATED_CREDENTIALS;
+    assert.equal((await listMediaManiaEvidence("library-a", "mm-session-e2e", store)).length, 2);
+  } finally {
+    keys.forEach((key, index) => { if (previous[index] === undefined) delete process.env[key]; else process.env[key] = previous[index]; });
+  }
 });

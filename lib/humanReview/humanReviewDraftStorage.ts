@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { rejectHostedPreviewPostgres } from "../blobStorageScope";
 import {
   createHumanReviewBlobStore,
   type HumanReviewBlobStore,
@@ -35,6 +36,7 @@ function draftPath(snapshotId: string, reviewerId: string): string {
 let draftTableReady: Promise<void> | null = null;
 
 async function getSql() {
+  rejectHostedPreviewPostgres();
   const { sql } = await import("@vercel/postgres");
   return sql;
 }

@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { get, put } from "@vercel/blob";
+import { get, put } from "../lib/scopedBlob";
 import { isMelanieEvidenceEvent } from "../lib/recommendationGames/melaniesGame";
 
 const RATE_WINDOW_MS = 60_000;

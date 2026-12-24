@@ -48,7 +48,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       returned: report.records.length,
     });
   } catch (error) {
-    if (error instanceof Error && error.message === "library_config_unavailable") {
+    if (error instanceof Error && ["library_config_unavailable", "preview_blob_scope_unverified"].includes(error.message)) {
       return res.status(503).json({ error: error.message });
     }
     console.error("local-collection-diagnostics GET error:", error);

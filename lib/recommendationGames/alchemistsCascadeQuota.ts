@@ -1,4 +1,5 @@
 import { sql } from "@vercel/postgres";
+import { rejectHostedPreviewPostgres } from "../blobStorageScope";
 import {
   normalizeLibraryScope,
   type CascadeEvidenceEvent,
@@ -89,6 +90,7 @@ async function ensureQuotaTable(): Promise<void> {
 
 export const postgresCascadeQuotaStore: CascadeQuotaStore = {
   async increment(buckets, nowMs) {
+    rejectHostedPreviewPostgres();
     if (buckets.length !== 3) throw new Error("invalid_cascade_quota_bucket_count");
     await ensureQuotaTable();
     const values = buckets.flatMap((bucket) => [

@@ -68,8 +68,10 @@ console.log("1. Storage mode detection");
     !contains(storage, "@vercel/postgres")
   );
   check(
-    "Uses @vercel/blob for Vercel Blob operations",
-    contains(storage, "@vercel/blob")
+    "Uses @vercel/blob through the server-side scope boundary",
+    contains(storage, "../scopedBlob") &&
+      contains(readSrc("lib/scopedBlob.ts"), "@vercel/blob") &&
+      contains(readSrc("lib/scopedBlob.ts"), "requirePreviewBlobScope")
   );
 }
 

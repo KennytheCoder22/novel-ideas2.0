@@ -1,4 +1,5 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
+import { dedicatedSecret, parseDerivedKey, readBoundedKeyRing, separatedCredentialsRequired } from "../credentialSeparation";
 
 export const MEDIA_MANIA_DURABLE_SCHEMA_VERSION = "media_mania_durable_event_v1";
 const EVIDENCE_PREFIX = "media-mania/evidence/v1";
@@ -68,12 +69,15 @@ function scope(value: string): string {
 }
 
 function evidenceSecrets(): string[] {
+  if (separatedCredentialsRequired()) {
+    const dedicated = dedicatedSecret("MEDIA_MANIA_EVIDENCE_SECRET").replace(/\r?\n/g, "").trim();
+    return dedicated ? [dedicated] : [];
+  }
   const current = String(process.env.MEDIA_MANIA_EVIDENCE_SECRET || process.env.ADMIN_SESSION_SECRET || process.env.BLOB_READ_WRITE_TOKEN || "");
   const previous = String(process.env.MEDIA_MANIA_EVIDENCE_PREVIOUS_SECRETS || "").split(",");
   const values = [current, ...previous]
     .map((value) => value.replace(/\r?\n/g, "").trim())
     .filter(Boolean);
-  if (!values.length) throw new Error("media_mania_durable_storage_unavailable");
   return [...new Set(values)];
 }
 
@@ -87,6 +91,7 @@ function keyId(secret: string): string {
 
 function encryptEvent(event: MediaManiaEvidenceEvent): EncryptedEvidenceEnvelope {
   const secret = evidenceSecrets()[0];
+  if (!secret) throw new Error("media_mania_durable_storage_unavailable");
   const iv = randomBytes(12);
   const cipher = createCipheriv("aes-256-gcm", encryptionKey(secret), iv);
   const plaintext = stableStringify(event);
@@ -114,9 +119,16 @@ function decryptEvent(value: unknown): MediaManiaEvidenceEvent | null {
   ) return null;
   try {
     const secret = evidenceSecrets().find((candidate) => keyId(candidate) === envelope.keyId);
-    if (!secret) throw new Error("media_mania_evidence_key_unavailable");
-    const decipher = createDecipheriv("aes-256-gcm", encryptionKey(secret), Buffer.from(envelope.iv, "base64"));
-    decipher.setAuthTag(Buffer.from(envelope.authTag, "base64"));
+    const keys = readBoundedKeyRing("MEDIA_MANIA_EVIDENCE_LEGACY_KEYS");
+    const legacy = keys.find(candidate => candidate && typeof candidate === "object" &&
+      (candidate as Record<string, unknown>).keyId === envelope.keyId) as Record<string, unknown> | undefined;
+    const key = secret ? encryptionKey(secret) : parseDerivedKey(legacy?.key);
+    if (!key) throw new Error("media_mania_evidence_key_unavailable");
+    const iv = Buffer.from(envelope.iv, "base64");
+    const tag = Buffer.from(envelope.authTag, "base64");
+    if (iv.length !== 12 || tag.length !== 16) return null;
+    const decipher = createDecipheriv("aes-256-gcm", key, iv);
+    decipher.setAuthTag(tag);
     const plaintext = Buffer.concat([
       decipher.update(Buffer.from(envelope.ciphertext, "base64")),
       decipher.final(),
@@ -276,7 +288,7 @@ export function createMediaManiaBlobStore(): MediaManiaEvidenceStore {
   if (!token) throw new Error("media_mania_durable_storage_unavailable");
   return {
     async read(pathname) {
-      const { get } = await import("@vercel/blob");
+      const { get } = await import("../scopedBlob");
       for (const access of ["public", "private"] as const) {
         try {
           const result = await get(pathname, { access, token });
@@ -290,7 +302,7 @@ export function createMediaManiaBlobStore(): MediaManiaEvidenceStore {
       return null;
     },
     async put(pathname, value) {
-      const { put } = await import("@vercel/blob");
+      const { put } = await import("../scopedBlob");
       let firstError: unknown;
       for (const access of ["public", "private"] as const) {
         try {
@@ -308,7 +320,7 @@ export function createMediaManiaBlobStore(): MediaManiaEvidenceStore {
       throw firstError || new Error("media_mania_blob_write_failed");
     },
     async list(prefix, maxRecords = Number.MAX_SAFE_INTEGER) {
-      const { list } = await import("@vercel/blob");
+      const { list } = await import("../scopedBlob");
       const paths: string[] = [];
       let cursor: string | undefined;
       do {

@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { put } from "@vercel/blob";
+import { put } from "../lib/scopedBlob";
 import { normalizeGameRecommendationDiagnosticEventV1 } from "../lib/recommendationGames/gameRecommendationDiagnostics";
 
 // Same-origin/rate/size patterns as `api/game-recommendation-feedback.ts`, but for the separate,

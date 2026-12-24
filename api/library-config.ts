@@ -1,6 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import {
   adminPinProtectionState,
+  adminSessionSigningAvailable,
   hasAuthorizedAdminSession,
   removeAdminPinVerifier,
   saveAdminPinVerifier,
@@ -13,6 +14,8 @@ import {
   saveSharedLibraryConfig,
 } from "../lib/librarySharing/storage";
 import { MIN_NEW_LIBRARY_ID_LENGTH, normalizeHostedLibraryId } from "../lib/savedLibraries";
+import { requirePreviewBlobScope } from "../lib/blobStorageScope";
+import { separatedCredentialsRequired } from "../lib/credentialSeparation";
 
 const {
   buildHostedLibraryManifest,
@@ -96,6 +99,11 @@ function redirectToFallbackIcon(
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const correlationId = correlationIdFromRequest(req);
+  try {
+    requirePreviewBlobScope();
+  } catch {
+    return sendJson(res, 503, { error: "preview_blob_scope_unverified", correlationId }, correlationId);
+  }
   const requestedLibraryId = readLibraryId(req);
   const libraryId = normalizeHostedLibraryId(requestedLibraryId);
   const format = readFormat(req);
@@ -240,6 +248,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       : {};
     const nextPinEnabled = nextAdmin.pinEnabled === true;
     const nextPin = typeof nextAdmin.pin === "string" ? nextAdmin.pin.trim() : "";
+    if (nextPinEnabled && separatedCredentialsRequired() && !adminSessionSigningAvailable()) {
+      return sendJson(res, 503, { error: "admin_session_secret_unavailable", correlationId }, correlationId);
+    }
     if (nextPinEnabled && !/^\d{6}$/.test(nextPin) && !existingProtection.verifierConfigured) {
       return sendJson(res, 400, { error: "admin_pin_required", correlationId }, correlationId);
     }

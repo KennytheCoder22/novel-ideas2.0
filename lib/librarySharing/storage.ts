@@ -1,4 +1,6 @@
 import { withScopedLibraryAgeBandDesignation, namedLibraryScope } from "../libraryAgeBandDesignation";
+import { requirePreviewBlobScope, requirePreviewBlobUrl } from "../blobStorageScope";
+import { dedicatedSecret, derivedKey, parseDerivedKey, readBoundedKeyRing, separatedCredentialsRequired } from "../credentialSeparation";
 /**
  * lib/librarySharing/storage.ts — Server-side shared library storage.
  *
@@ -123,6 +125,7 @@ async function readBlobTextFromSdkGetResult(result: unknown): Promise<string | n
 }
 
 function storageMode(): StorageMode {
+  requirePreviewBlobScope();
   if (readBlobReadWriteToken()) return "vercel_blob";
   return "local_filesystem";
 }
@@ -297,59 +300,86 @@ function collectionDiagnosticsBlobPathname(libraryId: string, artifactId: string
 }
 
 type EncryptedCollectionDiagnostics = {
-  schemaVersion: "encrypted_collection_diagnostics_v1";
+  schemaVersion: "encrypted_collection_diagnostics_v1" | "encrypted_collection_diagnostics_v2";
+  keyId?: string;
   iv: string;
   authTag: string;
   ciphertext: string;
 };
 
-function collectionDiagnosticsEncryptionKey(): Buffer {
+function legacyCollectionDiagnosticsKey(): Buffer | null {
   const secret = String(process.env.ADMIN_SESSION_SECRET || readBlobReadWriteToken()).trim();
-  if (!secret) throw new Error("missing_collection_diagnostics_encryption_secret");
-  return createHash("sha256").update(`novelideas:collection-diagnostics:${secret}`).digest();
+  return secret ? derivedKey("novelideas:collection-diagnostics:", secret) : null;
 }
 
-function encryptCollectionDiagnostics(report: LocalCollectionRejectedRecordsPage): EncryptedCollectionDiagnostics {
+function collectionDiagnosticsKeyId(key: Buffer): string {
+  return createHash("sha256").update("novelideas:collection-diagnostics:key:").update(key).digest("hex").slice(0, 16);
+}
+
+function currentCollectionDiagnosticsKey(): Buffer | null {
+  const secret = dedicatedSecret("COLLECTION_DIAGNOSTICS_ENCRYPTION_SECRET");
+  return secret ? derivedKey("novelideas:collection-diagnostics:v2:", secret) : null;
+}
+
+// Exported for synthetic compatibility tests; callers still validate report checksums.
+export function encryptCollectionDiagnostics(report: LocalCollectionRejectedRecordsPage): EncryptedCollectionDiagnostics {
+  const v2 = separatedCredentialsRequired();
+  const key = v2 ? currentCollectionDiagnosticsKey() : legacyCollectionDiagnosticsKey();
+  if (!key) throw new Error("missing_collection_diagnostics_encryption_secret");
+  const schemaVersion = v2 ? "encrypted_collection_diagnostics_v2" : "encrypted_collection_diagnostics_v1";
+  const keyId = v2 ? collectionDiagnosticsKeyId(key) : undefined;
   const iv = randomBytes(12);
-  const cipher = createCipheriv("aes-256-gcm", collectionDiagnosticsEncryptionKey(), iv);
+  const cipher = createCipheriv("aes-256-gcm", key, iv);
+  if (keyId) cipher.setAAD(Buffer.from(schemaVersion + ":" + keyId));
   const ciphertext = Buffer.concat([
     cipher.update(JSON.stringify(report), "utf8"),
     cipher.final(),
   ]);
   return {
-    schemaVersion: "encrypted_collection_diagnostics_v1",
+    schemaVersion,
+    ...(keyId ? { keyId } : {}),
     iv: iv.toString("base64"),
     authTag: cipher.getAuthTag().toString("base64"),
     ciphertext: ciphertext.toString("base64"),
   };
 }
 
-function decryptCollectionDiagnostics(value: unknown): LocalCollectionRejectedRecordsPage | null {
+export function decryptCollectionDiagnostics(value: unknown): LocalCollectionRejectedRecordsPage | null {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
   const envelope = value as Record<string, unknown>;
   if (
-    envelope.schemaVersion !== "encrypted_collection_diagnostics_v1" ||
+    (envelope.schemaVersion !== "encrypted_collection_diagnostics_v1" &&
+      envelope.schemaVersion !== "encrypted_collection_diagnostics_v2") ||
     typeof envelope.iv !== "string" ||
     typeof envelope.authTag !== "string" ||
     typeof envelope.ciphertext !== "string"
   ) {
     return null;
   }
-  try {
-    const decipher = createDecipheriv(
-      "aes-256-gcm",
-      collectionDiagnosticsEncryptionKey(),
-      Buffer.from(envelope.iv, "base64"),
-    );
-    decipher.setAuthTag(Buffer.from(envelope.authTag, "base64"));
-    const json = Buffer.concat([
-      decipher.update(Buffer.from(envelope.ciphertext, "base64")),
-      decipher.final(),
-    ]).toString("utf8");
-    return JSON.parse(json) as LocalCollectionRejectedRecordsPage;
-  } catch {
-    return null;
+  const v2 = envelope.schemaVersion === "encrypted_collection_diagnostics_v2";
+  if (v2 && (typeof envelope.keyId !== "string" || !/^[a-f0-9]{16}$/.test(envelope.keyId))) return null;
+  const explicit = readBoundedKeyRing(v2 ? "COLLECTION_DIAGNOSTICS_PREVIOUS_V2_KEYS" : "COLLECTION_DIAGNOSTICS_LEGACY_KEYS");
+  const active = v2 ? currentCollectionDiagnosticsKey() : separatedCredentialsRequired() ? null : legacyCollectionDiagnosticsKey();
+  const keys = [active, ...explicit.map(parseDerivedKey)].filter((key): key is Buffer => Boolean(key));
+  for (const key of keys) {
+    if (v2 && collectionDiagnosticsKeyId(key) !== envelope.keyId) continue;
+    try {
+      const iv = Buffer.from(envelope.iv, "base64");
+      const tag = Buffer.from(envelope.authTag, "base64");
+      if (iv.length !== 12 || tag.length !== 16) return null;
+      const decipher = createDecipheriv("aes-256-gcm", key, iv);
+      if (v2) decipher.setAAD(Buffer.from(envelope.schemaVersion + ":" + envelope.keyId));
+      decipher.setAuthTag(tag);
+      const json = Buffer.concat([
+        decipher.update(Buffer.from(envelope.ciphertext, "base64")),
+        decipher.final(),
+      ]).toString("utf8");
+      return JSON.parse(json) as LocalCollectionRejectedRecordsPage;
+    } catch {
+      // A legacy v1 envelope has no key ID. Try the remaining bounded keys.
+    }
   }
+  return null;
 }
 
 async function cleanupExpiredCollectionVersions(
@@ -358,7 +388,7 @@ async function cleanupExpiredCollectionVersions(
   previousActiveUrl: string | null,
   activeArtifactId: string,
 ): Promise<void> {
-  const { del, list } = await import("@vercel/blob");
+  const { del, list } = await import("../scopedBlob");
   const token = readBlobReadWriteToken();
   const cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
   for (const prefix of [
@@ -426,7 +456,7 @@ async function readBlobJsonDetailed(pathname: string, options: BlobJsonReadOptio
   validJson: boolean;
   data: unknown | null;
 }> {
-  const { get } = await import("@vercel/blob");
+  const { get } = await import("../scopedBlob");
   const token = readBlobReadWriteToken();
   const attempts: Array<{ access: "public" | "private"; authMode: string; token?: string }> = [];
   const accessModes: Array<"public" | "private"> = options.privateOnly ? ["private"] : ["public", "private"];
@@ -500,7 +530,7 @@ async function putBlobJson(
   value: unknown,
   options?: { allowOverwrite?: boolean }
 ): Promise<{ url: string; authMode: string }> {
-  const { put } = await import("@vercel/blob");
+  const { put } = await import("../scopedBlob");
   const payload = JSON.stringify(value);
   const token = readBlobReadWriteToken();
   const runAttempt = async (
@@ -557,7 +587,7 @@ async function putPrivateBlobJson(
   value: unknown,
   allowOverwrite: boolean = true,
 ): Promise<void> {
-  const { put } = await import("@vercel/blob");
+  const { put } = await import("../scopedBlob");
   const token = readBlobReadWriteToken();
   await put(pathname, JSON.stringify(value), {
     access: "private",
@@ -628,6 +658,7 @@ function validateConfigEnvelope(data: unknown): {
 
 /** Store a pointer to the collection blob URL. */
 async function saveBlobCollectionPtr(libraryId: string, blobUrl: string): Promise<void> {
+  requirePreviewBlobUrl(blobUrl);
   const pointerPath = `${collectionPointerPrefix(libraryId)}${Date.now()}-${randomUUID()}.json`;
   await putBlobJson(pointerPath, {
     schemaVersion: "collection_ptr_v1",
@@ -639,7 +670,7 @@ async function saveBlobCollectionPtr(libraryId: string, blobUrl: string): Promis
 
 async function loadBlobCollectionUrl(libraryId: string): Promise<string | null> {
   try {
-    const { list } = await import("@vercel/blob");
+    const { list } = await import("../scopedBlob");
     const token = readBlobReadWriteToken();
     const pointerBlobs: Array<{ url: string; uploadedAt: Date }> = [];
     let cursor: string | undefined;
@@ -680,7 +711,7 @@ async function loadBlobCollectionUrl(libraryId: string): Promise<string | null> 
   // A collection write can succeed before its small pointer write does. Recover the
   // deterministic collection blob directly instead of reporting an empty collection.
   try {
-    const { head } = await import("@vercel/blob");
+    const { head } = await import("../scopedBlob");
     const token = readBlobReadWriteToken();
     const blob = await head(collectionBlobPathname(libraryId), token ? { token } : undefined);
     if (!blob?.url) return null;
@@ -811,7 +842,7 @@ export async function deleteSharedLibraryAdminVerifier(libraryId: string): Promi
   const id = normalizeLibraryId(libraryId);
   if (!id) return;
   if (storageMode() === "vercel_blob") {
-    const { del } = await import("@vercel/blob");
+    const { del } = await import("../scopedBlob");
     const token = readBlobReadWriteToken();
     await del(adminVerifierBlobPathname(id), token ? { token } : undefined);
     return;
@@ -1204,7 +1235,7 @@ export async function loadSharedLibraryConfigForAuthorization(
       // A GET to an incompatible access endpoint may return 404; use the
       // authenticated metadata API to establish absence independently.
       // Only its explicit BlobNotFoundError permits new-library enrollment.
-      const { head, BlobNotFoundError } = await import("@vercel/blob");
+      const { head, BlobNotFoundError } = await import("../scopedBlob");
       const token = readBlobReadWriteToken();
       try {
         await head(pathname, token ? { token } : undefined);
@@ -1276,7 +1307,10 @@ export async function loadSharedLibraryCollectionResult(libraryId: string): Prom
   if (storageMode() === "vercel_blob") {
     for (const candidateId of libraryIdReadCandidates(id)) {
       const artifactUrl = await loadBlobCollectionUrl(candidateId);
-      if (artifactUrl) return { artifact: null, artifactUrl };
+      if (artifactUrl) {
+        requirePreviewBlobUrl(artifactUrl);
+        return { artifact: null, artifactUrl };
+      }
     }
     return { artifact: null, artifactUrl: null };
   }
@@ -1479,7 +1513,7 @@ export async function saveSharedLibraryCollection(
         await saveBlobCollectionPtr(id, write.url);
       } catch (error) {
         if (!activationAttempted) {
-          const { del } = await import("@vercel/blob");
+          const { del } = await import("../scopedBlob");
           const token = readBlobReadWriteToken();
           await del(write.url, token ? { token } : undefined);
         }

@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { get, put } from "@vercel/blob";
+import { get, put } from "../lib/scopedBlob";
 import {
   normalizeCascadeEvent,
   normalizeLibraryScope,
