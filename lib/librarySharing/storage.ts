@@ -1177,6 +1177,67 @@ export async function loadSharedLibraryConfigPayload(
   }
 }
 
+/**
+ * Administrative authorization must distinguish a confirmed missing config
+ * (new library) from a config that cannot be read or validated.
+ * Do not use the patron-facing nullable loader for this decision.
+ */
+export async function loadSharedLibraryConfigForAuthorization(
+  libraryId: string,
+): Promise<Record<string, unknown> | null> {
+  const id = normalizeLibraryId(libraryId);
+  if (!id) throw new Error("library_config_unavailable");
+  const mode = storageMode();
+  if (mode === "local_filesystem" && process.env.VERCEL === "1") {
+    throw new Error("library_config_unavailable");
+  }
+  for (const candidateId of libraryIdReadCandidates(id)) {
+    if (mode === "vercel_blob") {
+      const pathname = configBlobPathname(candidateId);
+      const blob = await readBlobJsonDetailed(pathname, { fresh: true });
+      if (blob.validJson) {
+        const envelope = validateConfigEnvelope(blob.data);
+        if (!envelope.config || !envelope.validConfig) throw new Error("library_config_unavailable");
+        return envelope.config;
+      }
+      if (blob.exists) throw new Error("library_config_unavailable");
+      // A GET to an incompatible access endpoint may return 404; use the
+      // authenticated metadata API to establish absence independently.
+      // Only its explicit BlobNotFoundError permits new-library enrollment.
+      const { head, BlobNotFoundError } = await import("@vercel/blob");
+      const token = readBlobReadWriteToken();
+      try {
+        await head(pathname, token ? { token } : undefined);
+      } catch (error) {
+        if (error instanceof BlobNotFoundError) continue;
+        throw new Error("library_config_unavailable");
+      }
+      throw new Error("library_config_unavailable");
+    }
+
+    let raw: string;
+    try {
+      raw = readFileSync(filePath("config", candidateId), "utf8");
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException)?.code === "ENOENT") continue;
+      throw new Error("library_config_unavailable");
+    }
+    let stored: unknown;
+    try {
+      stored = JSON.parse(raw);
+    } catch {
+      throw new Error("library_config_unavailable");
+    }
+    const payload = stored && typeof stored === "object" && !Array.isArray(stored)
+      ? (stored as Record<string, unknown>).payload : null;
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+      throw new Error("library_config_unavailable");
+    }
+    return payload as Record<string, unknown>;
+  }
+  return null;
+}
+
 // ── Collection ────────────────────────────────────────────────────────────────
 
 /**

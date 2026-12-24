@@ -23,7 +23,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const libraryId = normalizeHostedLibraryId(readLibraryId(req));
   if (!libraryId) return res.status(400).json({ error: "missing_library_id" });
 
-  const protection = await adminPinProtectionState(libraryId);
+  let protection: Awaited<ReturnType<typeof adminPinProtectionState>>;
+  try {
+    protection = await adminPinProtectionState(libraryId);
+  } catch {
+    return res.status(503).json({ error: "library_config_unavailable", authorized: false });
+  }
   if (req.method === "GET") {
     return res.status(200).json({
       ...protection,

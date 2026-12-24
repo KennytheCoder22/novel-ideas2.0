@@ -290,6 +290,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return sendJson(res, 200, { success: true, correlationId }, correlationId);
   } catch (error) {
     const stage = error instanceof Error ? error.message : "";
+    if (stage === "library_config_unavailable") {
+      return sendJson(res, 503, { error: stage, correlationId }, correlationId);
+    }
     const safeStageError =
       stage === "blob_write_failed" ||
       stage === "config_write_verification_probe_failed" ||
