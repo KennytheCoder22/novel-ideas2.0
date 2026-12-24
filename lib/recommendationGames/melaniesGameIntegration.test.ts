@@ -231,7 +231,8 @@ test("full tournament feeds production recommender constraints and returns three
     state: { ...integration, shownBookIdentityIds: ["real-production-book-0:author-0"] },
     ageBand: "teens",
     enabledSources: { googleBooks: false, openLibrary: false, localLibrary: true },
-    localLibraryCurationTrusted: true,
+    library: { libraryId: "yvhs", localCollectionOnly: true },
+    localLibraryCurationTrusted: true, // legacy callers must not confer exemption
     runRecommender: async (session) => {
       received = session;
       return { items: candidates.map(candidate => ({ ...candidate, source: "localLibrary" })) };
@@ -245,7 +246,8 @@ test("full tournament feeds production recommender constraints and returns three
   assert(!outcome.items.some((item) => item.book.id === "real-production-book-0:author-0"));
   assert.equal((received as any).ageBand, "teens");
   assert.equal((received as any).enabledSources.localLibrary, true);
-  assert.equal((received as any).localLibraryCurationTrusted, true);
+  assert.equal((received as any).libraryId, "yvhs");
+  assert.equal((received as any).localLibraryCurationTrusted, undefined);
   assert.equal((received as any).signals.length, signals.length);
   assert(outcome.state.shownBookIdentityIds.length >= 4);
 });

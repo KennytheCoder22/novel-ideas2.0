@@ -60,6 +60,7 @@ export type RunGameRecommender = (session: {
   limit?: number;
   enabledSources?: Partial<Record<SourceIdV2, boolean>>;
   diversitySeed?: string;
+  /** @deprecated Ignored. Library age-band designation is resolved by the local-library adapter. */
   localLibraryCurationTrusted?: boolean;
 }) => Promise<GameRecommendationRunResult>;
 
@@ -130,6 +131,7 @@ export async function generateGameRecommendationSlate(args: {
   ageBand: AgeBandV2;
   enabledSources: Partial<Record<SourceIdV2, boolean>>;
   library?: LibraryScope;
+  /** @deprecated Ignored. Library age-band designation is resolved by the local-library adapter. */
   localLibraryCurationTrusted?: boolean;
   runRecommender: RunGameRecommender;
   now?: () => string;
@@ -143,7 +145,6 @@ export async function generateGameRecommendationSlate(args: {
       enabledSources: scopedSources(args.enabledSources, args.library),
       libraryId: args.library?.libraryId,
       diversitySeed: `${args.state.game}:${args.state.gameSessionId}:final-slate`,
-      localLibraryCurationTrusted: args.localLibraryCurationTrusted,
     });
   } catch (error) {
     return { status: "error", state: args.state, error: error instanceof Error ? error.message : String(error) };
@@ -242,6 +243,7 @@ export async function attemptGameRecommendationMilestone(args: {
   ageBand: AgeBandV2;
   enabledSources: Partial<Record<SourceIdV2, boolean>>;
   library?: { libraryId: string; localCollectionOnly: boolean };
+  /** @deprecated Ignored. Library age-band designation is resolved by the local-library adapter. */
   localLibraryCurationTrusted?: boolean;
   runRecommender: RunGameRecommender;
   now?: () => string;
@@ -263,7 +265,6 @@ export async function attemptGameRecommendationMilestone(args: {
       enabledSources: scopedSources(args.enabledSources, args.library),
       libraryId: args.library?.libraryId,
       diversitySeed: `${state.game}:${state.gameSessionId}:${milestone.milestoneId}`,
-      localLibraryCurationTrusted: args.localLibraryCurationTrusted,
     });
   } catch (error) {
     const diagnostic = createGameRecommendationDiagnosticEvent({
@@ -373,6 +374,7 @@ export async function processDurableGameRecommendationEvidence(args: {
   ageBand: AgeBandV2;
   enabledSources: Partial<Record<SourceIdV2, boolean>>;
   library: { libraryId: string; localCollectionOnly: boolean };
+  /** @deprecated Ignored. Library age-band designation is resolved by the local-library adapter. */
   localLibraryCurationTrusted?: boolean;
   runRecommender: RunGameRecommender;
   persist: (state: GameRecommendationIntegrationStateV1) => Promise<void>;
@@ -390,7 +392,6 @@ export async function processDurableGameRecommendationEvidence(args: {
     ageBand: args.ageBand,
     enabledSources: args.enabledSources,
     library: args.library,
-    localLibraryCurationTrusted: args.localLibraryCurationTrusted,
     runRecommender: args.runRecommender,
     now: args.now,
   });
@@ -409,6 +410,7 @@ export async function processGameRecommendationEvidence(args: {
   ageBand: AgeBandV2;
   enabledSources: Partial<Record<SourceIdV2, boolean>>;
   library: { libraryId: string; localCollectionOnly: boolean };
+  /** @deprecated Ignored. Library age-band designation is resolved by the local-library adapter. */
   localLibraryCurationTrusted?: boolean;
   runRecommender: RunGameRecommender;
   now?: () => string;
@@ -422,7 +424,6 @@ export async function processGameRecommendationEvidence(args: {
     ageBand: args.ageBand,
     enabledSources: args.enabledSources,
     library: args.library,
-    localLibraryCurationTrusted: args.localLibraryCurationTrusted,
     runRecommender: args.runRecommender,
     now: args.now,
   });

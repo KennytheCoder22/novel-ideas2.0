@@ -2,6 +2,9 @@ import { loadLocalCollectionRecommendationArtifact, type LocalCollectionRecommen
 import { adaptLocalCollectionSourceRecord } from "../../../lib/localCollection/presentation";
 import type { AgeBandV2, SourceAdapterV2, SourceDiagnosticV2, SourceFetchDiagnosticV2, SourcePlan, SourceResult, TasteProfile } from "../types";
 import { getRuntimeLibraryId } from "../../../constants/runtimeConfig";
+import { namedLibraryScope } from "../../../lib/libraryAgeBandDesignation";
+import { loadLibraryAgeBandDesignation } from "../../../lib/libraryAgeBandDesignationClient";
+import { markCuratedLocalLibraryRecord } from "../curatedLocalLibraryEvidence";
 
 const MAX_LOCAL_LIBRARY_CANDIDATES = 200;
 
@@ -23,8 +26,21 @@ function inferAudienceBand(record: LocalCollectionRecommendationRecord): AgeBand
   const readingLevel = String(record.readingLevel || "").toLowerCase();
   const shelf = String(record.shelvingLocation || "").toLowerCase();
   const haystack = `${audience} ${readingLevel} ${shelf}`;
-  if (/\b(adult|college|new adult)\b/.test(haystack)) return "adult";
-  if (/\b(teen|ya|young adult|high school|grades?\s*(9|10|11|12))\b/.test(haystack)) return "teens";
+  // "Young Adult" is an audience classification distinct from Adult.
+  // Remove that phrase only for the adult check; an independently stated
+  // adult/college classification must still take precedence over YA.
+  const withoutYa = [audience, readingLevel, shelf]
+    .map((field) => field.replace(/\byoung[\s-]+adult\b/g, " "))
+    .join(" ");
+  if (/\b(adult|college)\b/.test(withoutYa)) return "adult";
+  // If a YA heading co-occurs with a separate explicit mature-audience
+  // restriction, keep the old conservative adult outcome. Do not interpret
+  // a character's maturity or generic subject heading as an age rating.
+  if (/\byoung[\s-]+adult\b/.test(haystack) && [audience, readingLevel, shelf].some((field) =>
+    /^\s*mature\s*[.!]?\s*$/.test(field) ||
+    /\b(?:mature (?:readers?|audiences?)(?: only)?|rated mature|not suitable for minors|(?:ages?\s*)?18\s*(?:\+|and (?:up|over|older)))\b|\b18\s*\+/.test(field)
+  )) return "adult";
+  if (/\b(teen|ya|young[\s-]+adult|high school|grades?\s*(9|10|11|12))\b/.test(haystack)) return "teens";
   if (/\b(preteen|middle grade|middle school|grades?\s*(3|4|5|6|7|8))\b/.test(haystack)) return "preteens";
   if (/\b(kids?|juvenile|children|childrens?|k-2|k2|kindergarten|preschool|elementary)\b/.test(haystack)) return "kids";
   return undefined;
@@ -224,20 +240,31 @@ export const localLibrarySourceAdapter: SourceAdapterV2 = {
       );
     }
 
-    const artifact = await loadLocalCollectionRecommendationArtifact(libraryId);
-    const records = Array.isArray(artifact?.records) ? artifact.records : [];
+    const explicitScope = namedLibraryScope(context.libraryId);
+    const [artifact, designation] = await Promise.all([
+      loadLocalCollectionRecommendationArtifact(libraryId),
+      explicitScope && explicitScope === namedLibraryScope(context.profile.libraryId)
+        ? loadLibraryAgeBandDesignation(explicitScope) : Promise.resolve("general" as const),
+    ]);
+    const artifactScope = namedLibraryScope(artifact?.metadata?.libraryId);
+    const versionLibraryId = artifact?.collectionVersion?.libraryId;
+    const scopedArtifact = !explicitScope || (artifactScope === explicitScope
+      && (!versionLibraryId || namedLibraryScope(versionLibraryId) === explicitScope));
+    const curated = Boolean(explicitScope && scopedArtifact && designation === context.profile.ageBand);
+    const records = scopedArtifact && Array.isArray(artifact?.records) ? artifact.records : [];
     if (!records.length) {
+      const emptyReason = artifact && !scopedArtifact ? "local_collection_scope_mismatch" : "local_collection_not_imported";
       return diagnosticResult(
         plan,
         "empty",
         [],
-        [{ query: "", timedOut: false, status: "empty", emptyResultReason: "local_collection_not_imported" }],
+        [{ query: "", timedOut: false, status: "empty", emptyResultReason: emptyReason }],
         {
           startedAt,
-          emptyReason: "local_collection_not_imported",
-          sourceStageEmptyReason: "local_collection_not_imported",
+          emptyReason,
+          sourceStageEmptyReason: emptyReason,
           localCollectionLibraryId: libraryId,
-          localCollectionCurationTrusted: Boolean(context.profile.localLibraryCurationTrusted),
+          localCollectionCurationTrusted: curated,
           localCollectionRecordCount: 0,
           localCollectionRankedCount: 0,
           localCollectionPositiveScoreCount: 0,
@@ -260,15 +287,11 @@ export const localLibrarySourceAdapter: SourceAdapterV2 = {
     const fallbackQuery = plan.intents[0]?.query || "local collection";
     const fallbackFacets = plan.intents[0]?.facets || [];
 
-    const rawItems = selectedRows.map((row) => {
+    const rawItems = selectedRows.map<Record<string, unknown>>((row) => {
       const record = row.record;
-      // When the library is configured for exactly one age band, the librarian curated the
-      // entire collection for that audience. Do not infer a different maturityBand from MARC
-      // shelving labels — treat every valid record as eligible for the session's age band.
-      const audienceBand = context.profile.localLibraryCurationTrusted
-        ? undefined
-        : inferAudienceBand(record);
-      return adaptLocalCollectionSourceRecord(record, {
+      // Preserve the actual catalog evidence regardless of the designation.
+      const audienceBand = inferAudienceBand(record);
+      const item = adaptLocalCollectionSourceRecord(record, {
         audienceBand,
         queryText: row.queryText || fallbackQuery,
         sourceFormat: artifact?.metadata?.sourceFormat,
@@ -277,6 +300,9 @@ export const localLibrarySourceAdapter: SourceAdapterV2 = {
           : undefined,
         facets: row.facets.length ? row.facets : fallbackFacets,
       });
+      const raw = { ...item, catalogAudience: record.audience, catalogReadingLevel: record.readingLevel };
+      return curated && explicitScope && record.localId && record.title?.trim()
+        ? markCuratedLocalLibraryRecord(raw, explicitScope, context.profile.ageBand, record.localId, record.title) : raw;
     });
 
     const fetches: SourceFetchDiagnosticV2[] = [{
@@ -303,7 +329,7 @@ export const localLibrarySourceAdapter: SourceAdapterV2 = {
         emptyReason: rawItems.length ? undefined : "local_collection_no_matching_titles",
         sourceStageEmptyReason: rawItems.length ? undefined : "local_collection_no_matching_titles",
         localCollectionLibraryId: libraryId,
-        localCollectionCurationTrusted: Boolean(context.profile.localLibraryCurationTrusted),
+        localCollectionCurationTrusted: curated,
         localCollectionRecordCount: records.length,
         localCollectionRankedCount: ranked.length,
         localCollectionPositiveScoreCount: withPositiveScore.length,

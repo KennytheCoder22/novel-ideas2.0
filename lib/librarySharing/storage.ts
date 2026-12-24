@@ -1,3 +1,4 @@
+import { withScopedLibraryAgeBandDesignation, namedLibraryScope } from "../libraryAgeBandDesignation";
 /**
  * lib/librarySharing/storage.ts — Server-side shared library storage.
  *
@@ -191,10 +192,10 @@ function canonicalizeLibraryPayload(
   if (payload.branding && typeof payload.branding === "object" && !Array.isArray(payload.branding)) {
     next.branding = { ...(payload.branding as Record<string, unknown>), libraryId: YVHS_LIBRARY_ID };
   }
-  if (payload.metadata && typeof payload.metadata === "object" && !Array.isArray(payload.metadata)) {
+  if (payload.metadata && typeof payload.metadata === "object" && !Array.isArray(payload.metadata) && namedLibraryScope((payload.metadata as Record<string, unknown>).libraryId) === YVHS_LIBRARY_ID) {
     next.metadata = { ...(payload.metadata as Record<string, unknown>), libraryId: YVHS_LIBRARY_ID };
   }
-  if (payload.collectionVersion && typeof payload.collectionVersion === "object" && !Array.isArray(payload.collectionVersion)) {
+  if (payload.collectionVersion && typeof payload.collectionVersion === "object" && !Array.isArray(payload.collectionVersion) && namedLibraryScope((payload.collectionVersion as Record<string, unknown>).libraryId) === YVHS_LIBRARY_ID) {
     next.collectionVersion = { ...(payload.collectionVersion as Record<string, unknown>), libraryId: YVHS_LIBRARY_ID };
   }
   return next;
@@ -414,11 +415,11 @@ function blobStoreBaseUrl(): string | null {
 }
 
 /**
- * Fetch a blob by pathname and return parsed JSON, or null if absent/malformed.
- * Uses the deterministically derived public URL when possible (1 network call).
- * Falls back to list() if the token format is unexpected (2 network calls).
+ * Fetch JSON by pathname. A miss on one store access mode does not prove absence
+ * on the other. Private credential records must never fall back to public reads.
  */
-async function readBlobJsonDetailed(pathname: string): Promise<{
+type BlobJsonReadOptions = { privateOnly?: boolean; fresh?: boolean };
+async function readBlobJsonDetailed(pathname: string, options: BlobJsonReadOptions = {}): Promise<{
   status: BlobReadStatus;
   exists: boolean;
   readable: boolean;
@@ -428,23 +429,28 @@ async function readBlobJsonDetailed(pathname: string): Promise<{
   const { get } = await import("@vercel/blob");
   const token = readBlobReadWriteToken();
   const attempts: Array<{ access: "public" | "private"; authMode: string; token?: string }> = [];
+  const accessModes: Array<"public" | "private"> = options.privateOnly ? ["private"] : ["public", "private"];
   if (token) {
-    attempts.push({ access: "public", authMode: "explicit_blob_read_write_token", token });
-    attempts.push({ access: "private", authMode: "explicit_blob_read_write_token", token });
+    for (const access of accessModes) attempts.push({ access, authMode: "explicit_blob_read_write_token", token });
   }
-  attempts.push({ access: "public", authMode: "sdk_default_token_resolution" });
-  attempts.push({ access: "private", authMode: "sdk_default_token_resolution" });
+  for (const access of accessModes) attempts.push({ access, authMode: "sdk_default_token_resolution" });
 
   let sawPrivateAccessError = false;
   let sawFailure = false;
+  const missingAccessModes = new Set<"public" | "private">();
+  let sawNotFound = false;
   for (const attempt of attempts) {
+    if (missingAccessModes.has(attempt.access)) continue;
     try {
       const result = await get(pathname, {
         access: attempt.access,
+        ...(options.fresh && attempt.access === "private" ? { useCache: false } : {}),
         ...(attempt.token ? { token: attempt.token } : {}),
       });
       if (!result) {
-        return { status: "not_found", exists: false, readable: false, validJson: false, data: null };
+        sawNotFound = true;
+        missingAccessModes.add(attempt.access);
+        continue;
       }
       const text = await readBlobTextFromSdkGetResult(result);
       if (text == null) {
@@ -471,6 +477,9 @@ async function readBlobJsonDetailed(pathname: string): Promise<{
     }
   }
 
+  if (sawNotFound) {
+    return { status: "not_found", exists: false, readable: false, validJson: false, data: null };
+  }
   if (sawPrivateAccessError) {
     return { status: "non_ok_http", exists: false, readable: false, validJson: false, data: null };
   }
@@ -480,8 +489,8 @@ async function readBlobJsonDetailed(pathname: string): Promise<{
   return { status: "not_found", exists: false, readable: false, validJson: false, data: null };
 }
 
-async function loadBlobJson(pathname: string): Promise<unknown | null> {
-  const result = await readBlobJsonDetailed(pathname);
+async function loadBlobJson(pathname: string, options: BlobJsonReadOptions = {}): Promise<unknown | null> {
+  const result = await readBlobJsonDetailed(pathname, options);
   return result.validJson ? result.data : null;
 }
 
@@ -586,7 +595,7 @@ async function saveBlobConfig(libraryId: string, payload: Record<string, unknown
 }
 
 async function loadBlobConfig(libraryId: string): Promise<Record<string, unknown> | null> {
-  const data = await loadBlobJson(configBlobPathname(libraryId));
+  const data = await loadBlobJson(configBlobPathname(libraryId), { fresh: true });
   if (!data || typeof data !== "object" || Array.isArray(data)) return null;
   const wrapper = data as Record<string, unknown>;
   if (!wrapper.config || typeof wrapper.config !== "object" || Array.isArray(wrapper.config)) return null;
@@ -750,7 +759,7 @@ export async function loadSharedLibraryAdminVerifier(libraryId: string): Promise
   const id = normalizeLibraryId(libraryId);
   if (!id) return null;
   const raw = storageMode() === "vercel_blob"
-    ? await loadBlobJson(adminVerifierBlobPathname(id))
+    ? await loadBlobJson(adminVerifierBlobPathname(id), { privateOnly: true, fresh: true })
     : readJson<SharedLibraryAdminVerifier>(filePath("admin-verifier", id));
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const verifier = raw as Record<string, unknown>;
@@ -858,7 +867,7 @@ async function diagnoseSharedLibraryConfigExact(
   if (trace.backend === "vercel_blob") {
     const configPath = configBlobPathname(id);
     logConfigEvent("lookup_started", { backend: trace.backend, normalizedLibraryId: id, configPath }, correlationId);
-    const blob = await readBlobJsonDetailed(configPath);
+    const blob = await readBlobJsonDetailed(configPath, { fresh: true });
     if (!blob.exists) {
       logConfigEvent("not_found", { backend: trace.backend, normalizedLibraryId: id, configPath, blobReadStatus: blob.status }, correlationId);
       return {
@@ -1080,7 +1089,7 @@ export async function saveSharedLibraryConfig(
     if (trace.backend === "vercel_blob") {
       let write: { blobUrl: string; blobPath: string; wrappedPayloadUtf8Bytes: number; authMode: string };
       try {
-        write = await saveBlobConfig(id, canonicalizeLibraryPayload(payload, id));
+        write = await saveBlobConfig(id, canonicalizeLibraryPayload(withScopedLibraryAgeBandDesignation(payload, id), id));
       } catch (error) {
         const safe = safeBlobExceptionDetails(error);
         console.error(
@@ -1103,7 +1112,7 @@ export async function saveSharedLibraryConfig(
         correlationId
       );
     } else {
-      await saveFileAsset("config", id, canonicalizeLibraryPayload(payload, id));
+      await saveFileAsset("config", id, canonicalizeLibraryPayload(withScopedLibraryAgeBandDesignation(payload, id), id));
       logConfigEvent("filesystem_write_succeeded", { ...trace, payloadUtf8Bytes }, correlationId);
     }
     let verification: SharedLibraryConfigDiagnostics;
@@ -1158,7 +1167,7 @@ export async function loadSharedLibraryConfigPayload(
       const payload = diagnostics.backend === "vercel_blob"
         ? await loadBlobConfig(candidateId)
         : loadFileAsset("config", candidateId);
-      if (payload) return canonicalizeLibraryPayload(payload, id);
+      if (payload) return canonicalizeLibraryPayload(withScopedLibraryAgeBandDesignation(payload, id), id);
     }
     return null;
   } catch (error) {

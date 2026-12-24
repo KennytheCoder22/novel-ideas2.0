@@ -1788,7 +1788,7 @@ export default function SwipeDeckScreen(props: Props) {
       `patron:${redactedPatronId(props.patronId || pipelineUserId)}`,
       `session:${pipelineSessionId}`,
       `deck:${deckKey}  nonce:${sessionNonce}`,
-      `ageBands:${enabledDeckList.join(",") || "(none)"}  curationTrusted:${enabledDeckList.length === 1}`,
+      `ageBands:${enabledDeckList.join(",") || "(none)"}  libraryScope:${props.libraryId || "(none)"}`,
       `swipes:${swipeHistory.length}  likes:${rightSwipes}  dislikes:${leftSwipes}  decisions:${decisionSwipes}`,
       `taste:${taste.ageBand || "(pending)"}  dominant:${dominantSignals || "(pending)"}`,
       `sources:${srcFlags}`,
@@ -3451,7 +3451,7 @@ function handleLeft(card?: SwipeDeckCard | null) {
           signals: v2Signals,
           deckKey,
           diagnostics: middleGradesDeepDebugDiagnostics,
-          localLibraryCurationTrusted: enabledDeckList.length === 1,
+          libraryId: props.libraryId,
         });
         if (activePatronIdRef.current !== recommendationPatronId) return false;
         markPhase("v2_after_engine_call", { selected: result.items.length });
@@ -3718,7 +3718,7 @@ function handleLeft(card?: SwipeDeckCard | null) {
         signals: swipeHistoryToV2Signals(swipeHistory),
         deckKey,
         diagnostics: middleGradesDeepDebugDiagnostics,
-        localLibraryCurationTrusted: enabledDeckList.length === 1,
+        libraryId: props.libraryId,
       });
       if (activePatronIdRef.current !== debugPatronId) return;
       setV2DebugResult(result);
@@ -4315,7 +4315,7 @@ function handleLeft(card?: SwipeDeckCard | null) {
         signals: swipeHistoryToV2Signals(swipeHistory),
         deckKey,
         diagnostics: middleGradesDeepDebugDiagnostics,
-        localLibraryCurationTrusted: enabledDeckList.length === 1,
+        libraryId: props.libraryId,
       });
       setV2DebugResult(result);
       const report = buildCodexDiagnosticsUploadText(result);
