@@ -415,11 +415,11 @@ function blobStoreBaseUrl(): string | null {
 }
 
 /**
- * Fetch a blob by pathname and return parsed JSON, or null if absent/malformed.
- * Uses the deterministically derived public URL when possible (1 network call).
- * Falls back to list() if the token format is unexpected (2 network calls).
+ * Fetch JSON by pathname. A miss on one store access mode does not prove absence
+ * on the other. Private credential records must never fall back to public reads.
  */
-async function readBlobJsonDetailed(pathname: string): Promise<{
+type BlobJsonReadOptions = { privateOnly?: boolean; fresh?: boolean };
+async function readBlobJsonDetailed(pathname: string, options: BlobJsonReadOptions = {}): Promise<{
   status: BlobReadStatus;
   exists: boolean;
   readable: boolean;
@@ -429,23 +429,28 @@ async function readBlobJsonDetailed(pathname: string): Promise<{
   const { get } = await import("@vercel/blob");
   const token = readBlobReadWriteToken();
   const attempts: Array<{ access: "public" | "private"; authMode: string; token?: string }> = [];
+  const accessModes: Array<"public" | "private"> = options.privateOnly ? ["private"] : ["public", "private"];
   if (token) {
-    attempts.push({ access: "public", authMode: "explicit_blob_read_write_token", token });
-    attempts.push({ access: "private", authMode: "explicit_blob_read_write_token", token });
+    for (const access of accessModes) attempts.push({ access, authMode: "explicit_blob_read_write_token", token });
   }
-  attempts.push({ access: "public", authMode: "sdk_default_token_resolution" });
-  attempts.push({ access: "private", authMode: "sdk_default_token_resolution" });
+  for (const access of accessModes) attempts.push({ access, authMode: "sdk_default_token_resolution" });
 
   let sawPrivateAccessError = false;
   let sawFailure = false;
+  const missingAccessModes = new Set<"public" | "private">();
+  let sawNotFound = false;
   for (const attempt of attempts) {
+    if (missingAccessModes.has(attempt.access)) continue;
     try {
       const result = await get(pathname, {
         access: attempt.access,
+        ...(options.fresh && attempt.access === "private" ? { useCache: false } : {}),
         ...(attempt.token ? { token: attempt.token } : {}),
       });
       if (!result) {
-        return { status: "not_found", exists: false, readable: false, validJson: false, data: null };
+        sawNotFound = true;
+        missingAccessModes.add(attempt.access);
+        continue;
       }
       const text = await readBlobTextFromSdkGetResult(result);
       if (text == null) {
@@ -472,6 +477,9 @@ async function readBlobJsonDetailed(pathname: string): Promise<{
     }
   }
 
+  if (sawNotFound) {
+    return { status: "not_found", exists: false, readable: false, validJson: false, data: null };
+  }
   if (sawPrivateAccessError) {
     return { status: "non_ok_http", exists: false, readable: false, validJson: false, data: null };
   }
@@ -481,8 +489,8 @@ async function readBlobJsonDetailed(pathname: string): Promise<{
   return { status: "not_found", exists: false, readable: false, validJson: false, data: null };
 }
 
-async function loadBlobJson(pathname: string): Promise<unknown | null> {
-  const result = await readBlobJsonDetailed(pathname);
+async function loadBlobJson(pathname: string, options: BlobJsonReadOptions = {}): Promise<unknown | null> {
+  const result = await readBlobJsonDetailed(pathname, options);
   return result.validJson ? result.data : null;
 }
 
@@ -587,7 +595,7 @@ async function saveBlobConfig(libraryId: string, payload: Record<string, unknown
 }
 
 async function loadBlobConfig(libraryId: string): Promise<Record<string, unknown> | null> {
-  const data = await loadBlobJson(configBlobPathname(libraryId));
+  const data = await loadBlobJson(configBlobPathname(libraryId), { fresh: true });
   if (!data || typeof data !== "object" || Array.isArray(data)) return null;
   const wrapper = data as Record<string, unknown>;
   if (!wrapper.config || typeof wrapper.config !== "object" || Array.isArray(wrapper.config)) return null;
@@ -751,7 +759,7 @@ export async function loadSharedLibraryAdminVerifier(libraryId: string): Promise
   const id = normalizeLibraryId(libraryId);
   if (!id) return null;
   const raw = storageMode() === "vercel_blob"
-    ? await loadBlobJson(adminVerifierBlobPathname(id))
+    ? await loadBlobJson(adminVerifierBlobPathname(id), { privateOnly: true, fresh: true })
     : readJson<SharedLibraryAdminVerifier>(filePath("admin-verifier", id));
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const verifier = raw as Record<string, unknown>;
@@ -859,7 +867,7 @@ async function diagnoseSharedLibraryConfigExact(
   if (trace.backend === "vercel_blob") {
     const configPath = configBlobPathname(id);
     logConfigEvent("lookup_started", { backend: trace.backend, normalizedLibraryId: id, configPath }, correlationId);
-    const blob = await readBlobJsonDetailed(configPath);
+    const blob = await readBlobJsonDetailed(configPath, { fresh: true });
     if (!blob.exists) {
       logConfigEvent("not_found", { backend: trace.backend, normalizedLibraryId: id, configPath, blobReadStatus: blob.status }, correlationId);
       return {
