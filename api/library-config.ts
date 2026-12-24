@@ -268,8 +268,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       requestBodyUtf8Bytes: estimateUtf8Bytes(req.body),
       payloadUtf8Bytes,
     });
+    // Initial PIN enrollment must succeed before publishing an enabled flag.
+    // Otherwise a verifier storage failure leaves the library locked without a PIN.
+    const enablingPin = nextPinEnabled && !existingProtection.pinEnabled;
+    if (enablingPin) {
+      await saveAdminPinVerifier(libraryId, nextPin);
+    }
     await saveSharedLibraryConfig(libraryId, config as Record<string, unknown>, { correlationId });
-    if (nextPinEnabled && /^\d{6}$/.test(nextPin)) {
+    if (nextPinEnabled && !enablingPin && /^\d{6}$/.test(nextPin)) {
       await saveAdminPinVerifier(libraryId, nextPin);
     } else if (!nextPinEnabled) {
       await removeAdminPinVerifier(libraryId);
