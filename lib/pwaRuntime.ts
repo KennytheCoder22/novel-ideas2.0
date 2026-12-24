@@ -69,7 +69,7 @@ export function updatePwaDocumentBranding(
   libraryId: string | undefined,
   libraryName: string,
   themeColor: string,
-  logoDataUrl: string,
+  logoDataUrl: string | null,
 ): void {
   if (Platform.OS !== "web" || typeof window === "undefined") return;
   const installedName = libraryId && libraryName.trim() ? libraryName.trim() : "Novel Ideas";

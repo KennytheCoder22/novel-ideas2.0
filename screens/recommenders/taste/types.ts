@@ -49,8 +49,19 @@ export type TasteFeedbackEvent = {
   rating?: 1 | 2 | 3 | 4 | 5;
 };
 
+/** Existing semantic swipe channels consumed by tasteProfileBuilder. */
+export type SemanticSwipeTraits = {
+  contentTraits?: string[];
+  toneTraits?: string[];
+  characterTraits?: string[];
+  storyTraits?: string[];
+  aversionTraits?: string[];
+};
+
 export type TasteBuilderInput = {
   tagCounts: Record<string, number>;
+  swipedItemTraits?: Array<ItemTasteTraits | SemanticSwipeTraits>;
+  directTraits?: ItemTasteTraits[];
   feedback?: TasteFeedbackEvent[];
   itemTraitsById?: ItemTasteTraitMap;
 };

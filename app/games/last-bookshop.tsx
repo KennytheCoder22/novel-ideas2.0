@@ -1148,7 +1148,7 @@ function LastBookshopRoute() {
   if (!progress) {
     return (
       <SafeAreaView style={styles.safe}>
-        <ShopHeader progress={progress} displayNight={1} onExit={exit} />
+        <ShopHeader displayNight={1} onExit={exit} />
         <View style={styles.loading}><ActivityIndicator color="#e9c46a" size="large" /></View>
       </SafeAreaView>
     );

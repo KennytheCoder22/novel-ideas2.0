@@ -364,8 +364,8 @@ export function buildTasteProfile(input: TasteBuilderInput): TasteProfile {
   let withDirect = withSemantic;
 
   // NEW: direct tasteTraits support
-  if ((input as any).directTraits && Array.isArray((input as any).directTraits)) {
-    for (const traits of (input as any).directTraits) {
+  if (Array.isArray(input.directTraits)) {
+    for (const traits of input.directTraits) {
       applyWeightedTraits(withDirect.axes, traits, 1.2);
       withDirect.evidence.tagSignals += 1;
       withDirect.evidence.swipes += 1;
