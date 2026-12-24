@@ -388,7 +388,7 @@ async function cleanupExpiredCollectionVersions(
   previousActiveUrl: string | null,
   activeArtifactId: string,
 ): Promise<void> {
-  const { del, list } = await import("../scopedBlob");
+  const { del, list } = await import("../scopedBlob.js");
   const token = readBlobReadWriteToken();
   const cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
   for (const prefix of [
@@ -456,7 +456,7 @@ async function readBlobJsonDetailed(pathname: string, options: BlobJsonReadOptio
   validJson: boolean;
   data: unknown | null;
 }> {
-  const { get } = await import("../scopedBlob");
+  const { get } = await import("../scopedBlob.js");
   const token = readBlobReadWriteToken();
   const attempts: Array<{ access: "public" | "private"; authMode: string; token?: string }> = [];
   const accessModes: Array<"public" | "private"> = options.privateOnly ? ["private"] : ["public", "private"];
@@ -530,7 +530,7 @@ async function putBlobJson(
   value: unknown,
   options?: { allowOverwrite?: boolean }
 ): Promise<{ url: string; authMode: string }> {
-  const { put } = await import("../scopedBlob");
+  const { put } = await import("../scopedBlob.js");
   const payload = JSON.stringify(value);
   const token = readBlobReadWriteToken();
   const runAttempt = async (
@@ -587,7 +587,7 @@ async function putPrivateBlobJson(
   value: unknown,
   allowOverwrite: boolean = true,
 ): Promise<void> {
-  const { put } = await import("../scopedBlob");
+  const { put } = await import("../scopedBlob.js");
   const token = readBlobReadWriteToken();
   await put(pathname, JSON.stringify(value), {
     access: "private",
@@ -670,7 +670,7 @@ async function saveBlobCollectionPtr(libraryId: string, blobUrl: string): Promis
 
 async function loadBlobCollectionUrl(libraryId: string): Promise<string | null> {
   try {
-    const { list } = await import("../scopedBlob");
+    const { list } = await import("../scopedBlob.js");
     const token = readBlobReadWriteToken();
     const pointerBlobs: Array<{ url: string; uploadedAt: Date }> = [];
     let cursor: string | undefined;
@@ -711,7 +711,7 @@ async function loadBlobCollectionUrl(libraryId: string): Promise<string | null> 
   // A collection write can succeed before its small pointer write does. Recover the
   // deterministic collection blob directly instead of reporting an empty collection.
   try {
-    const { head } = await import("../scopedBlob");
+    const { head } = await import("../scopedBlob.js");
     const token = readBlobReadWriteToken();
     const blob = await head(collectionBlobPathname(libraryId), token ? { token } : undefined);
     if (!blob?.url) return null;
@@ -842,7 +842,7 @@ export async function deleteSharedLibraryAdminVerifier(libraryId: string): Promi
   const id = normalizeLibraryId(libraryId);
   if (!id) return;
   if (storageMode() === "vercel_blob") {
-    const { del } = await import("../scopedBlob");
+    const { del } = await import("../scopedBlob.js");
     const token = readBlobReadWriteToken();
     await del(adminVerifierBlobPathname(id), token ? { token } : undefined);
     return;
@@ -1235,7 +1235,7 @@ export async function loadSharedLibraryConfigForAuthorization(
       // A GET to an incompatible access endpoint may return 404; use the
       // authenticated metadata API to establish absence independently.
       // Only its explicit BlobNotFoundError permits new-library enrollment.
-      const { head, BlobNotFoundError } = await import("../scopedBlob");
+      const { head, BlobNotFoundError } = await import("../scopedBlob.js");
       const token = readBlobReadWriteToken();
       try {
         await head(pathname, token ? { token } : undefined);
@@ -1513,7 +1513,7 @@ export async function saveSharedLibraryCollection(
         await saveBlobCollectionPtr(id, write.url);
       } catch (error) {
         if (!activationAttempted) {
-          const { del } = await import("../scopedBlob");
+          const { del } = await import("../scopedBlob.js");
           const token = readBlobReadWriteToken();
           await del(write.url, token ? { token } : undefined);
         }
