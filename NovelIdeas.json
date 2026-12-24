@@ -3,7 +3,8 @@
   "library": {
     "id": "demo",
     "name": "",
-    "type": "public"
+    "type": "public",
+    "ageBandDesignation": "general"
   },
   "branding": {
     "libraryId": "demo",

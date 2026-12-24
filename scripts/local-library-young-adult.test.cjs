@@ -7,6 +7,7 @@ let artifact;
 const load=Module._load;
 Module._load=function(req,...args){
  if(req.includes("localCollection/storage"))return{loadLocalCollectionRecommendationArtifact:async()=>artifact};
+ if(req.includes("libraryAgeBandDesignationClient"))return{loadLibraryAgeBandDesignation:async(id)=>id==="yvhs"?"teens":"general"};
  if(req.includes("constants/runtimeConfig"))return{getRuntimeLibraryId:()=>"other"};
  return load.call(this,req,...args);
 };
@@ -36,7 +37,7 @@ const rows=[
 ];
 async function run(trusted=false){
  artifact={metadata:{libraryId:trusted?"yvhs":"other",sourceFormat:"marc21"},records:rows.map(([audience,readingLevel,shelvingLocation],i)=>({localId:String(i),title:"Catalog entry "+i,author:"Mock Creator",audience,readingLevel,shelvingLocation,copies:1}))};
- const profile=buildTasteProfile({ageBand:"teens",localLibraryCurationTrusted:trusted,signals:[]}),plan=buildSearchPlan(profile,{localLibrary:true}).sourcePlans.find(x=>x.source==="localLibrary");
+ const profile=buildTasteProfile({ageBand:"teens",libraryId:trusted?"yvhs":"other",signals:[]}),plan=buildSearchPlan(profile,{localLibrary:true}).sourcePlans.find(x=>x.source==="localLibrary");
  const result=await localLibrarySourceAdapter.search({...plan,intents:[]},{profile,libraryId:trusted?"yvhs":"other"});
  return normalizeSourceResults([result]).map(c=>({...c,score:1,matchedSignals:[],rejectedReasons:[],scoreBreakdown:{}}));
 }
@@ -48,4 +49,11 @@ test("Teen safety gate admits correctly classified YA but rejects conflicting Ad
  const candidates=await run(),gate=applyFinalStudentContentSafetyGate(candidates,"teens");
  const passed=new Set(gate.eligibleCandidates.map(c=>c.sourceId));
  for(const c of candidates)assert.equal(passed.has(c.sourceId),rows[Number(c.sourceId)][3]!=="adult",c.sourceId);
+});
+test("trusted YVHS curation remains independent of audience normalization",async()=>{
+ const candidates=await run(true);
+ assert.equal(candidates.length,rows.length);
+ for(const c of candidates)assert.equal(c.maturityBand,rows[Number(c.sourceId)][3]);
+ const gate=applyFinalStudentContentSafetyGate(candidates,"teens","yvhs");
+ assert.equal(gate.diagnostics.curatedLibraryExemptCount,rows.length);
 });

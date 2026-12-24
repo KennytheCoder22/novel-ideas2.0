@@ -1,3 +1,4 @@
+import { isCuratedLocalLibraryCandidate } from "./curatedLocalLibraryEvidence";
 import { seriesEntryReason } from "./seriesEntry";
 import { rankingScore, storyMatch } from "./storyPreferences";
 import { kidsBookMatchesFocusedTopic, likedKidsFocusedTopics } from "./kidsFocusedTopics";
@@ -484,6 +485,9 @@ function queryRungBonus(candidate: NormalizedCandidate): number {
 }
 
 export function ageSuitabilityScore(candidate: NormalizedCandidate, profile: TasteProfile): number {
+  if (isCuratedLocalLibraryCandidate(candidate, profile.libraryId, profile.ageBand)) {
+    return profile.ageBand === "teens" ? 1 : profile.ageBand === "adult" ? 0.5 : 0.25;
+  }
   const text = candidateMetadataText(candidate);
   if (profile.ageBand === "adult") {
     if (/\b(juvenile fiction|children'?s books?|easy readers?|middle grade|rainbow magic)\b/.test(text)) return -2;
@@ -579,6 +583,15 @@ function sourceQualityRelevanceScore(candidate: NormalizedCandidate, profile: Ta
   if (candidate.sourceId) score += 0.2;
   if (candidate.publicationYear && candidate.publicationYear >= 1950) score += 0.25;
   if (raw.cover_i) score += 0.15;
+  if (isCuratedLocalLibraryCandidate(candidate, profile.libraryId, profile.ageBand)) {
+    // Verified catalog identity replaces external-provider audience/content proxies.
+    // Keep structural evidence and reader-specific taste/avoidance scoring unchanged.
+    if (metadataCount >= 8 && candidate.creators.length > 0) score += 0.75;
+    if (metadataCount <= 2) score -= 1.25;
+    if (genreMatches.length) score += 0.7 + Math.min(0.35, genreMatches.length * 0.08);
+    if (positiveMatches.length) score += 0.4 + Math.min(0.3, positiveMatches.length * 0.06);
+    return score;
+  }
   if (metadataCount >= 8 && candidate.creators.length > 0 && candidate.sourceId) score += 0.75;
   if (metadataCount >= 12) score += 0.2;
   if (metadataCount >= 16) score += 0.15;
@@ -730,7 +743,7 @@ export function scoreCandidates(candidates: NormalizedCandidate[], profile: Tast
     });
     const kidsFocusedTopicMatches: ReturnType<typeof likedKidsFocusedTopics> = [];
     if (kidsFocusedTopics.length && !kidsFocusedTopicConflicts
-      && (!candidate.maturityBand || candidate.maturityBand === "kids")) {
+      && (!candidate.maturityBand || candidate.maturityBand === "kids" || isCuratedLocalLibraryCandidate(candidate, profile.libraryId, profile.ageBand))) {
       const parts = rawTextParts(candidate);
       const topicText = [parts.description, parts.firstSentence, parts.subjects,
         candidate.displayDescription, ...candidate.genres, ...candidate.themes].join(" ");

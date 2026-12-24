@@ -1,3 +1,4 @@
+import { withScopedLibraryAgeBandDesignation, namedLibraryScope } from "../libraryAgeBandDesignation";
 /**
  * lib/librarySharing/storage.ts — Server-side shared library storage.
  *
@@ -191,10 +192,10 @@ function canonicalizeLibraryPayload(
   if (payload.branding && typeof payload.branding === "object" && !Array.isArray(payload.branding)) {
     next.branding = { ...(payload.branding as Record<string, unknown>), libraryId: YVHS_LIBRARY_ID };
   }
-  if (payload.metadata && typeof payload.metadata === "object" && !Array.isArray(payload.metadata)) {
+  if (payload.metadata && typeof payload.metadata === "object" && !Array.isArray(payload.metadata) && namedLibraryScope((payload.metadata as Record<string, unknown>).libraryId) === YVHS_LIBRARY_ID) {
     next.metadata = { ...(payload.metadata as Record<string, unknown>), libraryId: YVHS_LIBRARY_ID };
   }
-  if (payload.collectionVersion && typeof payload.collectionVersion === "object" && !Array.isArray(payload.collectionVersion)) {
+  if (payload.collectionVersion && typeof payload.collectionVersion === "object" && !Array.isArray(payload.collectionVersion) && namedLibraryScope((payload.collectionVersion as Record<string, unknown>).libraryId) === YVHS_LIBRARY_ID) {
     next.collectionVersion = { ...(payload.collectionVersion as Record<string, unknown>), libraryId: YVHS_LIBRARY_ID };
   }
   return next;
@@ -1080,7 +1081,7 @@ export async function saveSharedLibraryConfig(
     if (trace.backend === "vercel_blob") {
       let write: { blobUrl: string; blobPath: string; wrappedPayloadUtf8Bytes: number; authMode: string };
       try {
-        write = await saveBlobConfig(id, canonicalizeLibraryPayload(payload, id));
+        write = await saveBlobConfig(id, canonicalizeLibraryPayload(withScopedLibraryAgeBandDesignation(payload, id), id));
       } catch (error) {
         const safe = safeBlobExceptionDetails(error);
         console.error(
@@ -1103,7 +1104,7 @@ export async function saveSharedLibraryConfig(
         correlationId
       );
     } else {
-      await saveFileAsset("config", id, canonicalizeLibraryPayload(payload, id));
+      await saveFileAsset("config", id, canonicalizeLibraryPayload(withScopedLibraryAgeBandDesignation(payload, id), id));
       logConfigEvent("filesystem_write_succeeded", { ...trace, payloadUtf8Bytes }, correlationId);
     }
     let verification: SharedLibraryConfigDiagnostics;
@@ -1158,7 +1159,7 @@ export async function loadSharedLibraryConfigPayload(
       const payload = diagnostics.backend === "vercel_blob"
         ? await loadBlobConfig(candidateId)
         : loadFileAsset("config", candidateId);
-      if (payload) return canonicalizeLibraryPayload(payload, id);
+      if (payload) return canonicalizeLibraryPayload(withScopedLibraryAgeBandDesignation(payload, id), id);
     }
     return null;
   } catch (error) {

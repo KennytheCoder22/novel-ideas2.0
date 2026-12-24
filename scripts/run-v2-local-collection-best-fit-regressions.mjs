@@ -2,11 +2,11 @@
  * run-v2-local-collection-best-fit-regressions.mjs
  *
  * Proves the Local Collection "best-available-fit" selection philosophy:
- *   S1-S3: structural checks (select.ts bucket, source suppression, types)
+ *   S1-S3: structural checks (select.ts bucket, scoped designation, types)
  *   B1: sparse-metadata collection returns candidates (not zero)
  *   B2: two profiles produce different ranked results from genre-labelled collection
  *   B3: explicit adult content still blocked in teen profile
- *   B4: localLibraryCurationTrusted suppresses maturityBand; single-age-band library works
+ *   B4: scoped designation preserves maturityBand and permits verified titles
  *   B5: external sources not affected by best-fit rescue
  *   B6: production-shaped missing artifact reports the pre-selection zero stage
  */
@@ -42,6 +42,7 @@ const repoRoot = resolve(scriptDir, "..");
 const Module = require("module");
 const originalLoad = Module._load;
 let stubbedRecords = [];
+let stubbedDesignation = "general";
 
 Module._load = function (request, parent, isMain) {
   if (request.endsWith("storage") || request.includes("localCollection/storage")) {
@@ -49,12 +50,15 @@ Module._load = function (request, parent, isMain) {
       loadLocalCollectionRecommendationArtifact: async () => ({
         schemaVersion: "local_collection_recommendation_v1",
         createdAt: new Date().toISOString(),
-        metadata: { schemaVersion: "local_collection_import_v1", importTimestamp: new Date().toISOString(), sourceFilename: "fixture.csv" },
+        metadata: { libraryId: "yvhs-library", schemaVersion: "local_collection_import_v1", importTimestamp: new Date().toISOString(), sourceFilename: "fixture.csv" },
         deterministicContentHash: "fixture",
         summary: { totalRows: stubbedRecords.length, acceptedTitles: stubbedRecords.length },
         records: stubbedRecords,
       }),
     };
+  }
+  if (request.includes("libraryAgeBandDesignationClient")) {
+    return { loadLibraryAgeBandDesignation: async () => stubbedDesignation };
   }
   if (request.endsWith("runtimeConfig") || request.includes("runtimeConfig")) {
     return { getRuntimeLibraryId: () => "yvhs-library" };
@@ -108,6 +112,7 @@ function makeTeenProfile(trusted) {
     characterDynamics: [], formatPreference: [],
     avoidSignals: [],
     sourceHints: [], diagnostics: {},
+    libraryId: "yvhs-library",
     localLibraryCurationTrusted: Boolean(trusted),
   };
 }
@@ -136,15 +141,16 @@ function makeLocalCandidate(localId, title, genres, themes, opts) {
   };
 }
 
-async function runAdapterForRecords(records, profile) {
+async function runAdapterForRecords(records, profile, designation = "general") {
   stubbedRecords = records;
+  stubbedDesignation = designation;
   Module._load = function (req, parent, isMain) {
     if (req.endsWith("storage") || req.includes("localCollection/storage")) {
       return {
         loadLocalCollectionRecommendationArtifact: async () => ({
           schemaVersion: "local_collection_recommendation_v1",
           createdAt: new Date().toISOString(),
-          metadata: { schemaVersion: "local_collection_import_v1", importTimestamp: new Date().toISOString(), sourceFilename: "fixture.csv" },
+          metadata: { libraryId: "yvhs-library", schemaVersion: "local_collection_import_v1", importTimestamp: new Date().toISOString(), sourceFilename: "fixture.csv" },
           deterministicContentHash: "fixture",
           summary: { totalRows: records.length, acceptedTitles: records.length },
           records,
@@ -160,7 +166,7 @@ async function runAdapterForRecords(records, profile) {
     source: "localLibrary", enabled: true, status: "planned", timeoutMs: 5000,
     intents: [{ id: "primary", query: "local collection", facets: [], priority: 1, rationale: ["test"] }],
   };
-  const result = await localLibrarySourceAdapter.search(plan, { profile });
+  const result = await localLibrarySourceAdapter.search(plan, { profile, libraryId: profile.libraryId });
   Module._load = originalLoad;
   return result;
 }
@@ -200,21 +206,13 @@ console.log("\nS1: select.ts structural checks");
 }
 
 // ---------------------------------------------------------------------------
-// S2 — Structural: localLibrarySource.ts suppresses maturityBand when trusted
+// S2 — Structural: localLibrarySource.ts preserves metadata with designation
 // ---------------------------------------------------------------------------
 console.log("\nS2: localLibrarySource.ts structural checks");
 {
   const src = readFileSync(resolve(repoRoot, "app", "recommender-v2", "sources", "localLibrarySource.ts"), "utf8");
-  check("S2-a: localLibraryCurationTrusted referenced in source", () => assert(src.includes("localLibraryCurationTrusted"), "curation trust check missing from source"));
-  check("S2-b: maturityBand suppressed to undefined when trusted (via audienceBand conditional)", () => {
-    // Normalize CRLF before checking — source may use Windows line endings
-    const normalized = src.replace(/\r\n/g, "\n");
-    assert(
-      normalized.includes("localLibraryCurationTrusted\n        ? undefined") ||
-      normalized.includes("localLibraryCurationTrusted ? undefined"),
-      "conditional undefined suppression missing from source"
-    );
-  });
+  check("S2-a: adapter resolves scoped designation", () => assert(src.includes("loadLibraryAgeBandDesignation") && src.includes("namedLibraryScope"), "designation check missing from source"));
+  check("S2-b: inferred maturity metadata remains unchanged", () => assert(src.includes("const audienceBand = inferAudienceBand(record);") && !src.includes("localLibraryCurationTrusted"), "metadata must not be suppressed"));
 }
 
 // ---------------------------------------------------------------------------
@@ -311,7 +309,7 @@ console.log("\nB3: Explicit adult content still blocked in teen profile");
 }
 
 // ---------------------------------------------------------------------------
-// B4 — localLibraryCurationTrusted: suppresses maturityBand in adapter output
+// B4 — designated collection preserves maturityBand in adapter output
 // ---------------------------------------------------------------------------
 console.log("\nB4: localLibraryCurationTrusted — maturityBand suppressed in adapter");
 (async () => {
@@ -322,16 +320,16 @@ console.log("\nB4: localLibraryCurationTrusted — maturityBand suppressed in ad
   ];
 
   const untrustedResult = await runAdapterForRecords(adultShelfRecords, makeTeenProfile(false));
-  const trustedResult = await runAdapterForRecords(adultShelfRecords, makeTeenProfile(true));
+  const trustedResult = await runAdapterForRecords(adultShelfRecords, makeTeenProfile(true), "teens");
 
   check("B4-a: without trust, 'Adult Fiction' items get maturityBand='adult'", () => {
     const hasAdultBand = untrustedResult.rawItems.some((item) => item.maturityBand === "adult");
     assert(hasAdultBand, `Expected at least one maturityBand='adult'; got: ${JSON.stringify(untrustedResult.rawItems.map((i) => i.maturityBand))}`);
   });
 
-  check("B4-b: with trust, all items have maturityBand undefined", () => {
-    const allUndefined = trustedResult.rawItems.every((item) => item.maturityBand == null);
-    assert(allUndefined, `Expected all maturityBand=undefined when trusted; got: ${JSON.stringify(trustedResult.rawItems.map((i) => i.maturityBand))}`);
+  check("B4-b: designated titles preserve maturityBand", () => {
+    const allAdult = trustedResult.rawItems.every((item) => item.maturityBand === "adult");
+    assert(allAdult, `Expected all maturityBand=adult when designated; got: ${JSON.stringify(trustedResult.rawItems.map((i) => i.maturityBand))}`);
   });
 
   const scoredTrusted = scoreCandidates(normalizeSourceResults([trustedResult]), makeTeenProfile(true));

@@ -1,3 +1,4 @@
+import { LIBRARY_AGE_BAND_OPTIONS, namedLibraryScope, readScopedLibraryAgeBandDesignation } from "../lib/libraryAgeBandDesignation";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { router, useLocalSearchParams } from "expo-router";
 import {
@@ -251,6 +252,7 @@ function sanitizeDefaultScopeConfig(base: any): any {
       : {};
   next.admin = (next.admin && typeof next.admin === "object") ? next.admin : {};
   next.library.id = "";
+  next.library.ageBandDesignation = "general";
   next.branding.libraryId = "";
   next.library.name = "";
   next.branding.libraryName = "";
@@ -353,8 +355,10 @@ function syncSchema(cfg: any) {
   cfg.branding.libraryName = chosenName;
   cfg.library.name = chosenName;
   const chosenId = resolveLibraryId(cfg);
+  const designation = readScopedLibraryAgeBandDesignation(cfg, chosenId);
   cfg.library.id = chosenId;
   cfg.branding.libraryId = chosenId;
+  cfg.library.ageBandDesignation = designation;
 
   cfg.enabledDecks = (cfg.enabledDecks && typeof cfg.enabledDecks === "object") ? cfg.enabledDecks : {};
   cfg.decks = (cfg.decks && typeof cfg.decks === "object") ? cfg.decks : {};
@@ -625,6 +629,7 @@ export default function AdminWebScreen() {
     }
 
     if (adminDraftScopeId !== ADMIN_CONFIG_DEFAULT_SCOPE) {
+      if (hadDraft) next.library.ageBandDesignation = readScopedLibraryAgeBandDesignation(next, adminDraftScopeId);
       next.library.id = resolveAdminDraftScopeId(next.library.id || adminDraftScopeId);
       next.branding.libraryId = resolveAdminDraftScopeId(next.branding.libraryId || adminDraftScopeId);
       syncSchema(next);
@@ -679,7 +684,8 @@ export default function AdminWebScreen() {
         });
         return;
       }
-      const pinEnabled = config?.admin?.pinEnabled === true;
+      // Local authorization must use the saved scoped configuration, not an unsaved draft.
+      const pinEnabled = loadConfigForScope().next?.admin?.pinEnabled === true;
       setAdminAuthorization({
         status: !pinEnabled || isLocalAdminSessionActive(adminDraftScopeId) ? "authorized" : "pin_required",
         mode: pinEnabled ? "local" : "open",
@@ -687,7 +693,7 @@ export default function AdminWebScreen() {
       });
     })();
     return () => { cancelled = true; };
-  }, [adminDraftScopeId, config?.admin?.pinEnabled]);
+  }, [adminDraftScopeId, loadConfigForScope]);
   const adminAuthorizationValid =
     adminAuthorization.status === "authorized" &&
     adminAuthorization.libraryId === adminDraftScopeId;
@@ -810,6 +816,7 @@ export default function AdminWebScreen() {
             return;
           }
           const shared = withLibraryIdentitySections(deepClone(result.config));
+          shared.library.ageBandDesignation = readScopedLibraryAgeBandDesignation(shared, adminDraftScopeId);
           shared.library.id = adminDraftScopeId;
           shared.branding.libraryId = adminDraftScopeId;
           syncSchema(shared);
@@ -2063,6 +2070,29 @@ export default function AdminWebScreen() {
 
         {/* ── E. Local Collection ── */}
         <SectionTitle>E. Local Collection</SectionTitle>
+
+        <View style={[styles.infoCard, { borderColor: t.cardBorder, backgroundColor: t.inputBg }]}>
+          <Text style={{ color: t.text, fontWeight: "700", marginBottom: 4 }}>Library Age-Band Designation</Text>
+          <Text style={{ color: t.subtext, fontSize: 13, marginBottom: 8 }}>
+            Choose a designated age band only if the entire verified local collection has been intentionally curated for that audience. Other ages and external providers keep standard safeguards.
+          </Text>
+          <View accessibilityRole="radiogroup" testID="library-age-band-designation">
+            {LIBRARY_AGE_BAND_OPTIONS.map(option => {
+              const checked = config.library?.ageBandDesignation === option.value;
+              return (
+                <TouchableOpacity key={option.value} accessibilityRole="radio"
+                  disabled={!namedLibraryScope(resolveLibraryId(config))}
+                  accessibilityState={{ checked, disabled: !namedLibraryScope(resolveLibraryId(config)) }}
+                  onPress={() => setPath(["library", "ageBandDesignation"], option.value)}
+                  style={{ paddingVertical: 10, paddingHorizontal: 8, borderRadius: 6, borderWidth: 1, marginBottom: 5, borderColor: checked ? t.accent : t.cardBorder }}>
+                  <Text style={{ color: t.text, fontWeight: checked ? "700" : "400" }}>
+                    {checked ? "● " : "○ "}{option.label}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        </View>
 
         <View style={[styles.infoCard, { borderColor: t.cardBorder, backgroundColor: t.inputBg }]}>
           {collectionAttemptHealth?.status === "failed" ? (

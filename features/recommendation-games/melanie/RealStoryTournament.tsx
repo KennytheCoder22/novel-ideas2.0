@@ -77,7 +77,7 @@ export default function RealStoryTournament() {
         }
         const sessionId = `real-stories-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,10)}`;
         const enabledSources = gameRouteSourceFlagsToEnabledSources(config.sourceFlags);
-        const base = { ageBand: config.ageBand, libraryId: config.libraryId, limit: 150, diversitySeed: sessionId, enabledSources, localLibraryCurationTrusted: config.localCollectionOnly };
+        const base = { ageBand: config.ageBand, libraryId: config.libraryId, limit: 150, diversitySeed: sessionId, enabledSources };
         const result = await runRecommenderV2({ ...base, signals: [] });
         if (cancelled) return;
         const candidates = [...result.items];

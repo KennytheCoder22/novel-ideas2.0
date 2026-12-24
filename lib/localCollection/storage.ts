@@ -22,7 +22,7 @@ import {
   saveSharedLibraryCollectionWithDiagnostics,
 } from "../librarySharing/client";
 import { ADMIN_CONFIG_DEFAULT_SCOPE, normalizeAdminDraftScopeId } from "../../constants/brandTheme";
-import { libraryIdReadCandidates, YVHS_LIBRARY_ID } from "../libraryIdMigration.js";
+import { canonicalLibraryId, libraryIdReadCandidates, YVHS_LIBRARY_ID } from "../libraryIdMigration.js";
 
 const LOCAL_COLLECTION_DB_NAME = "novelideas_local_collection";
 const LOCAL_COLLECTION_DB_STORE = "artifacts";
@@ -405,7 +405,7 @@ function canonicalizeRecommendationArtifact(
   artifact: LocalCollectionRecommendationArtifact,
   scopeId: string,
 ): LocalCollectionRecommendationArtifact {
-  if (scopeId !== YVHS_LIBRARY_ID) return artifact;
+  if (scopeId !== YVHS_LIBRARY_ID || canonicalLibraryId(artifact.metadata?.libraryId) !== YVHS_LIBRARY_ID) return artifact;
   return {
     ...artifact,
     metadata: { ...artifact.metadata, libraryId: YVHS_LIBRARY_ID },

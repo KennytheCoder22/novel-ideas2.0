@@ -1,3 +1,4 @@
+import { namedLibraryScope } from "../libraryAgeBandDesignation";
 import { canonicalLibraryId } from "../libraryIdMigration.js";
 import {
   rejectedRecordsPageChecksum,
@@ -34,7 +35,7 @@ function canonicalizeCollectionArtifact(
 ): Record<string, unknown> {
   if (normalizeLibraryId(libraryId) !== "yvhs") return artifact;
   const metadata = artifact.metadata;
-  if (!metadata || typeof metadata !== "object" || Array.isArray(metadata)) return artifact;
+  if (!metadata || typeof metadata !== "object" || Array.isArray(metadata) || namedLibraryScope((metadata as Record<string, unknown>).libraryId) !== "yvhs") return artifact;
   return {
     ...artifact,
     metadata: { ...(metadata as Record<string, unknown>), libraryId: "yvhs" },

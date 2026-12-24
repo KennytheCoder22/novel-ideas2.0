@@ -1,3 +1,4 @@
+import { isCuratedLocalLibraryCandidate } from "./curatedLocalLibraryEvidence";
 import type { AgeBandV2, ScoredCandidate, SourceIdV2 } from "./types";
 
 export const STUDENT_CONTENT_SAFETY_POLICY_VERSION = "student-content-safety-v1";
@@ -27,6 +28,7 @@ export interface StudentContentSafetyDiagnostics {
   applied: boolean;
   ageBand: AgeBandV2;
   evaluatedCount: number;
+  curatedLibraryExemptCount: number;
   eligibleCount: number;
   rejectedCount: number;
   missingMetadataAllowedCount: number;
@@ -367,6 +369,7 @@ function hasMeaningfulSafetyMetadata(candidate: ScoredCandidate): boolean {
 export function applyFinalStudentContentSafetyGate(
   candidates: ScoredCandidate[],
   ageBand: AgeBandV2,
+  libraryId?: string | boolean,
 ): StudentContentSafetyGateResult {
   if (ageBand === "adult") {
     return {
@@ -376,6 +379,7 @@ export function applyFinalStudentContentSafetyGate(
         applied: false,
         ageBand,
         evaluatedCount: 0,
+        curatedLibraryExemptCount: candidates.filter(candidate => isCuratedLocalLibraryCandidate(candidate, libraryId, ageBand)).length,
         eligibleCount: candidates.length,
         rejectedCount: 0,
         missingMetadataAllowedCount: 0,
@@ -391,8 +395,14 @@ export function applyFinalStudentContentSafetyGate(
   const rejectionReasonHistogram: Record<string, number> = {};
   const rejectionRuleHistogram: Partial<Record<StudentContentSafetyRuleId, number>> = {};
   let missingMetadataAllowedCount = 0;
+  let curatedLibraryExemptCount = 0;
 
   for (const candidate of candidates) {
+    if (isCuratedLocalLibraryCandidate(candidate, libraryId, ageBand)) {
+      eligibleCandidates.push(candidate);
+      curatedLibraryExemptCount += 1;
+      continue;
+    }
     const rejection = evaluateStudentCandidate(candidate, ageBand);
     if (!rejection) {
       eligibleCandidates.push(candidate);
@@ -422,7 +432,8 @@ export function applyFinalStudentContentSafetyGate(
       policyVersion: STUDENT_CONTENT_SAFETY_POLICY_VERSION,
       applied: true,
       ageBand,
-      evaluatedCount: candidates.length,
+      evaluatedCount: candidates.length - curatedLibraryExemptCount,
+      curatedLibraryExemptCount,
       eligibleCount: eligibleCandidates.length,
       rejectedCount: rejectedCandidates.length,
       missingMetadataAllowedCount,

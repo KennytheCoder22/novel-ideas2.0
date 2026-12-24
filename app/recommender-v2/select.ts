@@ -1,3 +1,4 @@
+import { isCuratedLocalLibraryCandidate } from "./curatedLocalLibraryEvidence";
 import { rankingScore } from "./storyPreferences";
 import { kidsBookMatchesFocusedTopic, likedKidsFocusedTopics } from "./kidsFocusedTopics";
 import type { NormalizedCandidate, ScoredCandidate, TasteProfile } from "./types";
@@ -9406,8 +9407,73 @@ function addNonAdultGoogleBooksSelectionLineageObservability(rankedCandidates: S
 }
 
 export function selectRecommendations(candidates: ScoredCandidate[], profile: TasteProfile, limit = 10): { selected: ScoredCandidate[]; rejectedReasons: Record<string, number> } {
+  // The standard pipeline contains audience-specific post-selection and fallback
+  // heuristics as well as the explicit safety gates. Keep it intact for every
+  // non-designated candidate; curated records compete on relevance instead.
+  const curated = candidates.filter(candidate => isCuratedLocalLibraryCandidate(candidate, profile.libraryId, profile.ageBand));
+  if (curated.length) {
+    const curatedSet = new Set(curated);
+    const standard = selectRecommendations(candidates.filter(candidate => !curatedSet.has(candidate)),
+      profile, limit);
+    const ranked = curated.filter(candidate => candidate.title.trim())
+      .sort((a, b) => rankingScore(b) - rankingScore(a));
+    // Preserve the existing finite-collection best-fit floor; curation is not taste evidence.
+    const positive = ranked.filter(candidate => candidate.score > 0);
+    const fallback = ranked.filter(candidate => candidate.score <= 0 &&
+      Number(candidate.scoreBreakdown?.avoidSignalPenalty || 0) > -4);
+    const local = positive;
+    const selected: ScoredCandidate[] = [];
+    const seenTitles = new Set<string>();
+    const seenAuthors = new Set<string>();
+    const seenSeries = new Set<string>();
+    const deferred: ScoredCandidate[] = [];
+    const append = (candidate: ScoredCandidate, relaxDiversity = false) => {
+      const key = normalized(candidate.title);
+      if (seenTitles.has(key)) return;
+      const author = primaryAuthor(candidate);
+      const series = seriesKey(candidate);
+      if (!relaxDiversity && ((author && seenAuthors.has(author)) || (series && seenSeries.has(series)))) {
+        deferred.push(candidate);
+        return;
+      }
+      seenTitles.add(key);
+      if (author) seenAuthors.add(author);
+      if (series) seenSeries.add(series);
+      selected.push(candidate);
+    };
+    let i = 0, j = 0;
+    while (selected.length < limit && (i < standard.selected.length || j < local.length)) {
+      const a = standard.selected[i], b = local[j];
+      // Preserve standard-provider relative order and its hard admission decisions.
+      const candidate = !a || (b && rankingScore(b) > rankingScore(a)) ? local[j++] : standard.selected[i++];
+      append(candidate, candidate.source !== "localLibrary");
+    }
+    for (const candidate of deferred) {
+      if (selected.length >= limit) break;
+      append(candidate, true);
+    }
+    for (const candidate of fallback) {
+      if (selected.length >= limit) break;
+      append(candidate);
+    }
+    const diagnostics = standard.rejectedReasons as unknown as Record<string, unknown>;
+    const safety = diagnostics.studentContentSafety as ReturnType<typeof applyFinalStudentContentSafetyGate>["diagnostics"];
+    safety.curatedLibraryExemptCount = curated.length;
+    safety.eligibleCount += curated.length;
+    standard.rejectedReasons.student_content_safety_eligible += curated.length;
+    standard.rejectedReasons.local_library_candidates_after_ranking += curated.length;
+    standard.rejectedReasons.local_library_candidates_entering_selection += curated.length;
+    standard.rejectedReasons.local_library_hard_eligible_count += ranked.length;
+    standard.rejectedReasons.local_library_curated_eligible_count = ranked.length;
+    standard.rejectedReasons.local_library_curated_selected_count = selected.filter(candidate => curatedSet.has(candidate)).length;
+    standard.rejectedReasons.local_library_selected_during_normal_selection += selected.filter(candidate => curatedSet.has(candidate) && candidate.score > 0).length;
+    standard.rejectedReasons.local_library_selected_during_best_fit += selected.filter(candidate => curatedSet.has(candidate) && candidate.score <= 0).length;
+    standard.rejectedReasons.local_library_selection_output_count = selected.filter(candidate => candidate.source === "localLibrary").length;
+    standard.rejectedReasons.selection_output_count = selected.length;
+    return { selected, rejectedReasons: standard.rejectedReasons };
+  }
   const rejectedReasons: Record<string, number> = {};
-  const safetyGate = applyFinalStudentContentSafetyGate(candidates, profile.ageBand);
+  const safetyGate = applyFinalStudentContentSafetyGate(candidates, profile.ageBand, profile.libraryId);
   const eligibleCandidates = safetyGate.eligibleCandidates;
   (rejectedReasons as unknown as Record<string, unknown>).studentContentSafety = safetyGate.diagnostics;
   rejectedReasons.student_content_safety_rejected = safetyGate.diagnostics.rejectedCount;
